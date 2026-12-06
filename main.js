@@ -139,7 +139,7 @@
         x: (t.left + t.width / 2) - (s.left + s.width / 2),
         y: (t.top + t.height / 2) - (s.top + s.height / 2),
         scale: t.width / s.width,
-        borderRadius: '50%',
+        borderRadius: '24%',
         duration: 0.9, ease: 'power2.inOut'
       }, 0.05 + i * 0.03);
     });

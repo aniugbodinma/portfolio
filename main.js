@@ -123,6 +123,7 @@
       });
       placePip(true);
       fit(true);
+      if (typeof restartAuto === 'function') restartAuto();
     }
     tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i, false)));
     if (list) list.addEventListener('keydown', e => {
@@ -134,6 +135,36 @@
     root.querySelectorAll('.work-arrow').forEach(btn => {
       btn.addEventListener('click', () => select(current + Number(btn.dataset.dir), false));
     });
+    // Auto-advance: a loader rings the selected tab for 40 seconds, then the next project shows.
+    // It only counts while the section is on screen and the browser tab is visible.
+    const DWELL = 40000, ring = pip && pip.querySelector('.work-ring rect');
+    let timer = 0, startedAt = 0, remaining = DWELL, onScreen = false;
+    const ringTo = (left, ms) => {
+      if (!ring) return;
+      ring.style.transition = 'none';
+      ring.style.strokeDashoffset = (100 * left / DWELL).toFixed(2);
+      if (ms) { ring.getBoundingClientRect(); ring.style.transition = `stroke-dashoffset ${ms}ms linear`; ring.style.strokeDashoffset = '0'; }
+    };
+    const running = () => onScreen && !document.hidden;
+    const run = () => {
+      clearTimeout(timer);
+      if (!running()) { ringTo(remaining, 0); return; }
+      startedAt = performance.now();
+      ringTo(remaining, remaining);
+      timer = setTimeout(() => select(current + 1, false), remaining);
+    };
+    const hold = () => {
+      if (!startedAt) return;
+      clearTimeout(timer);
+      remaining = Math.max(0, remaining - (performance.now() - startedAt));
+      startedAt = 0;
+      ringTo(remaining, 0);
+    };
+    var restartAuto = () => { clearTimeout(timer); startedAt = 0; remaining = DWELL; run(); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; onScreen ? run() : hold(); }, { threshold: 0.35 }).observe(frame || root);
+    } else { onScreen = true; }
+    document.addEventListener('visibilitychange', () => { document.hidden ? hold() : run(); });
     select(current, false);
     fit(false);
     window.addEventListener('resize', () => { placePip(false); fit(false); });

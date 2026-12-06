@@ -673,3 +673,7 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body .fd-card{box-shadow:none}
 /* No drop shadow on any phone frame */
 .phone{box-shadow:inset 0 0 0 2px #2a2a2a!important}
+/* More room between text and the image that follows it */
+.body p + .frame, .body p + .shot, .body p + .clip, .body p + .stage,
+.body p + .limits, .body p + .findings, .body p + .concept-switch, .body p + [data-switch],
+.body p + figure{margin-top:56px}

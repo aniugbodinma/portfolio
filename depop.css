@@ -696,3 +696,39 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body .findings + p{margin-top:64px}
 .body .r-label + p{margin-top:0}
 .body .r-label + .r-list{margin-top:0}.body .r-list li{margin-bottom:10px}
+/* What shipped: before / after with the stat linked to the changed button */
+.body .ba{position:relative;margin:32px 0 0;display:grid;gap:56px}
+.ba-half{position:relative;display:grid;gap:20px;justify-items:center}
+.ba-copy{max-width:420px;text-align:left;justify-self:stretch}
+.body .ba-copy p{font-size:15px;line-height:1.6;margin:0 0 12px}
+.body .ba-copy .ba-lab{font:600 18px/1.3 Inter,system-ui,sans-serif;color:var(--ink);margin-bottom:10px}
+.body .ba-stat{margin-top:20px!important}
+.ba-phone.phone{width:100%;max-width:230px;margin:0;padding:7px;border-radius:36px}
+.ba-phone.phone::before{top:7px;height:17px}
+.ba-screen{position:relative;border-radius:29px;overflow:hidden;background:#fff}
+.ba-screen img{display:block;width:100%;height:auto}
+.ba-before .ba-screen img{filter:grayscale(.15) brightness(.86)}
+.ba-hl{position:absolute;border:2px solid #e8a23a;border-radius:999px;box-shadow:0 0 0 4px rgba(232,162,58,.18);pointer-events:none}
+.ba-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;display:none}
+.ba-line path{fill:none;stroke:#e8a23a;stroke-width:1.5;stroke-dasharray:5 5}
+@media (min-width:900px){
+  .body .ba{grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .ba-half{grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:24px;align-items:center;justify-items:stretch}
+  .ba-phone.phone{max-width:none}
+  .ba-after .ba-copy{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+  .ba-after .ba-stat{margin-top:auto!important;padding-top:40px}
+  .ba-line{display:block}
+}
+@media (min-width:1200px){ .body .ba{ width:calc(100% + 200px); margin-left:-100px } }
+@media (min-width:900px) and (max-width:1199px){ .body .ba{ width:calc(100% + 80px); margin-left:-40px } }
+@media (min-width:900px){
+  .body .ba{gap:32px}
+  .ba-half{grid-template-columns:minmax(0,1fr) minmax(0,180px);gap:20px}
+  .body .ba-copy p{font-size:14px;line-height:1.55}
+  .body .ba-copy .ba-lab{font-size:17px}
+}
+@media (min-width:900px){
+  .ba-half{align-items:start}
+  .ba-copy, .ba-after .ba-copy{align-self:start;display:block;padding-top:104px}
+  .ba-after .ba-stat{margin-top:44px!important;padding-top:0}
+}

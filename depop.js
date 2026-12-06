@@ -224,3 +224,19 @@ document.querySelectorAll('.findings').forEach(function(f){
   });}
   place(); addEventListener('load',place); addEventListener('resize',place);
 })();
+
+/* What shipped: dashed line from the stat to the highlighted button */
+document.querySelectorAll('.ba-after').forEach(function(h){
+  var svg=h.querySelector('.ba-line'), path=svg&&svg.querySelector('path'), st=h.querySelector('.ba-copy p:not(.ba-lab):not(.ba-stat)'), hl=h.querySelector('.ba-hl');
+  if(!path||!st||!hl) return;
+  function draw(){
+    if(getComputedStyle(svg).display==='none') return;
+    var o=h.getBoundingClientRect(), a=st.getBoundingClientRect(), b=hl.getBoundingClientRect();
+    var range=document.createRange(); range.selectNodeContents(st); var t=range.getBoundingClientRect();
+    var x1=Math.min(t.right,a.right)-o.left+10, y1=a.top-o.top+a.height/2, x2=b.left-o.left-6, y2=b.top-o.top+b.height/2;
+    var mx=(x1+x2)/2;
+    path.setAttribute('d','M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+x2+' '+y2);
+  }
+  draw(); addEventListener('load',draw); addEventListener('resize',draw);
+  if('ResizeObserver' in window) new ResizeObserver(draw).observe(h);
+});

@@ -664,3 +664,10 @@ body { font-size: 15.5px; line-height: 1.65; }
 @media (min-width:900px) and (max-width:1199px){ .body .findings{ width:calc(100% + 80px); margin-left:-40px } }
 /* Problem diagram cards: no shadow */
 .lim-card,.lim-card:hover,.lim-card:focus-visible,.limits[data-on] .lim-card{box-shadow:none!important}
+/* Findings: compact Pro/Con cards, like the problem diagram */
+@media (min-width:721px){
+  .fd-cards{align-self:center;grid-template-rows:auto auto;gap:clamp(48px,7vw,88px);height:auto}
+  .body .fd-card{display:block;padding:18px 18px 20px;font-size:14px;max-width:250px;justify-self:start}
+  .body .fd-card strong{font-size:14px;margin-bottom:4px}
+}
+.body .fd-card{box-shadow:none}

@@ -547,3 +547,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 @media (min-width:900px) and (max-width:1199px){
   .stage, .frame, .shot, .clip, .compare, .stats, .body .limits { width: calc(100% + 80px); margin-left: -40px; }
 }
+.body .r-lead{margin:44px 0 16px}

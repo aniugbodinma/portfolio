@@ -763,3 +763,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 .ba-line{display:none!important}
 @media (max-width:560px){.body .ba{grid-template-columns:1fr;gap:48px}.ba-col .ba-phone.phone{max-width:230px}}
 .body .ba-text{max-width:300px}
+.body .ws-stat strong{font-weight:700;color:var(--ink)}

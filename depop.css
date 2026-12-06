@@ -695,3 +695,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body .fd-stat p{font-size:14px!important}
 .body .findings + p{margin-top:64px}
 .body .r-label + p{margin-top:0}
+.body .r-label + .r-list{margin-top:0}.body .r-list li{margin-bottom:10px}

@@ -677,3 +677,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body p + .frame, .body p + .shot, .body p + .clip, .body p + .stage,
 .body p + .limits, .body p + .findings, .body p + .concept-switch, .body p + [data-switch],
 .body p + figure{margin-top:56px}
+.fd-num{display:inline;padding:0;border-radius:0;background:none;color:var(--ink);font-weight:700}

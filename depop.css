@@ -662,3 +662,5 @@ body { font-size: 15.5px; line-height: 1.65; }
 }
 @media (min-width:1200px){ .body .findings{ width:calc(100% + 200px); margin-left:-100px } }
 @media (min-width:900px) and (max-width:1199px){ .body .findings{ width:calc(100% + 80px); margin-left:-40px } }
+/* Problem diagram cards: no shadow */
+.lim-card,.lim-card:hover,.lim-card:focus-visible,.limits[data-on] .lim-card{box-shadow:none!important}

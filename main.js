@@ -149,10 +149,13 @@
     const running = () => onScreen && !document.hidden && !stopped;
     // the first scroll after the case studies are in view stops auto-switching and removes the loader for this visit
     const stopAuto = () => {
-      if (stopped || !onScreen || gliding) return;
+      if (stopped || gliding || !pip || !pip.classList.contains('no-bg') || (window.scrollY || 0) < 60) return;
       stopped = true; clearTimeout(timer); startedAt = 0;
       if (pip) pip.classList.add('is-off');
     };
+    // the grey highlight behind the selected logo goes as soon as the page scrolls at all; the loader ring stays until the next scroll
+    const dropBg = () => { if ((window.scrollY || 0) > 2 && pip) { pip.classList.add('no-bg'); removeEventListener('scroll', dropBg); } };
+    addEventListener('scroll', dropBg, { passive: true }); dropBg();
     addEventListener('wheel', stopAuto, { passive: true });
     addEventListener('touchmove', stopAuto, { passive: true });
     addEventListener('keydown', e => { if (['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].includes(e.key)) stopAuto(); });

@@ -409,3 +409,4 @@ html.lenis,html.lenis body{height:auto}
 .work-panel{padding:48px 40px 56px}
 .work-copy h3{margin-bottom:32px}
 .work-pip.is-off{opacity:0;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .8s cubic-bezier(.22,1,.36,1)}
+.work-pip.no-bg{background:transparent!important}

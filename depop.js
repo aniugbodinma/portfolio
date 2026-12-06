@@ -112,3 +112,25 @@
   cards.addEventListener('mouseleave',function(){ release(0); });
   fig.addEventListener('focusout',function(e){ if(!fig.contains(e.relatedTarget)) release(0); });
 })();
+
+/* Problem diagram connectors: drawn in real pixels so the elbows are crisp rounded right angles at any size */
+(function(){
+  var fig=document.querySelector('.limits'); if(!fig) return;
+  var svg=fig.querySelector('.lim-lines'); if(!svg) return;
+  var R=14;
+  function draw(){
+    var w=svg.clientWidth, h=svg.clientHeight; if(!w||!h) return;
+    svg.setAttribute('viewBox','0 0 '+w+' '+h); svg.setAttribute('preserveAspectRatio','none');
+    var cy=h/2, x=Math.round(w*.45), r=Math.min(R, x/2, h/6);
+    var tops={actions:h/6, grid:cy, active:h*5/6};
+    svg.querySelectorAll('path').forEach(function(p){
+      var ty=tops[p.dataset.k], d;
+      if(Math.abs(ty-cy)<1) d='M0 '+cy+' H'+w;
+      else { var s=ty<cy?-1:1;
+        d='M0 '+cy+' H'+(x-r)+' Q'+x+' '+cy+' '+x+' '+(cy+s*r)+' V'+(ty-s*r)+' Q'+x+' '+ty+' '+(x+r)+' '+ty+' H'+w; }
+      p.setAttribute('d',d);
+    });
+  }
+  draw();
+  if('ResizeObserver' in window) new ResizeObserver(draw).observe(svg); else addEventListener('resize',draw);
+})();

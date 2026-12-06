@@ -44,11 +44,17 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
 .a .t.on::before{transform:scale(1) rotate(0);opacity:1}
 .a .t.on .tile{transform:rotate(-7deg) scale(1.05);box-shadow:0 0 0 .055em #fff,0 .07em .16em rgba(0,0,0,.18)}
 
-/* B — highlighter: a marker swipe in your palette runs behind the tile and the words beside it */
-.b .t::before{left:-38%;right:-38%;top:18%;bottom:6%;background:var(--c);mix-blend-mode:multiply;border-radius:.06em .22em .08em .26em;
-  transform:skewX(-10deg) rotate(-2deg) scaleX(0);transform-origin:0 50%;transition:transform .42s cubic-bezier(.65,0,.25,1)}
-.b .t.on::before{transform:skewX(-10deg) rotate(-2deg) scaleX(1)}
+/* B — highlighter: the company name appears above the tile with a marker swipe behind it */
+.hl{display:none}
+.b .hl{display:block;position:absolute;left:50%;bottom:calc(100% + .14em);transform:translateX(-50%);z-index:2;pointer-events:none;
+  white-space:nowrap;font:500 .4em/1 "Libre Caslon Condensed",Georgia,serif;color:#111;padding:.14em .4em .18em;isolation:isolate}
+.b .hl::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);border-radius:.08em .3em .1em .35em;
+  transform:skewX(-10deg) rotate(-2deg) scaleX(0);transform-origin:0 50%;transition:transform .38s cubic-bezier(.65,0,.25,1)}
+.b .hl span{display:inline-block;opacity:0;transform:translateY(.15em);transition:opacity .2s,transform .3s}
+.b .t.on .hl::before{transform:skewX(-10deg) rotate(-2deg) scaleX(1)}
+.b .t.on .hl span{opacity:1;transform:none;transition-delay:.12s}
 .b .t.on .tile{transform:scale(1.04)}
+.row .hl{font-size:.36em}
 
 /* C — holographic: a shimmering rainbow halo and a light sweep across the logo */
 @property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
@@ -77,7 +83,7 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
 </section>
 <section class="opt b">
   <div class="panel">
-    <div class="head"><h2>B · Highlighter</h2><span>A marker swipe in your palette runs behind the logo and the words beside it.</span></div>
+    <div class="head"><h2>B · Highlighter</h2><span>The company name appears above the logo with a marker swipe in your colour behind it.</span></div>
     <p class="hero" data-tiles></p>
     <div class="row" data-row></div>
   </div>
@@ -93,16 +99,16 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
 <script>
 {
   const B = {
-    me: { img: '../images/me-square.png', alt: 'Dinma Aniugbo' },
-    monday: { img: '../images/monday-square.png', alt: 'monday.com' },
-    depop: { img: '../images/depop-square.png', alt: 'Depop' },
-    shopify: { img: '../images/shopify-square.png', alt: 'Shopify' }
+    me: { img: '../images/me-square.png', alt: 'Dinma Aniugbo', name: 'Dinma' },
+    monday: { img: '../images/monday-square.png', alt: 'monday.com', name: 'monday.com' },
+    depop: { img: '../images/depop-square.png', alt: 'Depop', name: 'Depop' },
+    shopify: { img: '../images/shopify-square.png', alt: 'Shopify', name: 'Shopify' }
   };
   const tile = (k) => {
     const b = B[k], art = k === 'me'
       ? `<img class="photo" src="${b.img}" alt="${b.alt}">`
       : `<img class="color" src="${b.img}" alt="${b.alt}"><i class="mono" style="--m:url(../images/mono/${k}.png)"></i>`;
-    return `<span class="t" data-k="${k}" tabindex="0"><span class="tile">${art}</span></span>`;
+    return `<span class="t" data-k="${k}" tabindex="0"><span class="tile">${art}</span><span class="hl" aria-hidden="true"><span>${b.name}</span></span></span>`;
   };
   document.querySelectorAll('[data-tiles]').forEach(p => {
     p.innerHTML = `Hi, I’m Dinma ${tile('me')} I combine strategy, customer insights ${tile('monday')} and AI to simplify complexity ${tile('depop')} and design products ${tile('shopify')} that drive business impact.`;

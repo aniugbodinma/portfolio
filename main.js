@@ -6,7 +6,7 @@
   // Smooth, eased scrolling for the whole page (Lenis), driven by the GSAP ticker so scroll effects stay in step
   let lenis = null;
   if (window.Lenis && !reduce) {
-    lenis = new Lenis({ duration: 2.2, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: true, wheelMultiplier: 0.6 });
+    lenis = new Lenis({ duration: 2.8, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: true, wheelMultiplier: 0.45 });
     if (hasGsap) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
     else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
   }
@@ -16,8 +16,8 @@
     if (gliding) return;
     if (!lenis) { if (typeof target === 'number') window.scrollTo(0, target); else target.scrollIntoView({ block: 'start' }); return; }
     gliding = true;
-    lenis.scrollTo(target, { duration: 3.2, easing: easeInOut, lock: true, force: true, onComplete: () => { gliding = false; } });
-    setTimeout(() => { gliding = false; }, 3700);
+    lenis.scrollTo(target, { duration: 4.5, easing: easeInOut, lock: true, force: true, onComplete: () => { gliding = false; } });
+    setTimeout(() => { gliding = false; }, 5000);
   };
 
   // Placeholder gradients on the strip slots (match the inline images)
@@ -328,8 +328,8 @@
     if (dockST) dockST.kill();
     dockST = ScrollTrigger.create({
       trigger: '.projects',
-      start: 'top 92%',
-      end: 'top 48%',
+      start: 'top 100%',
+      end: 'top 15%',
       scrub: true,
       invalidateOnRefresh: false,
       onUpdate: self => applyLogoDock(self.progress)

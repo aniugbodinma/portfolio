@@ -646,3 +646,9 @@ body { font-size: 15.5px; line-height: 1.65; }
   .body .findings{grid-template-columns:minmax(0,230px) 110px minmax(0,250px)}
   .fd-stat{grid-template-columns:minmax(0,380px) minmax(0,240px);gap:36px}
 }
+/* Findings: Pro/Con cards together match the phone's height */
+@media (min-width:721px){
+  .fd-cards{align-self:stretch;height:auto;grid-template-rows:1fr 1fr;gap:16px;align-items:stretch}
+  .body .fd-card{display:flex;flex-direction:column;justify-content:center;padding:24px 22px;font-size:15px}
+  .body .fd-card strong{font-size:15px;margin-bottom:8px}
+}

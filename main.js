@@ -135,9 +135,9 @@
     root.querySelectorAll('.work-arrow').forEach(btn => {
       btn.addEventListener('click', () => select(current + Number(btn.dataset.dir), false));
     });
-    // Auto-advance: a loader rings the selected tab for 40 seconds, then the next project shows.
+    // Auto-advance: a loader rings the selected tab for 30 seconds, then the next project shows.
     // It only counts while the section is on screen and the browser tab is visible.
-    const DWELL = 40000, ring = pip && pip.querySelector('.work-ring rect');
+    const DWELL = 30000, ring = pip && pip.querySelector('.work-ring rect');
     let timer = 0, startedAt = 0, remaining = DWELL, onScreen = false;
     const ringTo = (left, ms) => {
       if (!ring) return;

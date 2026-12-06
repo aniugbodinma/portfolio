@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="depop.css?v=65">
+<link rel="stylesheet" href="depop.css?v=66">
 <link rel="preload" as="image" href="images/depop/media/manage-listings-flow-poster.webp">
 </head>
 <body>
@@ -116,7 +116,12 @@
     <h2 id="tried">Exploration</h2>
     <p>I designed different variants of a solution and took them into a user testing session to get feedback from sellers.</p>
 
-    <p class="r-label">Concept A</p>
+    <div data-switch class="concept-switch">
+      <div class="steps" role="tablist" aria-label="Concepts">
+        <button type="button" role="tab" id="tab-ca" aria-controls="panel-ca" aria-selected="true">Concept A</button>
+        <button type="button" role="tab" id="tab-cb" aria-controls="panel-cb" aria-selected="false" tabindex="-1">Concept B</button>
+      </div>
+      <div id="panel-ca" data-panel role="tabpanel" aria-labelledby="tab-ca">
     <p><strong>Tabs:</strong> making it easy and fast for sellers to identify their active listings to manage.</p>
     <div class="frame tabs-demo-wrap">
       <div class="phone td-phone">
@@ -142,8 +147,8 @@
       </div>
       </div>
     </div>
-
-    <p class="r-label">Concept B</p>
+      </div>
+      <div id="panel-cb" data-panel role="tabpanel" aria-labelledby="tab-cb" hidden>
     <p><strong>Pop up:</strong> making it easy for sellers to discover bulk management actions.</p>
     <div class="frame tabs-demo-wrap">
       <div class="phone td-phone">
@@ -157,6 +162,8 @@
         <button type="button" class="td-hit" data-go="sold" style="left:3%;top:54%;width:52%;height:7%" aria-pressed="false">Boost</button>
         <button type="button" class="td-hit" data-go="active" style="left:0;top:5%;width:14%;height:6%" aria-pressed="true">Back</button>
       </div>
+      </div>
+    </div>
       </div>
     </div>
 

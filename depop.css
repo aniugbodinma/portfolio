@@ -604,3 +604,6 @@ body { font-size: 15.5px; line-height: 1.65; }
 /* Blur behind text: 750px fully blurred (50px past the text each side) + 64px fade */
 .intro::before { left: -114px; right: -114px; }
 .body::before { left: -114px; right: -114px; }
+/* Concept A / B tabs */
+.concept-switch{margin-top:36px}
+.concept-switch [data-panel] > p:first-child{margin-top:20px}

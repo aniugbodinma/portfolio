@@ -443,3 +443,30 @@ html.lenis,html.lenis body{height:auto}
 .cursor-arrow .cur-line path{fill:none;stroke:rgba(17,17,17,.55);stroke-width:1.2;stroke-linejoin:round}
 .cursor-arrow.view .cur-glass,.cursor-arrow.view .cur-line{transform:scale(1.18)}
 .cursor-arrow.navhover .cur-glass,.cursor-arrow.navhover .cur-line{transform:scale(.9)}
+
+/* Glassier arrow */
+.cursor.cursor-arrow{width:28px !important;height:36px !important}
+.cursor-arrow .cur-glass,.cursor-arrow .cur-line{transform-origin:3px 3px}
+.cursor-arrow .cur-glass{background:linear-gradient(155deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.18) 45%,rgba(200,225,255,.22) 70%,rgba(255,255,255,.5) 100%);
+  -webkit-backdrop-filter:blur(7px) saturate(220%) brightness(1.08);backdrop-filter:blur(7px) saturate(220%) brightness(1.08)}
+.cursor-arrow .cur-line path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.cursor-arrow .cur-line .rim{stroke:rgba(255,255,255,.95);stroke-width:2.4}
+.cursor-arrow .cur-line .edge{stroke:rgba(17,17,17,.42);stroke-width:.9}
+.cursor-arrow .cur-line .shine{stroke:rgba(255,255,255,.9);stroke-width:1.3}
+
+.cursor-arrow .cur-shadow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-origin:3px 3px;transform:translate(1.5px,2.5px);transition:transform .35s cubic-bezier(.25,1,.5,1)}
+.cursor-arrow .cur-shadow path{fill:rgba(20,30,50,.22);filter:blur(2px)}
+.cursor-arrow.view .cur-shadow{transform:translate(1.5px,2.5px) scale(1.18)}
+.cursor-arrow.navhover .cur-shadow{transform:translate(1.5px,2.5px) scale(.9)}
+.cursor-arrow .cur-glass{background:linear-gradient(155deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.35) 40%,rgba(210,228,250,.35) 72%,rgba(255,255,255,.7) 100%)}
+.cursor-arrow .cur-line .rim{stroke-width:2.8}
+.cursor-arrow .cur-line .edge{stroke:rgba(17,17,17,.35)}
+
+.cursor-arrow .cur-line .rim,.cursor-arrow .cur-line .edge{display:none}
+
+.cursor-arrow .cur-line{display:none}
+.cursor-arrow .cur-shadow{transform:translate(1px,1.6px)}
+.cursor-arrow.view .cur-shadow{transform:translate(1px,1.6px) scale(1.18)}
+.cursor-arrow.navhover .cur-shadow{transform:translate(1px,1.6px) scale(.9)}
+.cursor-arrow .cur-shadow path{fill:rgba(20,30,50,.34);filter:blur(1.3px)}
+.cursor-arrow .cur-glass{background:linear-gradient(155deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.45) 45%,rgba(205,222,245,.5) 75%,rgba(255,255,255,.85) 100%)}

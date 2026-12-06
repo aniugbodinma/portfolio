@@ -50,6 +50,21 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
 .float{position:absolute;width:.6em;height:.6em;left:-.3em;top:-.3em;animation:float 1.4s ease-out forwards}
 .float svg{width:100%;height:100%;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 @keyframes float{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-1.9em) scale(1) rotate(var(--r));opacity:0}}
+/* idea 2 effect switcher */
+.fxpick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-6px 0 26px}
+.fxpick button{appearance:none;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font:500 17px/1 "Libre Caslon Condensed",Georgia,serif;background:#eee;color:#111;cursor:pointer}
+.fxpick button[aria-pressed=true]{background:#111;color:#fff}
+.fxpick button:focus-visible{outline:2px solid #2f6fe0;outline-offset:2px}
+/* stickers: chunky filled objects that bounce out in an arc */
+.pop{position:absolute;left:0;top:0;width:var(--s,.8em);height:var(--s,.8em);margin:calc(var(--s,.8em)/-2) 0 0 calc(var(--s,.8em)/-2);animation:pop 1.5s cubic-bezier(.2,1.4,.4,1) forwards;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+.pop svg{width:100%;height:100%;stroke:#1c1c1c;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.pop.emo{font-size:var(--s,.8em);width:auto;height:auto;line-height:1;margin:-.5em 0 0 -.5em;filter:none}
+@keyframes pop{0%{transform:translate(0,0) scale(0) rotate(0);opacity:1}35%{transform:translate(var(--x),var(--y)) scale(1.15) rotate(var(--r));opacity:1}55%{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}80%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + .5em)) scale(.9) rotate(var(--r));opacity:0}}
+/* word pop: a bold comic word bursts out above */
+.word{position:absolute;left:0;top:0;transform-origin:50% 100%;white-space:nowrap;font:700 .42em/1 "Libre Caslon Condensed",Georgia,serif;padding:.3em .55em .32em;border-radius:.5em;background:var(--c);color:var(--tc,#fff);border:2px solid #1c1c1c;box-shadow:3px 3px 0 #1c1c1c;animation:word 2s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes word{0%{transform:translate(-50%,0) scale(0) rotate(0)}30%{transform:translate(-50%,-2.3em) scale(1.12) rotate(-6deg)}45%{transform:translate(-50%,-2.3em) scale(1) rotate(-4deg)}80%{opacity:1}100%{transform:translate(-50%,-2.6em) scale(1) rotate(-4deg);opacity:0}}
+.star{position:absolute;left:0;top:0;width:.32em;height:.32em;margin:-.16em 0 0 -.16em;animation:pop 1.2s cubic-bezier(.2,1.4,.4,1) forwards}
+.star svg{width:100%;height:100%;stroke:#1c1c1c;stroke-width:1.4;stroke-linejoin:round}
 
 /* 3 — palette green tint; ripple ring; fact bubble */
 .o3 .t{--rest:#d0e042;--ink:#111}
@@ -62,7 +77,23 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
 .o3 .t.on .bubble{opacity:1;transform:translate(-50%,0) scale(1)}
 .row .bubble{font-size:15px}
 
-@media(prefers-reduced-motion:reduce){.bit,.float,.ring{display:none}.tile,.bubble,.tile .color{transition:none}}
+/* party popper: shoots far out over the words, then drifts down under gravity */
+.t.on{z-index:10}
+.pp{position:absolute;left:0;top:0;animation:pp var(--d,1.9s) forwards;animation-delay:var(--w,0s);opacity:0}
+.pp.obj{width:var(--s,.62em);height:var(--s,.62em);margin:calc(var(--s,.62em)/-2) 0 0 calc(var(--s,.62em)/-2);filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+.pp.obj svg{width:100%;height:100%;stroke:#1c1c1c;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.pp.emo{font-size:var(--s,.6em);line-height:1;margin:-.5em 0 0 -.5em}
+.pp.cf{width:.09em;height:.24em;margin:-.12em 0 0 -.045em;border-radius:.03em;background:var(--c)}
+.pp.cf.dot{width:.13em;height:.13em;border-radius:50%}
+.pp.cf.curl{width:.3em;height:.12em;background:none;border:.045em solid var(--c);border-color:var(--c) transparent transparent;border-radius:50%}
+@keyframes pp{
+  0%{transform:translate(0,0) scale(.2) rotate(0);opacity:1;animation-timing-function:cubic-bezier(.05,.7,.25,1)}
+  32%{transform:translate(var(--x),var(--y)) scale(1.1) rotate(var(--r));opacity:1;animation-timing-function:cubic-bezier(.45,0,.9,.6)}
+  78%{opacity:1}
+  100%{transform:translate(calc(var(--x) * 1.12),calc(var(--y) + var(--fall,1.6em))) scale(.85) rotate(calc(var(--r) * 2.2));opacity:0}}
+.pop-flash{position:absolute;left:0;top:0;width:1.4em;height:1.4em;margin:-.7em 0 0 -.7em;border-radius:50%;border:.06em solid var(--c);animation:flash .45s ease-out forwards}
+@keyframes flash{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bit,.float,.ring,.pop,.word,.star,.pp,.pop-flash{display:none}.tile,.bubble,.tile .color{transition:none}}
 </style></head>
 <body>
 <header class="top">
@@ -80,7 +111,12 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
 
 <section class="opt o2">
   <div class="panel">
-    <div class="head"><h2>2 · Grey and little objects</h2><span>Muted grey tiles. Colour returns and themed icons float up.</span></div>
+    <div class="head"><h2>2 · Grey with a fun pop</h2><span>Grey tiles, dark logos. Colour returns and a party popper goes off over the words. Pick what flies out:</span></div>
+    <div class="fxpick" role="group" aria-label="Hover effect">
+      <button type="button" data-fx="sticker" aria-pressed="true">Stickers</button>
+      <button type="button" data-fx="emoji" aria-pressed="false">Emoji</button>
+      <button type="button" data-fx="word" aria-pressed="false">Word pop</button>
+    </div>
     <p class="hero" data-tiles></p>
     <div class="row" data-row></div>
   </div>
@@ -124,6 +160,37 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
   });
   document.querySelectorAll('[data-row]').forEach(r => { r.innerHTML = ['monday', 'depop', 'shopify'].map(tile).join(''); });
 
+  // idea 2 pops: filled stickers, emoji, or a comic word
+  const STICK = {
+    me: [
+      '<path fill="#ffcc00" d="M7 11V6.5a1.5 1.5 0 013 0V10V4.5a1.5 1.5 0 013 0V10V5.5a1.5 1.5 0 013 0V12l1-1.5a1.6 1.6 0 012.6 1.8L17 17c-1.2 2.4-3 4-6 4-3.5 0-5.5-2.5-5.5-5.5V11a1 1 0 011.5 0z"/>',
+      '<path fill="#f095b1" d="M12 20.5S3.5 15.5 3.5 9.2A4.3 4.3 0 0112 7a4.3 4.3 0 018.5 2.2c0 6.3-8.5 11.3-8.5 11.3z"/>',
+      '<path fill="#967cef" d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>'
+    ],
+    monday: [
+      '<rect fill="#00d647" x="3" y="3" width="18" height="18" rx="5"/><path fill="none" stroke="#fff" stroke-width="2.6" d="M7.5 12.5l3 3 6-7"/>',
+      '<rect fill="#fff" x="3" y="4" width="18" height="17" rx="3"/><path fill="#ff3d57" d="M3 7a3 3 0 013-3h12a3 3 0 013 3v2H3z"/><path fill="none" d="M8 2v4M16 2v4"/><rect fill="#ffcb00" x="7" y="12" width="4" height="4" rx="1"/>',
+      '<path fill="#6161ff" d="M12 2c4 2 6 6 6 10l-2 4H8l-2-4c0-4 2-8 6-10z"/><circle fill="#fff" cx="12" cy="9.5" r="2"/><path fill="#ffcb00" d="M9 16l3 6 3-6z"/>'
+    ],
+    depop: [
+      '<path fill="#e10020" d="M8.5 3L3 6l2 4.5 2.2-1V21h9.6V9.5l2.2 1L21 6l-5.5-3c-.6 1.6-2 2.5-3.5 2.5S9.1 4.6 8.5 3z"/>',
+      '<path fill="#ff5c75" d="M12 20.5S3.5 15.5 3.5 9.2A4.3 4.3 0 0112 7a4.3 4.3 0 018.5 2.2c0 6.3-8.5 11.3-8.5 11.3z"/>',
+      '<path fill="#ffe2e7" d="M3 12.5V4a1 1 0 011-1h8.5L21 11.5 12.5 20z"/><circle fill="#fff" cx="7.5" cy="7.5" r="1.6"/><path fill="none" stroke="#e10020" stroke-width="1.8" d="M10 13l4-4"/>'
+    ],
+    shopify: [
+      '<path fill="#95bf47" d="M4.5 8h15l-1.2 13H5.7z"/><path fill="none" stroke-width="1.8" d="M9 8V6.5a3 3 0 016 0V8"/>',
+      '<circle fill="#ffcb00" cx="12" cy="12" r="9"/><circle fill="none" cx="12" cy="12" r="6.2"/><path fill="none" stroke-width="1.8" d="M12 8.5v7M10 10.2h3a1.4 1.4 0 010 2.8h-2a1.4 1.4 0 000 2.8h3"/>',
+      '<path fill="#d9a066" d="M3 8l9-5 9 5v8.5l-9 5-9-5z"/><path fill="none" d="M3 8l9 5 9-5M12 13v8.5"/><path fill="#f3d3a8" d="M7.5 5.5l9 5v3l-2 1v-3l-9-5z"/>'
+    ]
+  };
+  const EMO = { me: ['👋', '✨', '💛'], monday: ['✅', '📅', '🚀'], depop: ['👕', '❤️', '🏷️'], shopify: ['🛍️', '💸', '📦'] };
+  const WORD = { me: ['Hi!', '#ffcc00', '#1c1c1c'], monday: ['Done!', '#00d647', '#1c1c1c'], depop: ['+32%!', '#e10020', '#fff'], shopify: ['Ship it!', '#95bf47', '#1c1c1c'] };
+  let mode = 'sticker';
+  document.querySelectorAll('.fxpick button').forEach(btn => btn.addEventListener('click', () => {
+    mode = btn.dataset.fx;
+    document.querySelectorAll('.fxpick button').forEach(o => o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'));
+  }));
+
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const burst = (t) => {
     if (still) return;
@@ -135,13 +202,31 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
         fx.insertAdjacentHTML('beforeend', `<i class="bit" style="background:${b.colors[i % 4]};--x:${(Math.cos(a) * d).toFixed(2)}em;--y:${(Math.sin(a) * d).toFixed(2)}em;--r:${Math.round(Math.random() * 360)}deg"></i>`);
       }
     } else if (opt.contains('o2')) {
-      b.icons.forEach((ic, i) => {
-        fx.insertAdjacentHTML('beforeend', `<span class="float" style="--c:${b.colors[i % 3]};--x:${(i - 1) * .7}em;--r:${(i - 1) * 18}deg;animation-delay:${i * .12}s"><svg viewBox="0 0 24 24">${ICON[ic]}</svg></span>`);
-      });
-    } else {
+      // party popper: a flash, a fan of confetti and three objects shooting out over the words
+      const rnd = (lo, hi) => lo + Math.random() * (hi - lo);
+      const add = (cls, style, inner = '') => fx.insertAdjacentHTML('beforeend', `<span class="pp ${cls}" aria-hidden="true" style="${style}">${inner}</span>`);
+      fx.insertAdjacentHTML('beforeend', `<i class="pop-flash" style="--c:${b.colors[0]}"></i>`);
+      // confetti: all the way round, mostly up and out, far past the tile
+      for (let i = 0; i < 26; i++) {
+        const a = rnd(-Math.PI, 0) * 1.25 + Math.PI * .125 - (i % 5 === 0 ? Math.PI : 0), d = rnd(1.4, 3.6);
+        const kind = ['', 'dot', 'curl'][i % 3];
+        add(`cf ${kind}`, `--c:${b.colors[i % b.colors.length]};--x:${(Math.cos(a) * d * 1.35).toFixed(2)}em;--y:${(Math.sin(a) * d).toFixed(2)}em;--r:${Math.round(rnd(-540, 540))}deg;--d:${rnd(1.6, 2.3).toFixed(2)}s;--w:${rnd(0, .08).toFixed(2)}s;--fall:${rnd(1.2, 2.4).toFixed(2)}em`);
+      }
+      // the three objects land out in the sentence: left, top and right
+      const spots = [[-2.6, -1.3, -22], [.2, -2.3, 8], [2.7, -1.1, 24]];
+      if (mode === 'word') {
+        const w = WORD[k];
+        fx.insertAdjacentHTML('beforeend', `<span class="word" style="--c:${w[1]};--tc:${w[2]}">${w[0]}</span>`);
+      } else {
+        spots.forEach(([x, y, r], i) => {
+          const body = mode === 'sticker' ? `<svg viewBox="0 0 24 24">${STICK[k][i]}</svg>` : EMO[k][i];
+          add(mode === 'sticker' ? 'obj' : 'emo', `--x:${x}em;--y:${y}em;--r:${r}deg;--d:2.1s;--w:${(i * .05).toFixed(2)}s;--fall:1.1em`, body);
+        });
+      }
+        } else {
       fx.insertAdjacentHTML('beforeend', `<i class="ring" style="--c:${b.colors[0]}"></i>`);
     }
-    setTimeout(() => { fx.innerHTML = ''; }, 1600);
+    setTimeout(() => { fx.innerHTML = ''; }, 2500);
   };
   const on = (t) => { if (!t.classList.contains('on')) { t.classList.add('on'); burst(t); } };
   const off = (t) => t.classList.remove('on');

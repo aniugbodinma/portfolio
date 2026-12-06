@@ -424,3 +424,7 @@ body { font-size: 15.5px; line-height: 1.65; }
 .removed-tag { position: absolute; left: 50%; top: var(--tag-top, 46%); transform: translate(-50%, -50%); z-index: 2;
   color: #ff2300; font-family: var(--sans); font-weight: 800; font-size: clamp(30px, 5vw, 52px); letter-spacing: .04em; text-transform: uppercase;
   line-height: 1; pointer-events: none; text-shadow: 0 2px 12px rgba(0,0,0,.18); }
+/* shorter: the two Seller Hub phones sit smaller and stay side by side on phones too */
+.frame-row.removed { width: min(100%, 470px); grid-template-columns: 1fr 1fr; gap: 14px; }
+.frame-row.removed::after { height: 100%; border-radius: 18px; }
+@media (max-width: 520px) { .frame-row.removed { width: 100%; gap: 10px; } .frame-row.removed img { border-radius: 12px; } .frame-row.removed::after { border-radius: 12px; } }

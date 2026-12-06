@@ -734,3 +734,8 @@ body { font-size: 15.5px; line-height: 1.65; }
 }
 .ba-hl{border-color:#1f9d6b;box-shadow:0 0 0 4px rgba(31,157,107,.18)}.ba-line path{stroke:#1f9d6b}
 .body p + .ba{margin-top:48px}
+.ba-shot{display:flex;flex-direction:column;align-items:center;width:100%}
+.ba-shot .ba-phone.phone{width:100%}
+.body .ba-cap{display:table;margin:16px auto 0;padding:5px 14px;border-radius:999px;background:#fff;color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.4;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+@media (min-width:900px){.ba-copy, .ba-after .ba-copy{padding-top:120px}}
+@media (max-width:899px){.ba-shot{max-width:230px;justify-self:center}}

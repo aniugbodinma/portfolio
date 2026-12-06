@@ -767,3 +767,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body .ba + .ws-next{margin-top:80px}
 .progress{height:4px}
 .body ul.ws-stat{margin:20px 0 0;padding-left:22px}.body ul.ws-stat li{margin:0;color:var(--ink)}.body ul.ws-stat + .ba{margin-top:48px!important}.body .ba + ul.ws-next{margin-top:80px}
+.body .ba-text{font-size:14px}

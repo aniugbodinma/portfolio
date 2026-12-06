@@ -212,3 +212,15 @@ document.querySelectorAll('.findings').forEach(function(f){
   draw(); addEventListener('load',draw);
   if('ResizeObserver' in window) new ResizeObserver(draw).observe(f); else addEventListener('resize',draw);
 });
+
+/* Testing: centre each "Concept" label over its phone */
+(function(){
+  var labels=[].slice.call(document.querySelectorAll('.r-label.r-center'));
+  function place(){labels.forEach(function(l){
+    var f=l.nextElementSibling, ph=f&&f.querySelector('.fd-phone'); if(!ph) return;
+    l.style.transform='';
+    var a=ph.getBoundingClientRect(), b=l.getBoundingClientRect();
+    l.style.transform='translateX('+Math.round((a.left+a.right)/2-(b.left+b.right)/2)+'px)';
+  });}
+  place(); addEventListener('load',place); addEventListener('resize',place);
+})();

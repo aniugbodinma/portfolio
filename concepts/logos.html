@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Logo hover ideas — Dinma Aniugbo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* Three hover ideas for the logo tiles, shown on the real hero sentence and work tabs */
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.top{padding:28px max(5vw,18px) 8px;max-width:1180px;margin:0 auto}
+.top h1{font-size:clamp(30px,4vw,46px);font-weight:500;line-height:1.05}
+.top p{font-size:18px;color:#555;margin-top:10px;max-width:60ch}
+.opt{max-width:1180px;margin:28px auto;padding:0 max(5vw,18px)}
+.panel{border-radius:28px;padding:clamp(26px,4vw,48px);background:#fff;box-shadow:0 24px 70px rgba(16,21,28,.06)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font-size:clamp(26px,3vw,34px);font-weight:500}
+.head span{font-size:15px;color:#666}
+.hero{font-size:clamp(28px,4.2vw,54px);font-weight:500;line-height:1.3;text-align:center;max-width:1000px;margin:0 auto}
+.row{display:flex;justify-content:center;gap:16px;margin-top:30px}
+.row .t{font-size:54px}
+.hint{text-align:center;font-size:14px;color:#888;margin-top:18px}
+
+/* tile: wrapper holds the effects, inner clips the art */
+.t{position:relative;display:inline-block;width:.9em;height:.9em;vertical-align:middle;top:-.06em;margin:0 .1em;cursor:pointer}
+.tile{position:absolute;inset:0;border-radius:32%;overflow:hidden;background:var(--rest);transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .color{opacity:0;transition:opacity .3s,clip-path .45s cubic-bezier(.25,1,.5,1)}
+.tile .mono{position:absolute;inset:0;background:var(--ink);-webkit-mask:var(--m) center/100% no-repeat;mask:var(--m) center/100% no-repeat;transition:opacity .3s}
+.tile .photo{filter:grayscale(1) contrast(1.05);transition:filter .35s,opacity .35s}
+.t.on .tile .color{opacity:1}
+.t.on .tile .mono{opacity:0}
+.t.on .tile .photo{filter:none;opacity:1;mix-blend-mode:normal}
+.fx{position:absolute;left:50%;top:50%;pointer-events:none;z-index:5}
+
+/* 1 — ink: black tiles, white marks; colour floods from the centre; confetti */
+.o1 .t{--rest:#111;--ink:#fff}
+.o1 .tile .color{opacity:1;clip-path:circle(0% at 50% 50%)}
+.o1 .t.on .tile .color{clip-path:circle(75% at 50% 50%)}
+.o1 .t.on .tile{transform:translateY(-6%) scale(1.1);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.o1 .tile .photo{opacity:.9}
+.bit{position:absolute;width:.16em;height:.16em;border-radius:30%;left:-.08em;top:-.08em;animation:fly .8s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes fly{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:0}}
+
+/* 2 — grey duotone; colour returns; themed objects float up */
+.o2 .t{--rest:#e9e9e9;--ink:#a3a3a3}
+.o2 .tile .photo{opacity:.55;mix-blend-mode:multiply}
+.o2 .t.on .tile{transform:scale(1.06)}
+.float{position:absolute;width:.6em;height:.6em;left:-.3em;top:-.3em;animation:float 1.4s ease-out forwards}
+.float svg{width:100%;height:100%;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes float{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-1.9em) scale(1) rotate(var(--r));opacity:0}}
+
+/* 3 — palette green tint; ripple ring; fact bubble */
+.o3 .t{--rest:#d0e042;--ink:#111}
+.o3 .tile .photo{opacity:1;mix-blend-mode:multiply}
+.o3 .t.on .tile{transform:scale(1.06)}
+.ring{position:absolute;width:1em;height:1em;left:-.5em;top:-.5em;border-radius:32%;border:2px solid var(--c);animation:ring .7s ease-out forwards}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.bubble{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,6px) scale(.9);opacity:0;background:#111;color:#fff;font:500 16px/1.2 "Libre Caslon Condensed",Georgia,serif;padding:9px 14px;border-radius:12px;white-space:nowrap;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1);z-index:6}
+.bubble::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#111}
+.o3 .t.on .bubble{opacity:1;transform:translate(-50%,0) scale(1)}
+.row .bubble{font-size:15px}
+
+@media(prefers-reduced-motion:reduce){.bit,.float,.ring{display:none}.tile,.bubble,.tile .color{transition:none}}
+</style></head>
+<body>
+<header class="top">
+  <h1>Logo hover ideas</h1>
+  <p>Hover over a tile, or tap it on your phone. Each idea is shown on your hero sentence and on the work tabs.</p>
+</header>
+
+<section class="opt o1">
+  <div class="panel">
+    <div class="head"><h2>1 · Ink and confetti</h2><span>Black tiles, white logos. Colour floods in and confetti pops.</span></div>
+    <p class="hero" data-tiles></p>
+    <div class="row" data-row></div>
+  </div>
+</section>
+
+<section class="opt o2">
+  <div class="panel">
+    <div class="head"><h2>2 · Grey and little objects</h2><span>Muted grey tiles. Colour returns and themed icons float up.</span></div>
+    <p class="hero" data-tiles></p>
+    <div class="row" data-row></div>
+  </div>
+</section>
+
+<section class="opt o3">
+  <div class="panel">
+    <div class="head"><h2>3 · Green tint and fact bubble</h2><span>Tiles in your saved green. Colour returns with a ripple and a fact.</span></div>
+    <p class="hero" data-tiles></p>
+    <div class="row" data-row></div>
+  </div>
+</section>
+<p class="hint" style="margin-bottom:60px">Preview only. Your real home page hasn’t changed.</p>
+
+<script>
+{
+  const B = {
+    me: { img: '../images/me-square.png', alt: 'Dinma Aniugbo', colors: ['#ffcc00', '#967cef', '#75D1FD', '#f095b1'], fact: 'Hi, nice to meet you', icons: ['spark', 'heart', 'spark'] },
+    monday: { img: '../images/monday-square.png', alt: 'monday.com', colors: ['#ff3d57', '#ffcb00', '#00d647', '#6161ff'], fact: 'Worked with monday.com', icons: ['tick', 'pill', 'tick'] },
+    depop: { img: '../images/depop-square.png', alt: 'Depop', colors: ['#e10020', '#ff5c75', '#a30017', '#ffb3c0'], fact: '+32% sellers boosting', icons: ['hanger', 'heart', 'tag'] },
+    shopify: { img: '../images/shopify-square.png', alt: 'Shopify', colors: ['#95bf47', '#5e8e3e', '#004e3e', '#c6e48b'], fact: '230,000+ products barcoded', icons: ['bag', 'coin', 'bag'] }
+  };
+  const ICON = {
+    spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+    heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
+    tick: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12l3 3 5-6"/>',
+    pill: '<rect x="2" y="8" width="20" height="8" rx="4"/><path d="M12 8v8"/>',
+    hanger: '<path d="M12 7a2 2 0 112 2c-1 .5-2 1-2 2l9 6H3l9-6"/>',
+    tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/>',
+    bag: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/>',
+    coin: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/>'
+  };
+  const tile = (k) => {
+    const b = B[k], art = k === 'me'
+      ? `<img class="photo" src="${b.img}" alt="${b.alt}">`
+      : `<img class="color" src="${b.img}" alt="${b.alt}"><i class="mono" style="--m:url(../images/mono/${k}.png)"></i>`;
+    return `<span class="t" data-k="${k}" tabindex="0"><span class="tile">${art}</span><span class="bubble">${b.fact}</span><span class="fx"></span></span>`;
+  };
+  document.querySelectorAll('[data-tiles]').forEach(p => {
+    p.innerHTML = `Hi, I’m Dinma ${tile('me')} I combine strategy, customer insights ${tile('monday')} and AI to simplify complexity ${tile('depop')} and design products ${tile('shopify')} that drive business impact.`;
+  });
+  document.querySelectorAll('[data-row]').forEach(r => { r.innerHTML = ['monday', 'depop', 'shopify'].map(tile).join(''); });
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const burst = (t) => {
+    if (still) return;
+    const k = t.dataset.k, b = B[k], fx = t.querySelector('.fx'), opt = t.closest('.opt').classList;
+    fx.innerHTML = '';
+    if (opt.contains('o1')) {
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2 + Math.random() * .4, d = .9 + Math.random() * .7;
+        fx.insertAdjacentHTML('beforeend', `<i class="bit" style="background:${b.colors[i % 4]};--x:${(Math.cos(a) * d).toFixed(2)}em;--y:${(Math.sin(a) * d).toFixed(2)}em;--r:${Math.round(Math.random() * 360)}deg"></i>`);
+      }
+    } else if (opt.contains('o2')) {
+      b.icons.forEach((ic, i) => {
+        fx.insertAdjacentHTML('beforeend', `<span class="float" style="--c:${b.colors[i % 3]};--x:${(i - 1) * .7}em;--r:${(i - 1) * 18}deg;animation-delay:${i * .12}s"><svg viewBox="0 0 24 24">${ICON[ic]}</svg></span>`);
+      });
+    } else {
+      fx.insertAdjacentHTML('beforeend', `<i class="ring" style="--c:${b.colors[0]}"></i>`);
+    }
+    setTimeout(() => { fx.innerHTML = ''; }, 1600);
+  };
+  const on = (t) => { if (!t.classList.contains('on')) { t.classList.add('on'); burst(t); } };
+  const off = (t) => t.classList.remove('on');
+  document.querySelectorAll('.t').forEach(t => {
+    t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(t); });
+    t.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(t); });
+    t.addEventListener('focus', () => on(t));
+    t.addEventListener('blur', () => off(t));
+    t.addEventListener('click', e => {
+      if (e.pointerType === 'mouse') return;
+      document.querySelectorAll('.t.on').forEach(o => o !== t && off(o));
+      t.classList.contains('on') ? off(t) : on(t);
+    });
+  });
+}
+</script>
+</body></html>

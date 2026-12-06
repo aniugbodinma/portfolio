@@ -595,3 +595,6 @@ body { font-size: 15.5px; line-height: 1.65; }
 .tabs-demo[data-tab="sold"] .td-track img:first-child{opacity:0}
 .tabs-demo[data-tab="sold"] .td-track img + img{opacity:1}
 .td-head img,.td-foot img{transition-duration:.35s}
+/* Concept A demo inside the phone frame */
+.td-phone{width:min(280px,72%)}
+.td-phone .tabs-demo{width:100%;border-radius:30px;box-shadow:none}

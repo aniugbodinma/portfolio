@@ -810,3 +810,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 .rc-n1{bottom:calc(34px + (100% - 40px - 34px) * .49 + 8px)}
 .rc-n2{top:28px}
 @media (max-width:560px){.rc-n2{top:0}.rc-plot{padding-top:56px}}
+.body p + .rc{margin-top:24px}

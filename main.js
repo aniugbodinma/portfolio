@@ -38,7 +38,7 @@
           leaveTile();
           if (t) { tileOn = t; t.classList.add('on'); gcur.textContent = t.dataset.name || ''; gcur.style.setProperty('--c', t.dataset.tint || '#fff'); gcur.classList.add('show'); cur.classList.add('hide'); }
         }
-        if (tileOn) gcur.style.transform = `translate(${e.clientX - 19}px,${e.clientY - 19}px)`;
+        if (tileOn) gcur.style.transform = `translate(${e.clientX + 4}px,${e.clientY + 4}px)`;
       });
       document.addEventListener('mouseleave', leaveTile);
       addEventListener('wheel', () => { if (!heroStage.classList.contains('rest')) leaveTile(); }, { passive: true });

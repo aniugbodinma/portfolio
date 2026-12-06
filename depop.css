@@ -551,3 +551,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body .r-callout{border-left:0;padding-left:0}
 .body .r-label + .r-lead{margin-top:0}
 .body .r-hmw{font-family:Inter,system-ui,sans-serif;font-size:18px;font-weight:500;line-height:1.55;letter-spacing:-.005em}
+.body .r-hmw{font-size:16px;line-height:1.75}

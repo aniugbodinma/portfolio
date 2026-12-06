@@ -607,3 +607,13 @@ body { font-size: 15.5px; line-height: 1.65; }
 /* Concept A / B tabs */
 .concept-switch{margin-top:36px}
 .concept-switch [data-panel] > p:first-child{margin-top:20px}
+/* Concept tabs: 30s loader in the active tab's underline, then auto-switch */
+.concept-switch .steps button{position:relative}
+.concept-switch .steps button[aria-selected="true"]{border-bottom-color:rgba(17,17,17,.14)}
+.concept-switch .steps button::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--ink);
+  transform:scaleX(0);transform-origin:left}
+.concept-switch .steps button.is-loading::after{animation:tab-load 30s linear forwards}
+.concept-switch.is-paused .steps button.is-loading::after{animation-play-state:paused}
+.concept-switch.no-auto .steps button[aria-selected="true"]::after{animation:none;transform:scaleX(1)}
+@keyframes tab-load{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.concept-switch .steps button[aria-selected="true"]::after{animation:none;transform:scaleX(1)}}

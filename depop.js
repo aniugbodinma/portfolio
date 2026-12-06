@@ -170,3 +170,19 @@ document.querySelectorAll('.tabs-demo').forEach(function(d){
   d.querySelectorAll('.td-hit').forEach(function(b){ b.addEventListener('click',function(){ stop(); d.classList.remove('td-auto'); set(b.dataset.go); clearTimeout(hold); hold=setTimeout(function(){ hold=null; run(); },6000); }); });
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; if(inView) run(); else { stop(); clearTimeout(hold); hold=null; } }); },{threshold:.4}).observe(d);
 });
+
+/* Concept tabs: the active tab's underline fills over 30s, then the next concept opens. Pauses off screen. */
+(function(){
+  var root=document.querySelector('.concept-switch'); if(!root) return;
+  var tabs=[].slice.call(root.querySelectorAll('[role="tab"]'));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ root.classList.add('no-auto'); return; }
+  function active(){ return tabs.filter(function(t){ return t.getAttribute('aria-selected')==='true'; })[0]; }
+  function restart(){ tabs.forEach(function(t){ t.classList.remove('is-loading'); }); var a=active(); if(!a) return; void a.offsetWidth; a.classList.add('is-loading'); }
+  tabs.forEach(function(t,i){
+    t.addEventListener('animationend',function(){ if(!t.classList.contains('is-loading')) return; tabs[(i+1)%tabs.length].click(); });
+    t.addEventListener('click',function(){ setTimeout(restart,0); });
+  });
+  root.classList.add('is-paused'); restart();
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ root.classList.toggle('is-paused',!e.isIntersecting); }); },{threshold:.25}).observe(root);
+  else root.classList.remove('is-paused');
+})();

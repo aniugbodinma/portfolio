@@ -684,3 +684,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 }
 @media (min-width:1200px){ .toc{left:max(24px,calc(50vw - 640px))} }
 .nav{line-height:normal}
+.body .r-label + .findings{margin-top:20px}

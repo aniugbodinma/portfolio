@@ -14,7 +14,7 @@
   // the same slow, smooth scroll as the home page
   var lenis = null;
   if (window.Lenis && !reduce) {
-    lenis = new Lenis({ duration: 2.8, easing: function (t) { return 1 - Math.pow(1 - t, 4); }, smoothWheel: true, wheelMultiplier: 0.45 });
+    lenis = new Lenis({ duration: 1.1, easing: function (t) { return 1 - Math.pow(1 - t, 4); }, smoothWheel: true, wheelMultiplier: 1 });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   }
 
@@ -25,7 +25,7 @@
     a.addEventListener("click", function (e) {
       if (!heads[i]) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(heads[i], { offset: -100, duration: 2.4 });
+      if (lenis) lenis.scrollTo(heads[i], { offset: -100, duration: 1.2 });
       else heads[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     });
   });

@@ -817,3 +817,9 @@ body { font-size: 15.5px; line-height: 1.65; }
 .rc.on .rc-n2 path{transition-delay:4.9s}
 .rc.on .rc-n2 path + path{transition-delay:5.35s}
 .rc.on .rc-n2 span{transition-delay:4.8s}
+.rc-n1 svg{width:52px;height:52px;margin-top:0}
+.rc-n1 path{stroke:#74cdfd;stroke-width:15}
+.rc-n1{align-items:flex-start}
+.rc-note path{stroke-dasharray:1 2}
+.rc-n2 svg{width:66px;height:44px;margin-top:4px}
+.rc-n2 path{stroke:#74cdfd;stroke-width:15}

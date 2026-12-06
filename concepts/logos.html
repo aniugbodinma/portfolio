@@ -93,7 +93,21 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
   100%{transform:translate(calc(var(--x) * 1.12),calc(var(--y) + var(--fall,1.6em))) scale(.85) rotate(calc(var(--r) * 2.2));opacity:0}}
 .pop-flash{position:absolute;left:0;top:0;width:1.4em;height:1.4em;margin:-.7em 0 0 -.7em;border-radius:50%;border:.06em solid var(--c);animation:flash .45s ease-out forwards}
 @keyframes flash{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
-@media(prefers-reduced-motion:reduce){.bit,.float,.ring,.pop,.word,.star,.pp,.pop-flash{display:none}.tile,.bubble,.tile .color{transition:none}}
+
+/* idea 2 on a mouse: the cursor itself becomes a frosted-glass label (macOS-style blur) */
+.o2 .t{cursor:none}
+@media (hover:none){.o2 .t{cursor:pointer}}
+.gcur{position:fixed;left:0;top:0;z-index:50;pointer-events:none;white-space:nowrap;
+  font:600 17px/1 "Libre Caslon Condensed",Georgia,serif;letter-spacing:0;color:#111;padding:10px 16px 11px 14px;
+  display:flex;align-items:center;gap:8px;border-radius:6px 22px 22px 22px;
+  background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22)) padding-box,color-mix(in srgb,var(--c,#fff) 22%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.04),0 10px 30px -8px rgba(20,20,40,.25),0 2px 6px rgba(20,20,40,.08);
+  transform-origin:0 0;opacity:0;scale:.4;transition:opacity .18s,scale .35s cubic-bezier(.3,1.6,.5,1)}
+.gcur.show{opacity:1;scale:1}
+.gcur i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+@media(prefers-reduced-motion:reduce){.gcur{transition:none}.bit,.float,.ring,.pop,.word,.star,.pp,.pop-flash{display:none}.tile,.bubble,.tile .color{transition:none}}
 </style></head>
 <body>
 <header class="top">
@@ -111,7 +125,7 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
 
 <section class="opt o2">
   <div class="panel">
-    <div class="head"><h2>2 · Grey with word pop</h2><span>Grey tiles, dark logos. Colour returns and a comic word pops up.</span></div>
+    <div class="head"><h2>2 · Grey with glass cursor</h2><span>Grey tiles, dark logos. Colour returns and your cursor turns into a frosted-glass label.</span></div>
     <p class="hero" data-tiles></p>
     <div class="row" data-row></div>
   </div>
@@ -156,8 +170,33 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
   document.querySelectorAll('[data-row]').forEach(r => { r.innerHTML = ['monday', 'depop', 'shopify'].map(tile).join(''); });
 
   const WORD = { me: ['Hi!', '#ffcc00', '#1c1c1c'], monday: ['Done!', '#00d647', '#1c1c1c'], depop: ['+32%!', '#e10020', '#fff'], shopify: ['Ship it!', '#95bf47', '#1c1c1c'] };
+  // glass cursor for idea 2: follows the mouse with a soft lag
+  const gc = document.createElement('div');
+  gc.className = 'gcur'; gc.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(gc);
+  let mx = 0, my = 0, cx = 0, cy = 0, gcOn = false;
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  const follow = () => {
+    cx += (mx - cx) * (still ? 1 : .28); cy += (my - cy) * (still ? 1 : .28);
+    gc.style.transform = `translate(${cx + 4}px,${cy + 4}px)`;
+    requestAnimationFrame(follow);
+  };
+  requestAnimationFrame(follow);
+  const showCursor = (k) => {
+    const w = WORD[k];
+    gc.style.setProperty('--c', w[1]);
+    gc.innerHTML = `<i></i>${w[0]}`;
+    if (!gcOn) { cx = mx; cy = my; }
+    gcOn = true; gc.classList.add('show');
+  };
+  const hideCursor = () => { gcOn = false; gc.classList.remove('show'); };
+  let lastPointer = 'mouse';
+  addEventListener('pointerdown', e => { lastPointer = e.pointerType; }, true);
+  addEventListener('pointermove', e => { lastPointer = e.pointerType; }, true);
+
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const burst = (t) => {
+    if (t.closest('.o2') && lastPointer === 'mouse' && t.matches(':hover')) { showCursor(t.dataset.k); return; }
     if (still) return;
     const k = t.dataset.k, b = B[k], fx = t.querySelector('.fx'), opt = t.closest('.opt').classList;
     fx.innerHTML = '';
@@ -167,7 +206,7 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
         fx.insertAdjacentHTML('beforeend', `<i class="bit" style="background:${b.colors[i % 4]};--x:${(Math.cos(a) * d).toFixed(2)}em;--y:${(Math.sin(a) * d).toFixed(2)}em;--r:${Math.round(Math.random() * 360)}deg"></i>`);
       }
     } else if (opt.contains('o2')) {
-      // comic word pop above the tile
+      // touch or keyboard: comic word pop above the tile
       const w = WORD[k];
       fx.insertAdjacentHTML('beforeend', `<span class="word" aria-hidden="true" style="--c:${w[1]};--tc:${w[2]}">${w[0]}</span>`);
     } else {
@@ -176,7 +215,7 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
     setTimeout(() => { fx.innerHTML = ''; }, 2500);
   };
   const on = (t) => { if (!t.classList.contains('on')) { t.classList.add('on'); burst(t); } };
-  const off = (t) => t.classList.remove('on');
+  const off = (t) => { t.classList.remove('on'); if (t.closest('.o2')) hideCursor(); };
   document.querySelectorAll('.t').forEach(t => {
     t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(t); });
     t.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(t); });

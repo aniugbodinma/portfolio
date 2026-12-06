@@ -356,3 +356,7 @@ body{letter-spacing:0}
 @media (hover:none),(pointer:coarse){.gcur{display:none}}
 /* hero tiles a touch bigger */
 .hero .fly,.hero .fly.photo,.hero .fly.logo{width:1.02em;height:1.02em}
+/* top navigation a little bigger */
+.nav{font-size:17px}
+.nav .logo{font-size:17px}
+.nav nav a{margin-left:28px}

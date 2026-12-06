@@ -140,6 +140,8 @@
     gsap.set(flyers, { clearProps: 'transform' });
     gsap.set(slots, { clearProps: 'background' });
     stage.classList.remove('done');
+    // no about card on the home page any more: skip the fly-in, logos go straight to the work tabs on scroll
+    if (!strip) { heroState = 'done'; stage.classList.toggle('rest', (window.scrollY || 0) < 60); armLogoDock(); return; }
     const m = mobile();
     document.documentElement.classList.toggle('anim-m', m && !reduce);
     if (m && !reduce) slots.forEach(s => { s.querySelectorAll('img').forEach(im => im.remove()); s.style.background = ''; });
@@ -190,6 +192,13 @@
   };
   let touchY = 0;
   const intent = (dy, e) => {
+    // one scroll down from the hero goes straight to the case studies
+    if (!strip && dy > 0 && atTop()) {
+      if (e.target && e.target.closest && e.target.closest('input, textarea, select')) return;
+      const work = document.querySelector('#work');
+      if (work) { e.cancelable && e.preventDefault(); work.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+      return;
+    }
     if (!tl || reduce) return;
     if (e.target && e.target.closest && e.target.closest('.work-tabs, input, textarea, select')) return;
     if (heroState === 'playing' || heroState === 'reversing') { e.cancelable && e.preventDefault(); return; }
@@ -209,6 +218,7 @@
   // mobile: touch momentum carries the page to the top after the finger lifts, so start the reverse when the top is reached
   let lastY = window.scrollY || 0;
   window.addEventListener('scroll', () => { const y = window.scrollY || 0;
+    if (!strip) setRest(y < 60);
     if (tl && !reduce && heroState === 'idle' && y > 8) finishHero();
     if (tl && !reduce && mobile() && heroState === 'done' && y < 4 && lastY > y) rev();
     lastY = y; }, { passive: true });

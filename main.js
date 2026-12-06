@@ -295,15 +295,17 @@
     if (reduce || heroState !== 'done' || !dockHomes) { resetLogoDock(); return; }
     if (p <= 0.001) { resetLogoDock(); return; }
     if (sec) {
-      sec.classList.toggle('is-flight', p > 0.001 && p <= 0.94);
-      sec.classList.toggle('is-docked', p > 0.94);
+      sec.classList.toggle('is-flight', p > 0.001 && p < 0.995);
+      sec.classList.toggle('is-docked', p >= 0.995);
     }
+    // ease out so the logos slow down as they settle into the tabs
+    const q = 1 - Math.pow(1 - p, 3);
     dockHomes.forEach(item => {
       item.fly.style.opacity = '0';
       const target = logoDocPoint(item.tab);
-      const x = item.home.x + (target.x - item.home.x) * p;
-      const y = item.home.y + (target.y - item.home.y) * p;
-      const w = item.home.w + (target.w - item.home.w) * p;
+      const x = item.home.x + (target.x - item.home.x) * q;
+      const y = item.home.y + (target.y - item.home.y) * q;
+      const w = item.home.w + (target.w - item.home.w) * q;
       if (!item.clone) {
         const img = item.fly.querySelector('img');
         const clone = document.createElement('img');
@@ -314,7 +316,7 @@
         document.body.appendChild(clone);
         item.clone = clone;
       }
-      item.clone.hidden = p > 0.94;
+      item.clone.hidden = p >= 0.995;
       item.clone.style.width = w + 'px';
       item.clone.style.height = w + 'px';
       item.clone.style.left = (x - window.scrollX - w / 2) + 'px';

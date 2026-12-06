@@ -539,3 +539,11 @@ body { font-size: 15.5px; line-height: 1.65; }
 @media (max-width:720px){.r-grid{grid-template-columns:1fr}}
 /* Text column 650px */
 .cs { width: min(650px, calc(100% - 40px)); }
+/* Wider images: 100px past the text on each side */
+@media (min-width:1200px){
+  .stage, .frame, .shot, .clip, .compare, .stats { width: calc(100% + 200px); margin-left: -100px; }
+  .body .limits { width: calc(100% + 200px); margin-left: -100px; }
+}
+@media (min-width:900px) and (max-width:1199px){
+  .stage, .frame, .shot, .clip, .compare, .stats, .body .limits { width: calc(100% + 80px); margin-left: -40px; }
+}

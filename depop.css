@@ -601,3 +601,6 @@ body { font-size: 15.5px; line-height: 1.65; }
 .td-phone{box-shadow:inset 0 0 0 2px #2a2a2a}
 /* Concept B demo: whole-screen crossfade */
 .td-full .td-layer img{transition:opacity .35s ease}
+/* Blur behind text: 750px fully blurred (50px past the text each side) + 64px fade */
+.intro::before { left: -114px; right: -114px; }
+.body::before { left: -114px; right: -114px; }

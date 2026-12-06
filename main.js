@@ -1,4 +1,14 @@
 (function () {
+  // Reloading the page always starts at the top (and drops any #section from the address)
+  try {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (navEntry && navEntry.type === 'reload') {
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo(0, 0);
+      addEventListener('load', function () { window.scrollTo(0, 0); });
+    }
+  } catch (e) {}
   const hasGsap = window.gsap && window.ScrollTrigger;
   const mobile = () => window.matchMedia('(max-width: 820px)').matches;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,6 +19,12 @@
     lenis = new Lenis({ duration: 2.8, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: true, wheelMultiplier: 0.45 });
     if (hasGsap) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
     else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  }
+  // on reload, also stop GSAP and Lenis from restoring the old scroll position
+  if (navEntry && navEntry.type === 'reload') {
+    if (hasGsap && ScrollTrigger.clearScrollMemory) ScrollTrigger.clearScrollMemory('manual');
+    const toTop = () => { window.scrollTo(0, 0); if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); };
+    toTop(); addEventListener('load', () => { toTop(); setTimeout(toTop, 60); });
   }
   const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   let gliding = false;
@@ -177,6 +193,12 @@
       if (!raf) raf = requestAnimationFrame(check);
     }, { passive: true });
     raf = requestAnimationFrame(check);
+    // landing straight on the projects (index.html#work, or Back from a case study) never scrolls, so check again once
+    // the page has settled and whenever the logo flight state changes
+    const recheck = () => { if (!raf) raf = requestAnimationFrame(check); };
+    addEventListener('load', recheck);
+    [250, 800, 1600, 3000].forEach(ms => setTimeout(recheck, ms));
+    if ('MutationObserver' in window) new MutationObserver(recheck).observe(projects, { attributes: true, attributeFilter: ['class'] });
     addEventListener('wheel', stopAuto, { passive: true });
     addEventListener('touchmove', stopAuto, { passive: true });
     addEventListener('keydown', e => { if (['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].includes(e.key)) stopAuto(); });

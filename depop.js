@@ -275,3 +275,13 @@ document.querySelectorAll('.rc').forEach(function(rc){
     else if(!e.isIntersecting){ reset(); }
   }); },{threshold:[0,.45]}).observe(rc);
 });
+
+/* Glass cursor */
+(function(){
+  var cur=document.querySelector('.cursor'); if(!cur||!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+  addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;cur.classList.add('on');});
+  document.addEventListener('mouseleave',function(){cur.classList.remove('on');});
+  (function loop(){cx+=(x-cx)*.22;cy+=(y-cy)*.22;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(loop);})();
+  document.addEventListener('mouseover',function(e){var t=e.target;cur.classList.toggle('view',!!t.closest('a,button,[role="tab"],video'));cur.classList.toggle('navhover',!!t.closest('.nav nav a,.nav a'));});
+})();

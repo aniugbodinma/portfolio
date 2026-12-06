@@ -823,3 +823,14 @@ body { font-size: 15.5px; line-height: 1.65; }
 .rc-note path{stroke-dasharray:1 2}
 .rc-n2 svg{width:66px;height:44px;margin-top:4px}
 .rc-n2 path{stroke:#74cdfd;stroke-width:15}
+/* Glass cursor (same as the home page) */
+@media (hover:hover) and (pointer:fine){body,a,button{cursor:none}}
+.cursor{position:fixed;top:0;left:0;z-index:999;pointer-events:none;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:999px;opacity:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 2px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.12);
+  -webkit-backdrop-filter:blur(5px) saturate(180%);backdrop-filter:blur(5px) saturate(180%);
+  transition:width .4s cubic-bezier(.25,1,.5,1),height .4s cubic-bezier(.25,1,.5,1),margin .4s cubic-bezier(.25,1,.5,1),opacity .3s}
+.cursor.on{opacity:1}
+.cursor.view{width:46px;height:46px;margin:-23px 0 0 -23px}
+.cursor.navhover{width:14px;height:14px;margin:-7px 0 0 -7px}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}

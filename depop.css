@@ -527,3 +527,13 @@ body { font-size: 15.5px; line-height: 1.65; }
 .lim-lines .runner{display:inline}
 /* Removed frame: equal space above the images and below the caption */
 .body .frame .frame-cap{margin-bottom:0}
+
+/* Research section */
+.body .r-label{margin:44px 0 14px;font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#0b78b4}
+.r-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.body .r-card{margin:0;padding:22px 22px 24px;background:#fff;border:1px solid #e7e4df;border-radius:20px;
+  box-shadow:0 1px 2px rgba(60,50,40,.04),0 6px 18px -8px rgba(60,50,40,.12);font-size:15.5px;line-height:1.65;color:#4a4d52}
+.body .r-card strong{display:block;margin-bottom:6px;font-size:16px}
+.body .r-callout{margin:0;padding:4px 0 4px 20px;border-left:3px solid #e8a23a;font-size:18px;line-height:1.6;color:var(--ink)}
+.body .r-hmw{font-family:var(--serif);font-size:22px;line-height:1.4}
+@media (max-width:720px){.r-grid{grid-template-columns:1fr}}

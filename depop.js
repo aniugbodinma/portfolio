@@ -87,3 +87,20 @@
   fig.addEventListener('focusout',function(e){ if(!fig.contains(e.relatedTarget)) set(''); });
   set('');
 })();
+
+/* Problem diagram autoplay: when it first comes into view, cycle the highlights on their own for 30s.
+   Pauses while off screen; any hover, focus or tap hands control to the visitor. */
+(function(){
+  var fig=document.querySelector('.limits'); if(!fig || !('IntersectionObserver' in window)) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var keys=['actions','grid','active'], STEP=2500, TOTAL=30000, used=0, i=0, timer=null, done=false;
+  function show(k){ fig.setAttribute('data-on',k); }
+  function stop(){ clearInterval(timer); timer=null; }
+  function finish(){ stop(); done=true; show(''); }
+  function tick(){ used+=STEP; if(used>=TOTAL){ finish(); return; } i=(i+1)%keys.length; show(keys[i]); }
+  function start(){ if(done||timer) return; show(keys[i]); timer=setInterval(tick,STEP); }
+  new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting ? start() : (stop(), done||show('')); }); },{threshold:.5}).observe(fig);
+  fig.querySelectorAll('.lim-card').forEach(function(c){
+    ['mouseenter','focus','pointerdown'].forEach(function(ev){ c.addEventListener(ev,function(){ if(!done){ stop(); done=true; } }); });
+  });
+})();

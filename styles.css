@@ -476,3 +476,7 @@ html.lenis,html.lenis body{height:auto}
 
 /* Shopify panel: text at the same height as Depop */
 .projects.work-ready #work-panel-1{justify-content:flex-start}
+
+/* Shopify composite: larger, soft border following the screens */
+.work-visual img.work-shot{max-height:500px;filter:drop-shadow(0 0 1px rgba(16,21,28,.22)) drop-shadow(0 10px 24px rgba(16,21,28,.06))}
+@media (max-width:820px){.work-visual img.work-shot{max-height:none;width:100%}}

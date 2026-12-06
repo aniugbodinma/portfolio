@@ -145,14 +145,28 @@
   if(!still) requestAnimationFrame(loop); else runner.style.display='none';
 })();
 
-/* Concept A demo: flips between the Active and Sold tabs on its own while on screen; tapping a tab takes over for a while */
+/* Concept A demo: a cursor glides to the other tab, clicks it, and the screen switches. Loops while on screen;
+   tapping a tab yourself takes over for a while. */
 (function(){
   var d=document.querySelector('.tabs-demo'); if(!d) return;
-  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, timer=null, inView=false, hold=null;
+  var cur=d.querySelector('.td-cursor'), rip=d.querySelector('.td-ripple');
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, inView=false, hold=null, timers=[], running=false;
+  var POS={active:[25,14.2], sold:[75,14.2]}, REST=[58,42];
   function set(t){ d.setAttribute('data-tab',t); d.querySelectorAll('.td-hit').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.go===t?'true':'false'); }); }
-  function flip(){ set(d.getAttribute('data-tab')==='active'?'sold':'active'); }
-  function run(){ if(still||timer||!inView||hold) return; timer=setInterval(flip,2800); }
-  function stop(){ clearInterval(timer); timer=null; }
-  d.querySelectorAll('.td-hit').forEach(function(b){ b.addEventListener('click',function(){ stop(); set(b.dataset.go); clearTimeout(hold); hold=setTimeout(function(){ hold=null; run(); },6000); }); });
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; inView?run():stop(); }); },{threshold:.4}).observe(d);
+  function at(x,y){ cur.style.left=x+'%'; cur.style.top=y+'%'; }
+  function later(fn,ms){ timers.push(setTimeout(fn,ms)); }
+  function stop(){ timers.forEach(clearTimeout); timers=[]; running=false; cur.classList.remove('press'); }
+  function cycle(){
+    var next=d.getAttribute('data-tab')==='active'?'sold':'active', p=POS[next];
+    at(p[0],p[1]);
+    later(function(){ cur.classList.add('press'); rip.style.left=p[0]+'%'; rip.style.top=p[1]+'%'; rip.classList.remove('go'); void rip.offsetWidth; rip.classList.add('go'); },1000);
+    later(function(){ set(next); },1120);
+    later(function(){ cur.classList.remove('press'); },1260);
+    later(function(){ at(REST[0],REST[1]); },1700);
+    later(cycle,3600);
+  }
+  function run(){ if(still||running||!inView||hold) return; running=true; d.classList.add('td-auto'); later(cycle,500); }
+  at(REST[0],REST[1]);
+  d.querySelectorAll('.td-hit').forEach(function(b){ b.addEventListener('click',function(){ stop(); d.classList.remove('td-auto'); set(b.dataset.go); clearTimeout(hold); hold=setTimeout(function(){ hold=null; run(); },6000); }); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; if(inView) run(); else { stop(); clearTimeout(hold); hold=null; } }); },{threshold:.4}).observe(d);
 })();

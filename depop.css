@@ -577,3 +577,21 @@ body { font-size: 15.5px; line-height: 1.65; }
 .td-hit-a{left:0}.td-hit-s{left:50%}
 .td-hit:focus-visible{outline:2px solid #e8a23a;outline-offset:-2px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.td-track,.td-head img,.td-foot img{transition:none}}
+/* Concept A demo cursor */
+.td-cursor{position:absolute;width:26px;height:26px;margin:-3px 0 0 -6px;pointer-events:none;z-index:3;opacity:0;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));transform-origin:6px 3px;
+  transition:left .9s cubic-bezier(.45,0,.2,1),top .9s cubic-bezier(.45,0,.2,1),transform .12s ease,opacity .3s}
+.tabs-demo.td-auto .td-cursor{opacity:1}
+.td-cursor.press{transform:scale(.82)}
+.td-ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(232,162,58,.35);
+  pointer-events:none;z-index:2;opacity:0;transform:scale(.2)}
+.td-ripple.go{animation:td-rip .55s ease-out}
+@keyframes td-rip{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(1.4)}}
+@media (prefers-reduced-motion:reduce){.td-cursor,.td-ripple{display:none}}
+/* Concept A demo: fade instead of slide */
+.td-track{width:100%;transform:none!important;transition:none}
+.td-track img{width:100%;left:0;transition:opacity .35s ease}
+.td-track img + img{left:0;opacity:0}
+.tabs-demo[data-tab="sold"] .td-track img:first-child{opacity:0}
+.tabs-demo[data-tab="sold"] .td-track img + img{opacity:1}
+.td-head img,.td-foot img{transition-duration:.35s}

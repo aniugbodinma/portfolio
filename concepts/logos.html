@@ -60,11 +60,9 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
 .pop svg{width:100%;height:100%;stroke:#1c1c1c;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
 .pop.emo{font-size:var(--s,.8em);width:auto;height:auto;line-height:1;margin:-.5em 0 0 -.5em;filter:none}
 @keyframes pop{0%{transform:translate(0,0) scale(0) rotate(0);opacity:1}35%{transform:translate(var(--x),var(--y)) scale(1.15) rotate(var(--r));opacity:1}55%{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r))}80%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + .5em)) scale(.9) rotate(var(--r));opacity:0}}
-/* idea 2: a brand-name pill rises above the tile */
-.word{position:absolute;left:0;top:0;white-space:nowrap;font:600 .34em/1 "Libre Caslon Condensed",Georgia,serif;letter-spacing:0;padding:.42em .85em .46em;border-radius:999px;background:var(--c);color:var(--tc,#fff);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 16px -4px color-mix(in srgb,var(--c) 55%,transparent),0 2px 5px rgba(0,0,0,.08);transform:translate(-50%,0) scale(.4);opacity:0;animation:word .5s cubic-bezier(.3,1.5,.5,1) forwards}
-@keyframes word{to{transform:translate(-50%,-3.3em) scale(1);opacity:1}}
-.word.out{animation:wordout .22s ease-in forwards}
-@keyframes wordout{from{transform:translate(-50%,-3.3em) scale(1);opacity:1}to{transform:translate(-50%,-3em) scale(.9);opacity:0}}
+/* idea 2: comic word pop */
+.word{position:absolute;left:0;top:0;transform-origin:50% 100%;white-space:nowrap;font:700 .42em/1 "Libre Caslon Condensed",Georgia,serif;padding:.3em .55em .32em;border-radius:.5em;background:var(--c);color:var(--tc,#fff);border:2px solid #1c1c1c;box-shadow:3px 3px 0 #1c1c1c;animation:word 2s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes word{0%{transform:translate(-50%,0) scale(0) rotate(0)}30%{transform:translate(-50%,-2.3em) scale(1.12) rotate(-6deg)}45%{transform:translate(-50%,-2.3em) scale(1) rotate(-4deg)}80%{opacity:1}100%{transform:translate(-50%,-2.6em) scale(1) rotate(-4deg);opacity:0}}
 .star{position:absolute;left:0;top:0;width:.32em;height:.32em;margin:-.16em 0 0 -.16em;animation:pop 1.2s cubic-bezier(.2,1.4,.4,1) forwards}
 .star svg{width:100%;height:100%;stroke:#1c1c1c;stroke-width:1.4;stroke-linejoin:round}
 
@@ -113,7 +111,7 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
 
 <section class="opt o2">
   <div class="panel">
-    <div class="head"><h2>2 · Grey</h2><span>Grey tiles, dark logos. Colour returns on hover.</span></div>
+    <div class="head"><h2>2 · Grey with word pop</h2><span>Grey tiles, dark logos. Colour returns and a comic word pops up.</span></div>
     <p class="hero" data-tiles></p>
     <div class="row" data-row></div>
   </div>
@@ -157,7 +155,7 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
   });
   document.querySelectorAll('[data-row]').forEach(r => { r.innerHTML = ['monday', 'depop', 'shopify'].map(tile).join(''); });
 
-  const NAME = { me: ['Dinma', '#ffcc00', '#1c1c1c'], monday: ['monday.com', '#6161ff', '#fff'], depop: ['Depop', '#e10020', '#fff'], shopify: ['Shopify', '#008060', '#fff'] };
+  const WORD = { me: ['Hi!', '#ffcc00', '#1c1c1c'], monday: ['Done!', '#00d647', '#1c1c1c'], depop: ['+32%!', '#e10020', '#fff'], shopify: ['Ship it!', '#95bf47', '#1c1c1c'] };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const burst = (t) => {
     if (still) return;
@@ -169,21 +167,16 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
         fx.insertAdjacentHTML('beforeend', `<i class="bit" style="background:${b.colors[i % 4]};--x:${(Math.cos(a) * d).toFixed(2)}em;--y:${(Math.sin(a) * d).toFixed(2)}em;--r:${Math.round(Math.random() * 360)}deg"></i>`);
       }
     } else if (opt.contains('o2')) {
-      // a sleek brand-name pill rises above the tile and stays while hovered
-      const n = NAME[k];
-      fx.insertAdjacentHTML('beforeend', `<span class="word" aria-hidden="true" style="--c:${n[1]};--tc:${n[2]}">${n[0]}</span>`);
-      return;
+      // comic word pop above the tile
+      const w = WORD[k];
+      fx.insertAdjacentHTML('beforeend', `<span class="word" aria-hidden="true" style="--c:${w[1]};--tc:${w[2]}">${w[0]}</span>`);
     } else {
       fx.insertAdjacentHTML('beforeend', `<i class="ring" style="--c:${b.colors[0]}"></i>`);
     }
     setTimeout(() => { fx.innerHTML = ''; }, 2500);
   };
   const on = (t) => { if (!t.classList.contains('on')) { t.classList.add('on'); burst(t); } };
-  const off = (t) => {
-    t.classList.remove('on');
-    const w = t.querySelector('.word');
-    if (w) { w.classList.add('out'); setTimeout(() => w.remove(), 230); }
-  };
+  const off = (t) => t.classList.remove('on');
   document.querySelectorAll('.t').forEach(t => {
     t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(t); });
     t.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(t); });

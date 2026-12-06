@@ -240,3 +240,17 @@ document.querySelectorAll('.ba-after').forEach(function(h){
   draw(); addEventListener('load',draw); addEventListener('resize',draw);
   if('ResizeObserver' in window) new ResizeObserver(draw).observe(h);
 });
+
+/* Concept tabs: size the border loader to each pill */
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.concept-switch .steps button'));
+  function size(){ btns.forEach(function(b){
+    var w=b.offsetWidth, h=b.offsetHeight; if(!w) return;
+    b.querySelectorAll('.tl rect').forEach(function(r){
+      r.setAttribute('x',.75); r.setAttribute('y',.75); r.setAttribute('width',Math.max(0,w-1.5)); r.setAttribute('height',Math.max(0,h-1.5));
+      r.setAttribute('rx',(h-1.5)/2); r.setAttribute('ry',(h-1.5)/2);
+    });
+  }); }
+  size(); addEventListener('load',size); addEventListener('resize',size);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(size);
+})();

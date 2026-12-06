@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="depop.css?v=90">
+<link rel="stylesheet" href="depop.css?v=92">
 <link rel="preload" as="image" href="images/depop/media/manage-listings-flow-poster.webp">
 </head>
 <body>
@@ -118,8 +118,8 @@
 
     <div data-switch class="concept-switch">
       <div class="steps" role="tablist" aria-label="Concepts">
-        <button type="button" role="tab" id="tab-ca" aria-controls="panel-ca" aria-selected="true">Concept A</button>
-        <button type="button" role="tab" id="tab-cb" aria-controls="panel-cb" aria-selected="false" tabindex="-1">Concept B</button>
+        <button type="button" role="tab" id="tab-ca" aria-controls="panel-ca" aria-selected="true"><span>Concept A</span><svg class="tl" aria-hidden="true"><rect class="tl-track"/><rect class="tl-bar" pathLength="100"/></svg></button>
+        <button type="button" role="tab" id="tab-cb" aria-controls="panel-cb" aria-selected="false" tabindex="-1"><span>Concept B</span><svg class="tl" aria-hidden="true"><rect class="tl-track"/><rect class="tl-bar" pathLength="100"/></svg></button>
       </div>
       <div id="panel-ca" data-panel role="tabpanel" aria-labelledby="tab-ca">
     <p><strong>Tabs:</strong> making it easy and fast for sellers to identify their active listings to manage.</p>
@@ -209,26 +209,17 @@
 
     <h2 id="shipped">What shipped?</h2>
     <p>Three targeted improvements to simplify bulk management.</p>
+    <p><span class="fd-num">36%</span> more sellers boosted from the shop page during the A/B test as a result of the improved UX copy.</p>
     <figure class="ba">
-      <div class="ba-half ba-before">
-        <div class="ba-copy">
-          <p>Sellers don’t know they can bulk manage their listings using the Manage Listings feature.</p>
-        </div>
-        <div class="ba-shot">
-          <div class="ba-phone phone"><div class="ba-screen"><img src="images/depop/ui/shop-before.webp" width="750" height="1624" alt="Before. The shop page with a Manage listings button under a grid of sold items." loading="lazy" decoding="async"></div></div>
-          <p class="ba-cap">Before</p>
-        </div>
+      <div class="ba-col">
+        <p class="ba-cap">Before</p>
+        <div class="ba-phone phone"><div class="ba-screen ba-dim"><img src="images/depop/ui/shop-before.webp" width="750" height="1624" alt="Before. The shop page with a Manage listings button under a grid of sold items." loading="lazy" decoding="async"></div></div>
+        <p class="ba-text">Sellers didn’t know they could bulk manage their listings using the Manage Listings feature.</p>
       </div>
-      <div class="ba-half ba-after">
-        <div class="ba-copy">
-          <p>Made it clearer that ‘Manage Listings’ is about bulk management of listings.</p>
-          <p class="ba-stat"><span class="fd-num">36%</span> more sellers boosted from the shop page during the A/B test as a result of the improved UX copy.</p>
-        </div>
-        <div class="ba-shot">
-          <div class="ba-phone phone"><div class="ba-screen"><img src="images/depop/ui/shop-after.webp" width="1500" height="3248" alt="After. The Selling tab, with the button now labelled Bulk actions." loading="lazy" decoding="async"><span class="ba-hl" style="left:3.3%;top:81.7%;width:83%;height:4.7%"></span></div></div>
-          <p class="ba-cap">After</p>
-        </div>
-        <svg class="ba-line" aria-hidden="true"><path/></svg>
+      <div class="ba-col">
+        <p class="ba-cap">After</p>
+        <div class="ba-phone phone"><div class="ba-screen"><img src="images/depop/ui/shop-after.webp" width="1500" height="3248" alt="After. The Selling tab, with the button now labelled Bulk actions." loading="lazy" decoding="async"><span class="ba-hl" style="left:3.3%;top:81.7%;width:83%;height:4.7%"></span></div></div>
+        <p class="ba-text">Made it clearer that ‘Manage Listings’ is about bulk management of listings.</p>
       </div>
     </figure>
 
@@ -279,7 +270,7 @@
 </main>
 <footer class="foot"><span>Designed by Chidinma Aniugbo</span><span>© 2026</span></footer>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="depop.js?v=23"></script>
+<script src="depop.js?v=24"></script>
 <script src="depop-tiles.js?v=3"></script>
 </body>
 </html>

@@ -739,3 +739,26 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body .ba-cap{display:table;margin:16px auto 0;padding:5px 14px;border-radius:999px;background:#fff;color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.4;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 @media (min-width:900px){.ba-copy, .ba-after .ba-copy{padding-top:120px}}
 @media (max-width:899px){.ba-shot{max-width:230px;justify-self:center}}
+/* Concept tabs as pill labels; the 30s loader runs around the pill's border */
+.concept-switch .steps{gap:10px;margin:4px 0 14px}
+.concept-switch .steps button{position:relative;min-height:0;padding:6px 16px;border:0;border-radius:999px;background:#fff;color:var(--muted);font-family:var(--serif);font-size:15px;line-height:1.4;box-shadow:0 0 0 1px rgba(0,0,0,.06);transition:color .2s}
+.concept-switch .steps button[aria-selected="true"]{color:var(--ink);border:0}
+.concept-switch .steps button::after{content:none!important;animation:none!important}
+.concept-switch .tl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.concept-switch .tl rect{fill:none;stroke-width:1.5}
+.concept-switch .tl-track{stroke:transparent}
+.concept-switch .tl-bar{stroke:var(--ink);stroke-dasharray:100 100;stroke-dashoffset:100;opacity:0}
+.concept-switch .steps button[aria-selected="true"] .tl-track{stroke:rgba(17,17,17,.12)}
+.concept-switch .steps button.is-loading .tl-bar{opacity:1;animation:tl-run 30s linear forwards}
+.concept-switch.is-paused .steps button.is-loading .tl-bar{animation-play-state:paused}
+.concept-switch.no-auto .steps button[aria-selected="true"] .tl-bar{opacity:1;stroke-dashoffset:0;animation:none}
+@keyframes tl-run{to{stroke-dashoffset:0}}
+/* What shipped v2: tag on top, phone, explanation under */
+.body .ba{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,72px);justify-content:center;align-items:start;max-width:620px;margin:48px auto 0!important;width:auto!important}
+.ba-col{display:flex;flex-direction:column;align-items:center;text-align:center}
+.body .ba-col .ba-cap{margin:0 auto 16px}
+.ba-col .ba-phone.phone{width:100%;max-width:240px}
+.ba-dim img{filter:grayscale(.15) brightness(.86)}
+.body .ba-text{margin:18px 0 0;max-width:260px;font-size:15px;line-height:1.6}
+.ba-line{display:none!important}
+@media (max-width:560px){.body .ba{grid-template-columns:1fr;gap:48px}.ba-col .ba-phone.phone{max-width:230px}}

@@ -470,3 +470,6 @@ html.lenis,html.lenis body{height:auto}
 .cursor-arrow.navhover .cur-shadow{transform:translate(1px,1.6px) scale(.9)}
 .cursor-arrow .cur-shadow path{fill:rgba(20,30,50,.34);filter:blur(1.3px)}
 .cursor-arrow .cur-glass{background:linear-gradient(155deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.45) 45%,rgba(205,222,245,.5) 75%,rgba(255,255,255,.85) 100%)}
+
+/* Shopify composite: transparent, no card */
+.work-visual img.work-shot{background:none;box-shadow:none;border-radius:0;max-height:420px}

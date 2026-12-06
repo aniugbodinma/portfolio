@@ -38,21 +38,21 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
 .t[data-k=depop]{--c:#f19d8c;--l:#fbd9d1}.t[data-k=shopify]{--c:#d0e042;--l:#eef5c0}
 
 /* A — sticker: the tile pops onto a shiny blob with a white sticker edge */
-.a .t::before{inset:-30%;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;
+.a .t::before{inset:-48%;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;
   background:radial-gradient(circle at 30% 25%,#fff 0 8%,transparent 30%),linear-gradient(135deg,var(--l),var(--c) 55%,#fff 78%,var(--l));
   box-shadow:0 .08em .22em rgba(0,0,0,.1);transform:scale(.2) rotate(-40deg);opacity:0;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .2s}
 .a .t.on::before{transform:scale(1) rotate(0);opacity:1}
 .a .t.on .tile{transform:rotate(-7deg) scale(1.05);box-shadow:0 0 0 .055em #fff,0 .07em .16em rgba(0,0,0,.18)}
 
 /* B — highlighter: a marker swipe in your palette runs behind the tile and the words beside it */
-.b .t::before{left:-70%;right:-70%;top:14%;bottom:4%;background:var(--c);mix-blend-mode:multiply;border-radius:.06em .22em .08em .26em;
+.b .t::before{left:-38%;right:-38%;top:18%;bottom:6%;background:var(--c);mix-blend-mode:multiply;border-radius:.06em .22em .08em .26em;
   transform:skewX(-10deg) rotate(-2deg) scaleX(0);transform-origin:0 50%;transition:transform .42s cubic-bezier(.65,0,.25,1)}
 .b .t.on::before{transform:skewX(-10deg) rotate(-2deg) scaleX(1)}
 .b .t.on .tile{transform:scale(1.04)}
 
 /* C — holographic: a shimmering rainbow halo and a light sweep across the logo */
 @property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
-.c .t::before{inset:-16%;border-radius:38%;background:conic-gradient(from var(--spin),#ffd3e6,#cdeeff,#e3ffc9,#fff0b3,#e3d3ff,#ffd3e6);
+.c .t::before{inset:-24%;border-radius:40%;background:conic-gradient(from var(--spin),#ffb3d4,#a8dcff,#c9f59f,#ffe17a,#cdb5ff,#ffb3d4);
   filter:blur(.5px);transform:scale(.7);opacity:0;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .25s;animation:spin 3s linear infinite}
 .c .t.on::before{transform:scale(1);opacity:1}
 .c .t.on .tile{transform:scale(1.05);box-shadow:0 0 0 .045em #fff,0 .06em .18em rgba(120,90,200,.25)}

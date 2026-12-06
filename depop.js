@@ -88,13 +88,13 @@
   set('');
 })();
 
-/* Problem diagram autoplay: when it first comes into view, cycle the highlights on their own for 30s.
+/* Problem diagram autoplay: when it first comes into view, cycle the highlights on their own, continuously.
    Pauses while off screen or while the visitor hovers, focuses or taps a card, then carries on
-   from the next problem. Hover time doesn't count toward the 30s. */
+   from the next problem. */
 (function(){
   var fig=document.querySelector('.limits'); if(!fig || !('IntersectionObserver' in window)) return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var keys=['actions','grid','active'], STEP=2500, TOTAL=30000, used=0, i=0, timer=null, done=false,
+  var keys=['actions','grid','active'], STEP=2500, TOTAL=Infinity, used=0, i=0, timer=null, done=false,
       inView=false, held=false, idle=null;
   function show(k){ fig.setAttribute('data-on',k); }
   function stop(){ clearInterval(timer); timer=null; }

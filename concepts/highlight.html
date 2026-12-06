@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Logo highlight ideas — Dinma Aniugbo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* Three highlight ideas for the logo tiles, taken from the inspiration screenshots */
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.top{padding:28px max(5vw,18px) 8px;max-width:1180px;margin:0 auto}
+.top h1{font-size:clamp(30px,4vw,46px);font-weight:500;line-height:1.05}
+.top p{font-size:18px;color:#555;margin-top:10px;max-width:60ch}
+.opt{max-width:1180px;margin:28px auto;padding:0 max(5vw,18px)}
+.panel{border-radius:28px;padding:clamp(26px,4vw,48px);background:#fff;box-shadow:0 24px 70px rgba(16,21,28,.06)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font-size:clamp(26px,3vw,34px);font-weight:500}
+.head span{font-size:15px;color:#666}
+.hero{font-size:clamp(28px,4.2vw,54px);font-weight:500;line-height:1.3;text-align:center;max-width:1000px;margin:0 auto}
+.row{display:flex;justify-content:center;gap:22px;margin-top:34px}
+.row .t{font-size:54px}
+.hint{text-align:center;font-size:14px;color:#888;margin:18px 0 60px}
+
+/* shared tile: grey with a dark logo at rest, real colour on hover */
+.t{--rest:#e9e9e9;--ink:#1c1c1c;position:relative;display:inline-block;width:.9em;height:.9em;vertical-align:middle;top:-.06em;margin:0 .1em;cursor:pointer}
+.t.on{z-index:5}
+.tile{position:absolute;inset:0;z-index:1;border-radius:32%;overflow:hidden;background:var(--rest);transition:transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .35s}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .color{opacity:0;transition:opacity .3s}
+.tile .mono{position:absolute;inset:0;background:var(--ink);-webkit-mask:var(--m) center/100% no-repeat;mask:var(--m) center/100% no-repeat;transition:opacity .3s}
+.tile .photo{filter:grayscale(1);mix-blend-mode:multiply;transition:filter .35s}
+.t.on .tile .color{opacity:1}.t.on .tile .mono{opacity:0}.t.on .tile .photo{filter:none;mix-blend-mode:normal}
+.t::before{content:"";position:absolute;pointer-events:none}
+.t:focus-visible{outline:none}.t:focus-visible .tile{outline:2px solid #2f6fe0;outline-offset:3px}
+/* your saved palette, one per tile */
+.t[data-k=me]{--c:#febe29;--l:#fde7a6}.t[data-k=monday]{--c:#b8d6ff;--l:#e2eeff}
+.t[data-k=depop]{--c:#f19d8c;--l:#fbd9d1}.t[data-k=shopify]{--c:#d0e042;--l:#eef5c0}
+
+/* A — sticker: the tile pops onto a shiny blob with a white sticker edge */
+.a .t::before{inset:-30%;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;
+  background:radial-gradient(circle at 30% 25%,#fff 0 8%,transparent 30%),linear-gradient(135deg,var(--l),var(--c) 55%,#fff 78%,var(--l));
+  box-shadow:0 .08em .22em rgba(0,0,0,.1);transform:scale(.2) rotate(-40deg);opacity:0;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.a .t.on::before{transform:scale(1) rotate(0);opacity:1}
+.a .t.on .tile{transform:rotate(-7deg) scale(1.05);box-shadow:0 0 0 .055em #fff,0 .07em .16em rgba(0,0,0,.18)}
+
+/* B — highlighter: a marker swipe in your palette runs behind the tile and the words beside it */
+.b .t::before{left:-70%;right:-70%;top:14%;bottom:4%;background:var(--c);mix-blend-mode:multiply;border-radius:.06em .22em .08em .26em;
+  transform:skewX(-10deg) rotate(-2deg) scaleX(0);transform-origin:0 50%;transition:transform .42s cubic-bezier(.65,0,.25,1)}
+.b .t.on::before{transform:skewX(-10deg) rotate(-2deg) scaleX(1)}
+.b .t.on .tile{transform:scale(1.04)}
+
+/* C — holographic: a shimmering rainbow halo and a light sweep across the logo */
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
+.c .t::before{inset:-16%;border-radius:38%;background:conic-gradient(from var(--spin),#ffd3e6,#cdeeff,#e3ffc9,#fff0b3,#e3d3ff,#ffd3e6);
+  filter:blur(.5px);transform:scale(.7);opacity:0;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .25s;animation:spin 3s linear infinite}
+.c .t.on::before{transform:scale(1);opacity:1}
+.c .t.on .tile{transform:scale(1.05);box-shadow:0 0 0 .045em #fff,0 .06em .18em rgba(120,90,200,.25)}
+.c .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%)}
+.c .t.on .tile::after{transform:translateX(120%);transition:transform .8s ease-out .1s}
+@keyframes spin{to{--spin:360deg}}
+
+@media(prefers-reduced-motion:reduce){.t::before,.tile,.tile *,.tile::after{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<header class="top">
+  <h1>Logo highlight ideas</h1>
+  <p>Based on how your inspiration screenshots highlight their icons. Hover over a tile, or tap it on your phone. Each uses your saved colours: yellow, blue, coral and green.</p>
+</header>
+
+<section class="opt a">
+  <div class="panel">
+    <div class="head"><h2>A · Sticker</h2><span>The tile tilts and pops onto a shiny colour blob with a white sticker edge.</span></div>
+    <p class="hero" data-tiles></p>
+    <div class="row" data-row></div>
+  </div>
+</section>
+<section class="opt b">
+  <div class="panel">
+    <div class="head"><h2>B · Highlighter</h2><span>A marker swipe in your palette runs behind the logo and the words beside it.</span></div>
+    <p class="hero" data-tiles></p>
+    <div class="row" data-row></div>
+  </div>
+</section>
+<section class="opt c">
+  <div class="panel">
+    <div class="head"><h2>C · Holographic</h2><span>A soft rainbow halo glows around the tile and a light sweeps across the logo.</span></div>
+    <p class="hero" data-tiles></p>
+    <div class="row" data-row></div>
+  </div>
+</section>
+<p class="hint">Preview only. Your real home page hasn’t changed.</p>
+<script>
+{
+  const B = {
+    me: { img: '../images/me-square.png', alt: 'Dinma Aniugbo' },
+    monday: { img: '../images/monday-square.png', alt: 'monday.com' },
+    depop: { img: '../images/depop-square.png', alt: 'Depop' },
+    shopify: { img: '../images/shopify-square.png', alt: 'Shopify' }
+  };
+  const tile = (k) => {
+    const b = B[k], art = k === 'me'
+      ? `<img class="photo" src="${b.img}" alt="${b.alt}">`
+      : `<img class="color" src="${b.img}" alt="${b.alt}"><i class="mono" style="--m:url(../images/mono/${k}.png)"></i>`;
+    return `<span class="t" data-k="${k}" tabindex="0"><span class="tile">${art}</span></span>`;
+  };
+  document.querySelectorAll('[data-tiles]').forEach(p => {
+    p.innerHTML = `Hi, I’m Dinma ${tile('me')} I combine strategy, customer insights ${tile('monday')} and AI to simplify complexity ${tile('depop')} and design products ${tile('shopify')} that drive business impact.`;
+  });
+  document.querySelectorAll('[data-row]').forEach(r => { r.innerHTML = ['monday', 'depop', 'shopify'].map(tile).join(''); });
+  const on = (t) => t.classList.add('on'), off = (t) => t.classList.remove('on');
+  document.querySelectorAll('.t').forEach(t => {
+    t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(t); });
+    t.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(t); });
+    t.addEventListener('focus', () => on(t));
+    t.addEventListener('blur', () => off(t));
+    t.addEventListener('click', e => {
+      if (e.pointerType === 'mouse') return;
+      document.querySelectorAll('.t.on').forEach(o => o !== t && off(o));
+      t.classList.toggle('on');
+    });
+  });
+}
+</script>
+</body></html>

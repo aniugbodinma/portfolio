@@ -555,3 +555,25 @@ body { font-size: 15.5px; line-height: 1.65; }
 /* Section spacing: 80px above every section heading */
 .body h2:not(#context){margin-top:80px}
 .body .concept-h{margin:44px 0 10px}
+
+/* Concept A: animated tab switch */
+.tabs-demo-wrap{display:flex;justify-content:center;padding:clamp(28px,4vw,44px) 16px}
+.tabs-demo{position:relative;width:min(290px,72%);aspect-ratio:750/1624;border-radius:30px;overflow:hidden;background:#fff;
+  box-shadow:0 1px 2px rgba(0,0,0,.05),0 18px 40px -18px rgba(0,0,0,.28)}
+.td-layer{position:absolute;inset:0}
+.td-layer img{position:absolute;top:0;left:0;width:100%;height:100%;display:block;filter:none!important;box-shadow:none!important;border-radius:0!important}
+.td-head{clip-path:inset(0 0 83.62% 0)}
+.td-foot{clip-path:inset(89.29% 0 0 0)}
+.td-body{clip-path:inset(16.38% 0 10.71% 0)}
+.td-head img,.td-foot img{transition:opacity .45s ease}
+.td-s{opacity:0}
+.tabs-demo[data-tab="sold"] .td-s{opacity:1}
+.tabs-demo[data-tab="sold"] .td-a{opacity:0}
+.td-track{position:absolute;inset:0;width:200%;transition:transform .6s cubic-bezier(.65,0,.35,1)}
+.td-track img{position:absolute;width:50%}
+.td-track img + img{left:50%}
+.tabs-demo[data-tab="sold"] .td-track{transform:translateX(-50%)}
+.td-hit{position:absolute;top:11.5%;height:5%;width:50%;padding:0;border:0;background:transparent;color:transparent;font-size:1px;cursor:pointer}
+.td-hit-a{left:0}.td-hit-s{left:50%}
+.td-hit:focus-visible{outline:2px solid #e8a23a;outline-offset:-2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.td-track,.td-head img,.td-foot img{transition:none}}

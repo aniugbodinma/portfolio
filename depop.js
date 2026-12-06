@@ -144,3 +144,15 @@
   if('ResizeObserver' in window) new ResizeObserver(draw).observe(svg); else addEventListener('resize',draw);
   if(!still) requestAnimationFrame(loop); else runner.style.display='none';
 })();
+
+/* Concept A demo: flips between the Active and Sold tabs on its own while on screen; tapping a tab takes over for a while */
+(function(){
+  var d=document.querySelector('.tabs-demo'); if(!d) return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, timer=null, inView=false, hold=null;
+  function set(t){ d.setAttribute('data-tab',t); d.querySelectorAll('.td-hit').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.go===t?'true':'false'); }); }
+  function flip(){ set(d.getAttribute('data-tab')==='active'?'sold':'active'); }
+  function run(){ if(still||timer||!inView||hold) return; timer=setInterval(flip,2800); }
+  function stop(){ clearInterval(timer); timer=null; }
+  d.querySelectorAll('.td-hit').forEach(function(b){ b.addEventListener('click',function(){ stop(); set(b.dataset.go); clearTimeout(hold); hold=setTimeout(function(){ hold=null; run(); },6000); }); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; inView?run():stop(); }); },{threshold:.4}).observe(d);
+})();

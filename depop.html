@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="depop.css?v=54">
+<link rel="stylesheet" href="depop.css?v=55">
 <link rel="preload" as="image" href="images/depop/media/manage-listings-flow-poster.webp">
 </head>
 <body>
@@ -116,18 +116,26 @@
     <h2 id="tried">Exploration</h2>
     <p>I designed different variants of a solution and took them into a user testing session to get feedback from sellers.</p>
 
-    <h3 class="concept-h">Concept A</h3>
+    <p class="r-label">Concept A</p>
     <p><strong>Tabs:</strong> making it easy and fast for sellers to identify their active listings to manage.</p>
-    <div class="frame">
-      <div class="frame-row">
-        <figure>
-          <img src="images/depop/ui/tabs-active.webp" width="750" height="1624" alt="Concept A, Active tab. Unsold listings, three selected, with Boost, Discount, Mark sold and Delete." loading="lazy" decoding="async">
-          <figcaption>Active</figcaption>
-        </figure>
-        <figure>
-          <img src="images/depop/ui/tabs-sold.webp" width="750" height="1624" alt="Concept A, Sold tab. Sold listings kept separate from active ones." loading="lazy" decoding="async">
-          <figcaption>Sold</figcaption>
-        </figure>
+    <div class="frame tabs-demo-wrap">
+      <div class="tabs-demo" data-tab="active" role="group" aria-label="Concept A: switching between the Active and Sold tabs">
+        <div class="td-layer td-head">
+          <img class="td-a" src="images/depop/ui/tabs-active.webp" width="750" height="1624" alt="" decoding="async">
+          <img class="td-s" src="images/depop/ui/tabs-sold.webp" width="750" height="1624" alt="" decoding="async">
+        </div>
+        <div class="td-layer td-body">
+          <div class="td-track">
+            <img src="images/depop/ui/tabs-active.webp" width="750" height="1624" alt="Active tab: unsold listings, three selected, with Boost, Discount, Mark sold and Delete." decoding="async">
+            <img src="images/depop/ui/tabs-sold.webp" width="750" height="1624" alt="Sold tab: sold listings kept separate from active ones." decoding="async">
+          </div>
+        </div>
+        <div class="td-layer td-foot">
+          <img class="td-a" src="images/depop/ui/tabs-active.webp" width="750" height="1624" alt="" decoding="async">
+          <img class="td-s" src="images/depop/ui/tabs-sold.webp" width="750" height="1624" alt="" decoding="async">
+        </div>
+        <button type="button" class="td-hit td-hit-a" data-go="active" aria-pressed="true">Active</button>
+        <button type="button" class="td-hit td-hit-s" data-go="sold" aria-pressed="false">Sold</button>
       </div>
     </div>
 
@@ -284,7 +292,7 @@
 </main>
 <footer class="foot"><span>Designed by Chidinma Aniugbo</span><span>© 2026</span></footer>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="depop.js?v=11"></script>
+<script src="depop.js?v=12"></script>
 <script src="depop-tiles.js?v=3"></script>
 </body>
 </html>

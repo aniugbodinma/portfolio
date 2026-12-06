@@ -415,3 +415,6 @@ html.lenis,html.lenis body{height:auto}
 .work-ring{transition:opacity .8s cubic-bezier(.22,1,.36,1)}.work-ring.is-off{opacity:0}
 .work-pip{transition:transform .6s cubic-bezier(.22,1,.36,1),background-color .35s cubic-bezier(.22,1,.36,1)}
 .projects.work-ready .work-panel{justify-content:center}
+/* card titles always take two lines: wide enough for long titles to wrap once, short ones keep the same space */
+.work-copy h3{max-width:32ch;text-wrap:balance;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+@media (max-width:820px){.work-copy h3{font-size:clamp(19px,5.4vw,24px);max-width:100%}}

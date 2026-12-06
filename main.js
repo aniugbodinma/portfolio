@@ -3,6 +3,23 @@
   const mobile = () => window.matchMedia('(max-width: 820px)').matches;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Smooth, eased scrolling for the whole page (Lenis), driven by the GSAP ticker so scroll effects stay in step
+  let lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new Lenis({ duration: 1.5, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: true, wheelMultiplier: 0.9 });
+    if (hasGsap) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+    else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  }
+  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let gliding = false;
+  const glideTo = (target) => {
+    if (gliding) return;
+    if (!lenis) { if (typeof target === 'number') window.scrollTo(0, target); else target.scrollIntoView({ block: 'start' }); return; }
+    gliding = true;
+    lenis.scrollTo(target, { duration: 1.9, easing: easeInOut, lock: true, force: true, onComplete: () => { gliding = false; } });
+    setTimeout(() => { gliding = false; }, 2300);
+  };
+
   // Placeholder gradients on the strip slots (match the inline images)
   document.querySelectorAll('.slot').forEach((s, i) => s.classList.add('g' + (i + 1)));
 
@@ -13,9 +30,7 @@
     if (id.length > 1 && !document.querySelector(id)) return;
     e.preventDefault();
     finishHero();
-    const behavior = reduce ? 'auto' : 'smooth';
-    if (id.length > 1) document.querySelector(id).scrollIntoView({ behavior, block: 'start' });
-    else window.scrollTo({ top: 0, behavior });
+    glideTo(id.length > 1 ? document.querySelector(id) : 0);
   }));
 
   // Custom cursor
@@ -30,7 +45,10 @@
     // over a hero tile at rest, the cursor becomes a frosted-glass label with the name
     const gcur = document.querySelector('.gcur'), heroStage = document.querySelector('.stage');
     if (gcur && heroStage) {
-      let tileOn = null;
+      let tileOn = null, gx = 0, gy = 0, lx = 0, ly = 0, justOn = false;
+      // the label glides after the pointer with a soft ease
+      const glide = () => { lx += (gx - lx) * (still ? 1 : .2); ly += (gy - ly) * (still ? 1 : .2); gcur.style.transform = `translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px)`; requestAnimationFrame(glide); };
+      requestAnimationFrame(glide);
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const leaveTile = () => { if (tileOn) { tileOn.classList.remove('on'); tileOn.style.rotate = ''; tileOn.style.scale = ''; } tileOn = null; gcur.classList.remove('show'); cur.classList.remove('hide'); };
       // tilt the tile toward the cursor, the same way the background tiles move
@@ -46,9 +64,12 @@
         const t = heroStage.classList.contains('rest') && e.target.closest ? e.target.closest('.hero .fly') : null;
         if (t !== tileOn) {
           leaveTile();
-          if (t) { tileOn = t; t.classList.add('on'); gcur.textContent = t.dataset.name || ''; gcur.style.setProperty('--c', t.dataset.tint || '#fff'); gcur.classList.add('show'); cur.classList.add('hide'); }
+          if (t) { tileOn = t; justOn = true; t.classList.add('on'); gcur.textContent = t.dataset.name || ''; gcur.style.setProperty('--c', t.dataset.tint || '#fff'); gcur.classList.add('show'); cur.classList.add('hide'); }
         }
-        if (tileOn) { gcur.style.transform = `translate(${e.clientX + 4}px,${e.clientY + 4}px)`; tilt(tileOn, e); }
+        gx = e.clientX + 4; gy = e.clientY + 4;
+        if (!t) return;
+        if (justOn) { lx = gx; ly = gy; justOn = false; }
+        tilt(tileOn, e);
       });
       document.addEventListener('mouseleave', leaveTile);
       addEventListener('wheel', () => { if (!heroStage.classList.contains('rest')) leaveTile(); }, { passive: true });
@@ -196,7 +217,7 @@
     if (!strip && dy > 0 && atTop()) {
       if (e.target && e.target.closest && e.target.closest('input, textarea, select')) return;
       const work = document.querySelector('#work');
-      if (work) { e.cancelable && e.preventDefault(); work.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+      if (work) { e.cancelable && e.preventDefault(); glideTo(work); }
       return;
     }
     if (!tl || reduce) return;

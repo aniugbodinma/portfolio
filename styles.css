@@ -343,7 +343,7 @@ body{letter-spacing:0}
 
 /* Hero tiles tilt toward the cursor on hover, like the background tiles (only while the hero is at rest) */
 .stage.rest .hero-text{perspective:900px}
-.stage.rest .fly{transition:rotate .5s cubic-bezier(.25,1,.5,1),scale .5s cubic-bezier(.25,1,.5,1)}
+.stage.rest .fly{transition:rotate .8s cubic-bezier(.22,1,.36,1),scale .8s cubic-bezier(.22,1,.36,1)}
 @media (prefers-reduced-motion:reduce){.stage.rest .fly{transition:none}}
 /* frosted-glass name label that replaces the cursor over a hero tile */
 .gcur{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;white-space:nowrap;opacity:0;
@@ -360,3 +360,22 @@ body{letter-spacing:0}
 .nav{font-size:17px}
 .nav .logo{font-size:17px}
 .nav nav a{margin-left:28px}
+/* smoother everything */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+.gcur{transition:opacity .35s cubic-bezier(.22,1,.36,1)}
+.projects.work-ready .work-panels{transition:height .7s cubic-bezier(.22,1,.36,1)}
+.projects.work-ready .work-panel{transition:opacity .6s cubic-bezier(.22,1,.36,1),visibility 0s linear .6s}
+.projects.work-ready .work-panel.is-on{transition:opacity .6s cubic-bezier(.22,1,.36,1),visibility 0s}
+.work-pip{transition:transform .6s cubic-bezier(.22,1,.36,1),background-color .6s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.gcur,.work-pip,.work-panel,.work-panels{transition:none !important}}
+/* nav links: the same frosted-glass pill as the logo labels, fading in on hover */
+.nav nav{display:flex;align-items:center;gap:6px}
+.nav nav a{margin-left:0;padding:9px 16px 10px;border-radius:999px;border:2px solid transparent;opacity:.85;
+  transition:background-color .45s cubic-bezier(.22,1,.36,1),border-color .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1),opacity .45s}
+.nav nav a:hover,.nav nav a:focus-visible{opacity:1;background-color:rgba(255,255,255,.45);border-color:rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:0 10px 30px -8px rgba(20,20,40,.22),0 2px 6px rgba(20,20,40,.06);outline:none}
+.nav{padding-top:14px;padding-bottom:14px}
+@media (prefers-reduced-motion:reduce){.nav nav a{transition:none}}

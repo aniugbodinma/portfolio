@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Concept A · Story — Dinma Aniugbo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@500&family=Inter+Tight:wght@400;500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* A — Story: the portfolio told as a deck of cards, one idea per screen */
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100svh;overflow:hidden}
+.prog{display:flex;gap:6px;padding:0 max(4vw,18px)}
+.prog span{flex:1;height:4px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden}
+.prog span i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+.deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;display:flex;padding:24px max(4vw,18px) 150px}
+.in{width:min(820px,100%);margin:auto}
+.in>.chip{margin-bottom:0}
+.centered{text-align:center}.centered .in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.hello{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.quote{display:grid;grid-template-columns:auto 1fr;gap:20px;margin-top:26px}
+.quote .q{font:400 120px/.7 var(--serif);color:#e2b230}
+.by{font:600 clamp(26px,2.6vw,32px)/1 var(--sans);margin:26px 0 14px;letter-spacing:-.03em}
+.meta{display:flex;gap:28px;margin:18px 0 0;font-size:14px}.meta dt{color:var(--soft)}.meta dd{font-weight:500}
+.work{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.shot{background:var(--sky);padding:22px;display:grid;place-items:center}
+.shot img{max-height:min(46vh,420px);width:auto;border-radius:22px}
+.shot.coral{background:var(--coral)}.shot.coral img{border-radius:10px;max-height:min(40vh,360px)}
+.more{display:inline-block;margin-top:18px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.stamp{--fill:#cfe1fb}.stamp.l{--fill:#eef5c6}.stamp.p{--fill:#fbdcd3}.stamp.s{--fill:#fde7b0}
+.under{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:-6px;flex-wrap:wrap}
+.nav{position:fixed;left:0;right:0;bottom:0;pointer-events:none}
+.ctrls{display:flex;justify-content:center;gap:14px;padding-bottom:26px;pointer-events:auto;position:relative;z-index:2}
+.nav .band-foot{position:absolute;left:0;right:0;bottom:0;height:90px;transition:none}
+.nav .band-foot b{transition:background .5s}
+.ctrls .btn{min-height:60px}
+.ctrls .btn.round{width:60px}
+.ctrls .btn[disabled]{opacity:.35;cursor:default}
+.logos{display:inline-flex;gap:6px;vertical-align:middle;margin-left:4px}
+.logos img{width:34px;height:34px;border-radius:50%}
+@media(max-width:700px){
+  .hello{grid-template-columns:1fr;gap:18px}.hello .sticker{--s:110px}
+  .work{grid-template-columns:1fr}.shot{order:-1}
+  .quote{grid-template-columns:1fr;gap:4px}.quote .q{font-size:80px}
+  .slide{align-items:flex-start;padding-top:12px}
+}
+</style></head>
+<body class="guides">
+<header class="bar">
+  <a class="mark" href="../index.html"><i>d</i>Dinma Aniugbo</a>
+  <span class="tag">Dinma’s portfolio</span>
+</header>
+<div class="prog" aria-hidden="true"></div>
+
+<main class="deck" tabindex="0" aria-label="Portfolio, one card at a time">
+  <section class="slide" data-tone="lime" aria-label="Hello">
+    <div class="in">
+      <span class="chip">First, hello</span>
+      <div class="card torn">
+        <div class="hello">
+          <span class="sticker photo" style="--s:150px"><img src="../images/me-circle.png" alt="Dinma Aniugbo"></span>
+          <div>
+            <h1 class="big">Hi, I’m Dinma.</h1>
+            <p class="lede" style="margin-top:14px">I turn complex problems into solutions that drive growth, build trust, and are beautifully designed.</p>
+          </div>
+        </div>
+        <div class="pixels" data-tone="lime"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="lime" aria-label="The numbers">
+    <div class="in">
+      <span class="chip">Then, the numbers</span>
+      <div class="card torn">
+        <div class="facts">
+          <p class="fact"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="num">7</span><span class="unit">years designing products</span></p>
+          <p class="fact"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="2"/><path d="M9 6V4h6v2"/></svg><span class="num">3</span><span class="unit">companies</span><span class="logos"><img src="../images/monday-circle.png" alt="monday.com"><img src="../images/shopify-circle.png" alt="Shopify"><img src="../images/depop-circle.png" alt="Depop"></span></p>
+          <p class="fact"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg><span class="num">B2B</span><span class="unit">and</span><span class="num">B2C</span></p>
+        </div>
+        <div class="aster">
+          <p>+32% more Depop sellers boosting from the shop page.</p>
+          <p>Standard barcodes on 230,000+ products in Shopify Logistics.</p>
+        </div>
+        <div class="pixels" data-tone="lime"></div>
+      </div>
+      <div class="under"><span class="sticker" data-icon="rosette" style="--s:150px;margin-top:20px"></span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="sun" aria-label="A quote">
+    <div class="in">
+      <div class="card dashed">
+        <span class="chip sun">To quote me to you…</span>
+        <div class="quote">
+          <span class="q" aria-hidden="true">“</span>
+          <p class="big">I’m going to sell myself like the next best thing after Agege bread.”</p>
+        </div>
+        <p class="by">— Dinma</p>
+        <p class="lede">On personal branding, and on the work: know what it’s worth, and say it plainly.</p>
+      </div>
+      <div class="under" style="justify-content:flex-end"><span class="stamp s" data-edge="wave" style="--r:-3deg;margin-top:-18px">My philosophy</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="sky" aria-label="Depop case study">
+    <div class="in">
+      <div class="card dashed">
+        <span class="chip sky">Case study one · Depop, 2024</span>
+        <div class="work" style="margin-top:24px">
+          <div>
+            <h2 class="mid">Simplifying bulk listing management for sellers</h2>
+            <p class="lede" style="margin-top:14px">When the Seller Hub was removed, sellers lost the place where 35% of products had been bulk boosted. Manage Listings had to become that home.</p>
+            <dl class="meta"><div><dt>Role</dt><dd>Product Designer</dd></div><div><dt>Platform</dt><dd>Mobile</dd></div></dl>
+            <a class="more" href="../depop.html">Read the case study</a>
+          </div>
+          <div class="shot"><img src="../images/depop-shop-2.gif" alt="Depop shop screen with Manage listings" width="600" height="1359"></div>
+        </div>
+      </div>
+      <div class="under" style="justify-content:flex-end"><span class="stamp" data-edge="wave" style="--r:4deg;margin-top:-14px">+32% sellers boosting</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="coral" aria-label="Shopify Logistics case study">
+    <div class="in">
+      <div class="card dashed">
+        <span class="chip coral">Case study two · Shopify Logistics, 2022–23</span>
+        <div class="work" style="margin-top:24px">
+          <div>
+            <h2 class="mid">Improving barcode handling and compliance</h2>
+            <p class="lede" style="margin-top:14px">Fixed missing and duplicate barcodes, enabling standard barcodes on 230,000+ products.</p>
+            <dl class="meta"><div><dt>Role</dt><dd>Product Designer</dd></div><div><dt>Platform</dt><dd>B2B · Web</dd></div></dl>
+          </div>
+          <div class="shot coral"><img src="../images/project-2.png" alt="Shopify Logistics barcode screens" width="1200" height="750"></div>
+        </div>
+      </div>
+      <div class="under" style="justify-content:flex-end"><span class="stamp p" style="--r:-3deg;margin-top:-14px">230,000+ products</span></div>
+    </div>
+  </section>
+
+  <section class="slide" data-tone="coral" aria-label="A hill I stand on">
+    <div class="in">
+      <span class="chip coral">A perfectly normal thing to feel strongly about…</span>
+      <p class="big" style="margin-top:24px">There are eight billion people in the world, and nobody cares about your work until you tell them why they should.</p>
+      <p class="lede" style="margin-top:18px">So this site tells you.</p>
+      <div style="margin-top:26px;display:inline-grid;justify-items:center">
+        <span class="sticker coral" data-icon="flag" style="--s:170px"></span>
+        <span class="stamp p" style="--r:-4deg;margin-top:-10px">My smallest hill</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide centered" data-tone="sun" aria-label="Get in touch">
+    <div class="in">
+      <span class="chip sun">Time to hand out a trophy…</span>
+      <span class="sticker sun" data-icon="trophy" style="--s:170px"></span>
+      <h2 class="big">Your next product designer</h2>
+      <p class="mid" style="color:var(--soft);max-width:22ch">Open to full-time roles and freelance projects.</p>
+      <p class="lede">Say hi. I usually reply within a day.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <a class="btn" href="mailto:chidinmaaniugbo@gmail.com">Get in touch</a>
+        <a class="btn ghost" href="https://cutt.ly/dinmaresume2026" target="_blank" rel="noopener">Resume</a>
+      </div>
+      <p class="small">chidinmaaniugbo@gmail.com</p>
+    </div>
+  </section>
+</main>
+
+<div class="nav">
+  <div class="ctrls">
+    <button class="btn round" type="button" data-go="-1" aria-label="Previous card"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <a class="btn" href="https://cutt.ly/dinmaresume2026" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>Resume</a>
+    <button class="btn round" type="button" data-go="1" aria-label="Next card"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="band-foot"></div>
+</div>
+
+<script src="kit.js"></script>
+<script>
+{
+  Kit.init();
+  const deck = document.querySelector('.deck'), slides = [...deck.children];
+  const prog = document.querySelector('.prog'), foot = document.querySelector('.nav .band-foot');
+  prog.innerHTML = slides.map(() => '<span><i></i></span>').join('');
+  const bars = [...prog.querySelectorAll('i')], [prev, next] = document.querySelectorAll('[data-go]');
+  const tones = { lime: '#d4e35b', sun: '#f9c23c', sky: '#b6d0f7', coral: '#f3a28c' };
+  let cur = 0;
+  const show = i => {
+    cur = i;
+    bars.forEach((b, k) => b.style.width = k <= i ? '100%' : '0');
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    foot.style.setProperty('--c', tones[slides[i].dataset.tone]);
+  };
+  const go = i => slides[Math.max(0, Math.min(slides.length - 1, i))].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', inline: 'start', block: 'nearest' });
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(cur + Number(b.dataset.go))));
+  addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && show(slides.indexOf(e.target))), { root: deck, threshold: .6 });
+  slides.forEach(s => io.observe(s));
+  show(0);
+}
+</script>
+</body></html>

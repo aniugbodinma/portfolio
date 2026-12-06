@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Concept C · Awards night — Dinma Aniugbo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@500&family=Inter+Tight:wght@400;500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* C — Awards night: centred, ceremonial; each project is handed a trophy */
+body{background-attachment:fixed}
+.wrap{width:min(1120px,100% - 2*max(4vw,18px));margin:0 auto}
+section{padding:clamp(56px,9vw,120px) 0;text-align:center}
+.hero{display:grid;justify-items:center;gap:22px;padding-top:clamp(30px,6vw,70px)}
+.poster{font:400 clamp(64px,13vw,190px)/.86 var(--cond);text-transform:uppercase;letter-spacing:-.005em}
+.poster span{display:block;font-size:.42em;letter-spacing:.02em;margin-top:.18em}
+.hero .sub{font:400 clamp(24px,3vw,38px)/1.12 var(--serif);letter-spacing:-.025em;max-width:24ch;text-wrap:balance}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:2px dashed var(--rule)}
+.stats div{padding:34px 16px;display:grid;gap:8px;justify-items:center}
+.stats div+div{border-left:2px dashed var(--rule)}
+.stats .num{font-size:clamp(46px,6vw,80px)}
+.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,36px);margin-top:44px;text-align:left}
+.award{background:var(--card);padding:34px clamp(22px,3vw,36px) 30px;display:grid;gap:14px;align-content:start;position:relative}
+.award .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.award img.shot{width:100%;height:260px;object-fit:contain;padding:18px;border-radius:0}
+.award .for{font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.award .more{font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.award.monday{grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center;gap:24px}
+.award.monday img{width:84px;height:84px;border-radius:50%}
+.stamp{--fill:#fde7b0}.stamp.l{--fill:#eef5c6}.stamp.b{--fill:#cfe1fb}.stamp.p{--fill:#fbdcd3}
+.speech{display:grid;justify-items:center;gap:22px}
+.speech .big{max-width:20ch}
+.by{font:600 28px/1 var(--sans);letter-spacing:-.03em}
+.final{display:grid;justify-items:center;gap:20px}
+.final .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.foot-line{display:flex;justify-content:space-between;gap:12px;padding:18px max(4vw,18px);font-size:14px;color:var(--soft);flex-wrap:wrap}
+@media(max-width:760px){
+  .stats{grid-template-columns:1fr}.stats div+div{border-left:0;border-top:2px dashed var(--rule)}
+  .awards{grid-template-columns:1fr}.award.monday{grid-template-columns:1fr}
+}
+</style></head>
+<body class="guides">
+<header class="bar">
+  <a class="mark" href="#top"><i>d</i>Dinma Aniugbo</a>
+  <a class="tag" href="https://cutt.ly/dinmaresume2026" target="_blank" rel="noopener" style="text-decoration:none">Resume ↗</a>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <span class="chip sun">Presenting, for 7 years of product design…</span>
+    <span class="sticker photo sun" style="--s:min(210px,48vw)"><img src="../images/me-circle.png" alt="Dinma Aniugbo"></span>
+    <h1 class="poster">Dinma<span>Aniugbo · Product designer</span></h1>
+    <p class="sub">Most likely to turn a complex problem into a solution that drives growth and builds trust.</p>
+    <span class="stamp" data-edge="wave" style="--r:-3deg">Open to work</span>
+  </section>
+
+  <section class="wrap">
+    <span class="chip">First, the numbers</span>
+    <div class="stats" style="margin-top:30px">
+      <div><span class="num">7</span><span class="unit">years</span><span class="small">across B2B and B2C</span></div>
+      <div><span class="num">+32%</span><span class="unit">sellers boosting</span><span class="small">Depop, 2024</span></div>
+      <div><span class="num">230k+</span><span class="unit">products</span><span class="small">with standard barcodes, Shopify</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="work">
+    <span class="chip coral">Time to hand out some trophies…</span>
+    <h2 class="big" style="margin:22px auto 0;max-width:18ch">The unofficial awards for selected work</h2>
+    <div class="awards">
+      <article class="award">
+        <div class="top"><span class="sticker sky" data-icon="phone" style="--s:92px"></span><span class="stamp b" style="--r:4deg">Depop · 2024</span></div>
+        <p class="for">Awarded for</p>
+        <h3 class="mid">Simplifying bulk listing management for sellers</h3>
+        <p>Turned Manage Listings into the sellers’ hub for bulk actions. Boosting from the shop page went from 12% to 30.5% between January and May 2024.</p>
+        <img class="shot" src="../images/depop-shop-2.gif" alt="Depop shop screen" width="600" height="1359" style="background:var(--sky)">
+        <a class="more" href="../depop.html">Read the case study</a>
+      </article>
+      <article class="award">
+        <div class="top"><span class="sticker coral" data-icon="barcode" style="--s:92px"></span><span class="stamp p" style="--r:-3deg">Shopify · 2022–23</span></div>
+        <p class="for">Awarded for</p>
+        <h3 class="mid">Improving barcode handling and compliance</h3>
+        <p>Fixed missing and duplicate barcodes in Shopify Logistics, enabling standard barcodes on 230,000+ products.</p>
+        <img class="shot" src="../images/project-2.png" alt="Shopify Logistics barcode screens" width="1200" height="750" style="background:var(--coral)">
+      </article>
+      <article class="award monday">
+        <img src="../images/monday-circle.png" alt="monday.com">
+        <div>
+          <p class="for">Also on the guest list</p>
+          <p class="mid" style="margin-top:8px">monday.com</p>
+          <p style="margin-top:6px">I’ve worked with monday.com too. That case study isn’t on this page yet.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap speech">
+    <span class="chip sky">And for the acceptance speech…</span>
+    <span class="sticker sky" data-icon="megaphone" style="--s:150px"></span>
+    <p class="big">“I’m going to sell myself like the next best thing after Agege bread.”</p>
+    <p class="by">— Dinma</p>
+    <span class="stamp l" data-edge="wave" style="--r:3deg">My philosophy</span>
+  </section>
+
+  <section class="wrap final" id="contact">
+    <span class="chip">The final envelope goes to…</span>
+    <span class="sticker sun" data-icon="trophy" style="--s:190px"></span>
+    <h2 class="poster" style="font-size:clamp(54px,9vw,120px)">You<span>if you’re hiring</span></h2>
+    <p class="lede">Open to full-time roles and freelance projects. Say hi! I usually reply within a day.</p>
+    <div class="btns">
+      <a class="btn" href="mailto:chidinmaaniugbo@gmail.com">Get in touch</a>
+      <a class="btn ghost" href="https://cutt.ly/dinmaresume2026" target="_blank" rel="noopener">Resume</a>
+    </div>
+    <p class="small">chidinmaaniugbo@gmail.com</p>
+  </section>
+</main>
+<div class="foot-line"><span>Designed by Chidinma Aniugbo</span><span>© 2026</span></div>
+<div class="band-foot" style="--c:var(--coral)"></div>
+
+<script src="kit.js"></script>
+<script>{ Kit.init(); }</script>
+</body></html>

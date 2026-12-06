@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portfolio concepts — Dinma Aniugbo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@500&family=Inter+Tight:wght@400;500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+.wrap{width:min(1000px,100% - 2*max(4vw,18px));margin:0 auto;padding:40px 0 80px}
+.list{display:grid;gap:22px;margin-top:30px}
+.list a{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;text-decoration:none}
+.list .mid{font-size:clamp(26px,3vw,36px)}
+.list span.go{font:500 15px var(--mono);text-transform:uppercase}
+@media(max-width:600px){.list a{grid-template-columns:1fr}.list .sticker{display:none}}
+</style></head>
+<body class="guides">
+<header class="bar"><span class="mark"><i>d</i>Dinma Aniugbo</span><span class="tag">Three directions</span></header>
+<main class="wrap">
+  <span class="chip">Portfolio concepts</span>
+  <h1 class="big" style="margin-top:20px">Three takes on the new look</h1>
+  <div class="list">
+    <a class="card dashed" href="a.html"><span class="sticker" data-icon="rosette" style="--s:96px"></span><div><p class="mid">A · Story</p><p class="small">One idea per screen, with arrow buttons, like a deck of cards.</p></div><span class="go">Open →</span></a>
+    <a class="card dashed" href="b.html"><span class="sticker sky" data-icon="globe" style="--s:96px"></span><div><p class="mid">B · Scrapbook</p><p class="small">One long scroll of torn cards, stickers and stamps.</p></div><span class="go">Open →</span></a>
+    <a class="card dashed" href="c.html"><span class="sticker sun" data-icon="trophy" style="--s:96px"></span><div><p class="mid">C · Awards night</p><p class="small">Centred and ceremonial: each project gets a trophy.</p></div><span class="go">Open →</span></a>
+  </div>
+</main>
+<div class="band-foot"></div>
+<script src="kit.js"></script><script>{ Kit.init(); }</script>
+</body></html>

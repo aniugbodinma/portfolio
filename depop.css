@@ -692,3 +692,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 @media (min-width:900px){.body .findings{grid-template-columns:minmax(0,1.1fr) minmax(0,240px) 56px minmax(0,1fr)}}
 @media (min-width:721px) and (max-width:899px){.body .findings{grid-template-columns:minmax(0,230px) clamp(56px,8vw,90px) minmax(0,240px)}}
 @media (max-width:720px){.fd-phone.phone{max-width:250px}}
+.body .fd-stat p{font-size:14px!important}

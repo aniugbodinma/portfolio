@@ -554,3 +554,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body .r-hmw{font-size:16px;line-height:1.75}
 /* Section spacing: 80px above every section heading */
 .body h2:not(#context){margin-top:80px}
+.body .concept-h{margin:44px 0 10px}

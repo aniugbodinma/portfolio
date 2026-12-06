@@ -354,3 +354,5 @@ body{letter-spacing:0}
 .gcur.show{opacity:1}
 .cursor.hide{opacity:0 !important}
 @media (hover:none),(pointer:coarse){.gcur{display:none}}
+/* hero tiles a touch bigger */
+.hero .fly,.hero .fly.photo,.hero .fly.logo{width:1.02em;height:1.02em}

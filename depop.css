@@ -392,3 +392,4 @@ body { font-size: 15.5px; line-height: 1.65; }
   .intro::before { -webkit-mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent), linear-gradient(transparent, #000 40px, #000 calc(100% - 40px), transparent);
     -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent), linear-gradient(transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-composite: intersect; }
 }
+.tags{color:#0b78b4}

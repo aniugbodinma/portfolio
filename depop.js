@@ -113,24 +113,34 @@
   fig.addEventListener('focusout',function(e){ if(!fig.contains(e.relatedTarget)) release(0); });
 })();
 
-/* Problem diagram connectors: drawn in real pixels so the elbows are crisp rounded right angles at any size */
+/* Problem diagram connectors: dashed curves drawn in real pixels, a small dot resting on each,
+   and a dot that travels along the active one */
 (function(){
   var fig=document.querySelector('.limits'); if(!fig) return;
   var svg=fig.querySelector('.lim-lines'); if(!svg) return;
-  var R=14;
+  var NS='http://www.w3.org/2000/svg', still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paths=[].slice.call(svg.querySelectorAll('path'));
+  var rests=paths.map(function(p){ var c=document.createElementNS(NS,'circle'); c.setAttribute('r','2.6'); c.setAttribute('class','rest'); c.dataset.k=p.dataset.k; svg.appendChild(c); return c; });
+  var runner=document.createElementNS(NS,'circle'); runner.setAttribute('r','5'); runner.setAttribute('class','runner'); svg.appendChild(runner);
   function draw(){
     var w=svg.clientWidth, h=svg.clientHeight; if(!w||!h) return;
     svg.setAttribute('viewBox','0 0 '+w+' '+h); svg.setAttribute('preserveAspectRatio','none');
-    var cy=h/2, x=Math.round(w*.45), r=Math.min(R, x/2, h/6);
-    var tops={actions:h/6, grid:cy, active:h*5/6};
-    svg.querySelectorAll('path').forEach(function(p){
-      var ty=tops[p.dataset.k], d;
-      if(Math.abs(ty-cy)<1) d='M0 '+cy+' H'+w;
-      else { var s=ty<cy?-1:1;
-        d='M0 '+cy+' H'+(x-r)+' Q'+x+' '+cy+' '+x+' '+(cy+s*r)+' V'+(ty-s*r)+' Q'+x+' '+ty+' '+(x+r)+' '+ty+' H'+w; }
-      p.setAttribute('d',d);
+    var cy=h/2, tops={actions:h/6, grid:cy, active:h*5/6};
+    paths.forEach(function(p,n){
+      var ty=tops[p.dataset.k];
+      p.setAttribute('d','M0 '+cy+' C'+(w*.42)+' '+cy+' '+(w*.38)+' '+ty+' '+(w-6)+' '+ty);
+      var pt=p.getPointAtLength(p.getTotalLength()*.55); rests[n].setAttribute('cx',pt.x); rests[n].setAttribute('cy',pt.y);
     });
+  }
+  var t0=0;
+  function loop(t){
+    var k=fig.getAttribute('data-on'), p=paths.filter(function(x){ return x.dataset.k===k; })[0];
+    if(p){ if(!t0) t0=t; var f=((t-t0)%1600)/1600, pt=p.getPointAtLength(p.getTotalLength()*f);
+      runner.setAttribute('cx',pt.x); runner.setAttribute('cy',pt.y); runner.style.opacity=1; }
+    else { t0=0; runner.style.opacity=0; }
+    requestAnimationFrame(loop);
   }
   draw();
   if('ResizeObserver' in window) new ResizeObserver(draw).observe(svg); else addEventListener('resize',draw);
+  if(!still) requestAnimationFrame(loop); else runner.style.display='none';
 })();

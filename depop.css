@@ -502,3 +502,22 @@ body { font-size: 15.5px; line-height: 1.65; }
 /* Problem diagram, no card background */
 .body .limits{background:none;padding:0;border-radius:0}
 .lim-lines path{stroke-linecap:round;stroke-linejoin:round}
+
+/* Problem diagram: soft white tiles and dashed curves */
+.lim-lines path{stroke:#d4d2ce;stroke-width:1.6;stroke-dasharray:4 6;stroke-linecap:round}
+.limits[data-on="actions"] .lim-lines path[data-k="actions"],
+.limits[data-on="grid"] .lim-lines path[data-k="grid"],
+.limits[data-on="active"] .lim-lines path[data-k="active"]{stroke:#e8a23a;stroke-width:2;animation:lim-march 1s linear infinite}
+@keyframes lim-march{to{stroke-dashoffset:-20}}
+.lim-lines .rest{fill:#f2cf9a;transition:fill .3s}
+.limits[data-on="actions"] .rest[data-k="actions"],.limits[data-on="grid"] .rest[data-k="grid"],.limits[data-on="active"] .rest[data-k="active"]{fill:#e8a23a}
+.lim-lines .runner{fill:#e8a23a;opacity:0;transition:opacity .25s}
+.lim-card{background:#fff;border:1px solid #e7e4df;border-radius:20px;color:#4a4540;font-weight:500;
+  box-shadow:0 1px 2px rgba(60,50,40,.04),0 6px 18px -8px rgba(60,50,40,.12)}
+.lim-card::before{display:none}
+.lim-card:hover,.lim-card:focus-visible,.limits[data-on="actions"] .lim-card[data-k="actions"],
+.limits[data-on="grid"] .lim-card[data-k="grid"],.limits[data-on="active"] .lim-card[data-k="active"]{
+  background:#fff;border:1px solid #f0c98c;transform:translateY(-2px);
+  box-shadow:0 0 0 4px rgba(232,162,58,.12),0 10px 24px -10px rgba(60,50,40,.2)}
+.lim-spot .ring{stroke:#e8a23a}
+@media (prefers-reduced-motion:reduce){.lim-lines path{animation:none!important}.lim-card{transform:none!important}}

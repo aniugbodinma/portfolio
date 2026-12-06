@@ -552,3 +552,5 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body .r-label + .r-lead{margin-top:0}
 .body .r-hmw{font-family:Inter,system-ui,sans-serif;font-size:18px;font-weight:500;line-height:1.55;letter-spacing:-.005em}
 .body .r-hmw{font-size:16px;line-height:1.75}
+/* Section spacing: 80px above every section heading */
+.body h2:not(#context){margin-top:80px}

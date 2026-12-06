@@ -523,3 +523,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 @media (prefers-reduced-motion:reduce){.lim-lines path{animation:none!important}.lim-card{transform:none!important}}
 /* Problem diagram: tighter gap between phone and cards */
 @media (min-width:721px){.body .limits{grid-template-columns:minmax(0,220px) clamp(72px,12vw,130px) minmax(0,250px);justify-content:center}}
+.lim-lines .rest,.lim-lines .runner{display:none}

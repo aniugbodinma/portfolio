@@ -601,6 +601,3 @@ body { font-size: 15.5px; line-height: 1.65; }
 .td-phone{box-shadow:inset 0 0 0 2px #2a2a2a}
 /* Concept B demo: whole-screen crossfade */
 .td-full .td-layer img{transition:opacity .35s ease}
-/* Step demo screens */
-.td-steps .td-layer img{opacity:0}
-.td-steps .td-layer img.on{opacity:1}

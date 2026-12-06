@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="depop.css?v=63">
+<link rel="stylesheet" href="depop.css?v=64">
 <link rel="preload" as="image" href="images/depop/media/manage-listings-flow-poster.webp">
 </head>
 <body>
@@ -147,17 +147,15 @@
     <p><strong>Pop up:</strong> making it easy for sellers to discover bulk management actions.</p>
     <div class="frame tabs-demo-wrap">
       <div class="phone td-phone">
-      <div class="tabs-demo td-full td-steps" data-at="0" data-rest="74,66" role="group" aria-label="Concept B: tapping Manage listings opens a pop up, then Boost opens the boost selection">
+      <div class="tabs-demo td-full" data-tab="active" data-pos-sold="24,57.8" data-pos-active="6,7.9" data-rest="74,70" role="group" aria-label="Concept B: opening Boost from the pop up and going back">
         <div class="td-layer">
-          <img class="on" data-i="0" src="images/depop/ui/popup-shop.webp" width="750" height="1624" alt="Shop page with the Manage listings button." decoding="async">
-          <img data-i="1" src="images/depop/ui/popup-menu.webp" width="750" height="1624" alt="Pop up open on the shop: Boost, Discount, Mark sold and Delete, above Manage listings." decoding="async">
-          <img data-i="2" src="images/depop/ui/popup-boost.webp" width="750" height="1624" alt="Boost selection: six listings selected, with a Boost button." decoding="async">
+          <img class="td-a" src="images/depop/ui/popup-menu.webp" width="750" height="1624" alt="Shop page with the pop up open: Boost, Discount, Mark sold and Delete, above Manage listings." decoding="async">
+          <img class="td-s" src="images/depop/ui/popup-boost.webp" width="750" height="1624" alt="Boost selection: six listings selected, with a Boost button." decoding="async">
         </div>
         <span class="td-ripple" aria-hidden="true"></span>
         <svg class="td-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17.2l4.3-4.1 2.9 6.6 2.9-1.3-2.9-6.5H18L5 2.5z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
-        <button type="button" class="td-hit" data-from="0" data-to="1" data-pt="45,85.8" style="left:3%;top:83.5%;width:84%;height:4.6%">Manage listings</button>
-        <button type="button" class="td-hit" data-from="1" data-to="2" data-pt="24,57.8" style="left:3%;top:54%;width:52%;height:7%">Boost</button>
-        <button type="button" class="td-hit" data-from="2" data-to="0" data-pt="6,7.9" style="left:0;top:5%;width:14%;height:6%">Back</button>
+        <button type="button" class="td-hit" data-go="sold" style="left:3%;top:54%;width:52%;height:7%" aria-pressed="false">Boost</button>
+        <button type="button" class="td-hit" data-go="active" style="left:0;top:5%;width:14%;height:6%" aria-pressed="true">Back</button>
       </div>
       </div>
     </div>
@@ -315,7 +313,7 @@
 </main>
 <footer class="foot"><span>Designed by Chidinma Aniugbo</span><span>© 2026</span></footer>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="depop.js?v=15"></script>
+<script src="depop.js?v=16"></script>
 <script src="depop-tiles.js?v=3"></script>
 </body>
 </html>

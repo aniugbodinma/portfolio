@@ -370,3 +370,6 @@ body { font-size: 15.5px; line-height: 1.65; }
   .frame, .shot, .clip, .compare, .stats { width: calc(100% + 112px); margin-left: -56px; }
 }
 .stats{margin-top:40px}
+/* title on two lines: "…listing management" / "process for sellers" */
+.title { max-width: none; font-size: clamp(34px, 3.9vw, 54px); text-wrap: wrap; white-space: normal; }
+@media (max-width: 720px) { .title .tbr { display: none; } .title { text-wrap: balance; } }

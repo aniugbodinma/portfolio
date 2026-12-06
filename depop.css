@@ -401,7 +401,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 .phone::after { content: ""; position: absolute; top: 18%; right: -3px; width: 3px; height: 12%; background: #1c1c1c; border-radius: 0 2px 2px 0;
   box-shadow: -1px 0 0 #000; }
 .stage .phone .hero-rec { width: 100%; border-radius: 35px; box-shadow: none; }
-.phone > .side { display: none; }
-.phone { --btn: #1c1c1c; }
-.stage .phone { background-image: linear-gradient(var(--btn), var(--btn)), linear-gradient(var(--btn), var(--btn)), linear-gradient(var(--btn), var(--btn));
-  background-repeat: no-repeat; }
+.stage .phone { display: block; }

@@ -27,6 +27,23 @@
     const loop = () => { cx += (x - cx) * 0.22; cy += (y - cy) * 0.22; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); };
     loop();
     document.addEventListener('mouseover', e => { cur.classList.toggle('view', !!e.target.closest('a,button,.card,.slot')); });
+    // over a hero tile at rest, the cursor becomes a frosted-glass label with the name
+    const gcur = document.querySelector('.gcur'), heroStage = document.querySelector('.stage');
+    if (gcur && heroStage) {
+      let tileOn = null;
+      const leaveTile = () => { if (tileOn) tileOn.classList.remove('on'); tileOn = null; gcur.classList.remove('show'); cur.classList.remove('hide'); };
+      addEventListener('mousemove', e => {
+        const t = heroStage.classList.contains('rest') && e.target.closest ? e.target.closest('.hero .fly') : null;
+        if (t !== tileOn) {
+          leaveTile();
+          if (t) { tileOn = t; t.classList.add('on'); gcur.textContent = t.dataset.name || ''; gcur.style.setProperty('--c', t.dataset.tint || '#fff'); gcur.classList.add('show'); cur.classList.add('hide'); }
+        }
+        if (tileOn) gcur.style.transform = `translate(${e.clientX - 19}px,${e.clientY - 19}px)`;
+      });
+      document.addEventListener('mouseleave', leaveTile);
+      addEventListener('wheel', () => { if (!heroStage.classList.contains('rest')) leaveTile(); }, { passive: true });
+      window.__leaveTile = leaveTile;
+    }
   }
 
   function initWorkTabs() {
@@ -144,19 +161,21 @@
       }, 0.05 + i * 0.03);
     });
     // a rebuild (fonts finishing loading, window resize) must not drop the card back off-screen once the intro has played
-    if (heroState !== 'idle' || (window.scrollY || 0) > 8) { tl.progress(1); stage.classList.add('done'); heroState = 'done'; armLogoDock(); }
+    if (heroState !== 'idle' || (window.scrollY || 0) > 8) { tl.progress(1); stage.classList.add('done'); heroState = 'done'; stage.classList.remove('rest'); armLogoDock(); }
   }
 
   // Hero intro plays on its own (time-based), scroll is held while it runs
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
   let heroState = 'idle'; // idle | playing | done | reversing
+  const setRest = (on) => { stage.classList.toggle('rest', on); if (!on && window.__leaveTile) window.__leaveTile(); };
+  setRest(true);
   const atTop = () => (window.scrollY || 0) < 4;
   finishHero = function () {
     if (!tl || reduce || heroState === 'done') return;
     tl.progress(1);
     stage.classList.add('done');
-    heroState = 'done';
+    heroState = 'done'; setRest(false);
     armLogoDock();
   };
   let touchY = 0;
@@ -165,7 +184,7 @@
     if (e.target && e.target.closest && e.target.closest('.work-tabs, input, textarea, select')) return;
     if (heroState === 'playing' || heroState === 'reversing') { e.cancelable && e.preventDefault(); return; }
     if (heroState === 'idle' && dy > 0 && atTop()) {
-      e.cancelable && e.preventDefault(); heroState = 'playing';
+      e.cancelable && e.preventDefault(); heroState = 'playing'; setRest(false);
       tl.eventCallback('onComplete', () => { stage.classList.add('done'); heroState = 'done'; armLogoDock(); }); tl.timeScale(mobile() ? 1/3.5 : 0.5).play();
     } else if (heroState === 'done' && dy < 0 && atTop()) {
       e.cancelable && e.preventDefault(); rev();
@@ -175,7 +194,7 @@
   const rev = () => {
     if (heroState !== 'done') return;
     resetLogoDock(); heroState = 'reversing';
-    tl.eventCallback('onReverseComplete', () => { stage.classList.remove('done'); heroState = 'idle'; }); tl.timeScale(mobile() ? 1/2 : 0.5).reverse();
+    tl.eventCallback('onReverseComplete', () => { stage.classList.remove('done'); heroState = 'idle'; setRest(true); }); tl.timeScale(mobile() ? 1/2 : 0.5).reverse();
   };
   // mobile: touch momentum carries the page to the top after the finger lifts, so start the reverse when the top is reached
   let lastY = window.scrollY || 0;

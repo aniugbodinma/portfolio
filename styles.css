@@ -340,3 +340,25 @@ h2{font-size:clamp(32px,4vw,51px);font-weight:500;letter-spacing:-.03em;line-hei
 /* Libre Caslon Condensed: ease the tight tracking set for Inter */
 body{letter-spacing:0}
 .hero-text,.intro-text,.work-copy h3,h2{letter-spacing:0}
+
+/* Hero tiles at rest: grey with a dark logo; real colour on hover (only while the hero is at rest) */
+.fly .mono{position:absolute;inset:0;background:#1c1c1c;-webkit-mask:var(--m) center/100% no-repeat;mask:var(--m) center/100% no-repeat;opacity:0;transition:opacity .3s;pointer-events:none}
+.fly.logo img,.fly.photo img{transition:opacity .3s,filter .35s}
+.stage.rest .fly.logo{background:#e9e9e9}
+.stage.rest .fly.logo img{opacity:0}
+.stage.rest .fly.logo .mono{opacity:1}
+.stage.rest .fly.photo{background:#e9e9e9}
+.stage.rest .fly.photo img{filter:grayscale(1);mix-blend-mode:multiply}
+.stage.rest .fly.on img{opacity:1;filter:none;mix-blend-mode:normal}
+.stage.rest .fly.on .mono{opacity:0}
+.stage.rest .fly{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.stage.rest .fly.on{transform:scale(1.06)}
+/* frosted-glass name label that replaces the cursor over a hero tile */
+.gcur{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;white-space:nowrap;opacity:0;
+  font:600 17px/1 "Libre Caslon Condensed",Georgia,serif;letter-spacing:0;color:#111;padding:10px 16px 11px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.2)),color-mix(in srgb,var(--c,#fff) 30%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:0 10px 30px -8px rgba(20,20,40,.22),0 2px 6px rgba(20,20,40,.06)}
+.gcur.show{opacity:1}
+.cursor.hide{opacity:0 !important}
+@media (hover:none),(pointer:coarse){.gcur{display:none}}

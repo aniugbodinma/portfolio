@@ -47,6 +47,9 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
 .o2 .t{--rest:#e9e9e9;--ink:#1c1c1c}
 .o2 .tile .photo{opacity:1;mix-blend-mode:multiply}
 .o2 .t.on .tile{transform:scale(1.06)}
+/* thin white sticker edge at rest; a faint shadow lets it show on white */
+.o2 .tile{box-shadow:0 0 0 .035em #fff,0 0 0 calc(.035em + 1px) rgba(0,0,0,.06),0 .04em .12em rgba(0,0,0,.12)}
+.o2 .t.on .tile{box-shadow:none}
 .float{position:absolute;width:.6em;height:.6em;left:-.3em;top:-.3em;animation:float 1.4s ease-out forwards}
 .float svg{width:100%;height:100%;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 @keyframes float{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-1.9em) scale(1) rotate(var(--r));opacity:0}}

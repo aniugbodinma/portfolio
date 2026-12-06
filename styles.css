@@ -339,4 +339,4 @@ h2{font-size:clamp(32px,4vw,51px);font-weight:500;letter-spacing:-.03em;line-hei
 
 /* Libre Caslon Condensed: ease the tight tracking set for Inter */
 body{letter-spacing:0}
-.hero-text,.intro-text,.work-copy h3,h2{letter-spacing:-.01em}
+.hero-text,.intro-text,.work-copy h3,h2{letter-spacing:0}

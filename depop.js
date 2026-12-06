@@ -254,3 +254,24 @@ document.querySelectorAll('.ba-after').forEach(function(h){
   size(); addEventListener('load',size); addEventListener('resize',size);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(size);
 })();
+
+/* Result chart: play when scrolled into view, count the numbers up */
+document.querySelectorAll('.rc').forEach(function(rc){
+  var nums=[].slice.call(rc.querySelectorAll('.rc-num')), timers=[];
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(v,to){ return (to%1? v.toFixed(1): Math.round(v))+'%'; }
+  function count(el,delay,dur){
+    var to=parseFloat(el.dataset.to); el.textContent=fmt(0,to);
+    timers.push(setTimeout(function(){ var t0=performance.now();
+      (function step(t){ var k=Math.min(1,(t-t0)/dur); k=1-Math.pow(1-k,3); el.textContent=fmt(to*k,to); if(k<1) requestAnimationFrame(step); })(t0);
+    },delay));
+  }
+  function play(){ rc.classList.add('on'); if(reduce){ rc.classList.add('two'); return; } count(nums[0],100,900); count(nums[1],1700,1200); timers.push(setTimeout(function(){ rc.classList.add('two'); },1500)); }
+  function reset(){ timers.forEach(clearTimeout); timers=[]; rc.classList.remove('on','two'); nums.forEach(function(n){ n.textContent=fmt(0,parseFloat(n.dataset.to)); }); }
+  if(!('IntersectionObserver' in window)||reduce){ rc.classList.add('on','two'); return; }
+  reset();
+  new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(e.isIntersecting && e.intersectionRatio>=.45){ if(!rc.classList.contains('on')) play(); }
+    else if(!e.isIntersecting){ reset(); }
+  }); },{threshold:[0,.45]}).observe(rc);
+});

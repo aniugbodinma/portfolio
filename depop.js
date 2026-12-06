@@ -19,7 +19,7 @@
   }
 
   // side menu: glide to a section, and mark the one being read
-  var links = [].slice.call(document.querySelectorAll(".toc a"));
+  var links = [].slice.call(document.querySelectorAll(".toc a:not(.toc-back)"));
   var heads = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
   links.forEach(function (a, i) {
     a.addEventListener("click", function (e) {

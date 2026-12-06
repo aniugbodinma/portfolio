@@ -346,3 +346,26 @@ body { font-size: 15.5px; line-height: 1.65; }
   .facts { grid-template-columns: 1fr 1fr; row-gap: 28px; padding: 28px 0; }
   .dek { font-size: 16.5px; }
 }
+
+/* ---- Inspo pass: quiet sentence-case side menu with Back, tags, tl;dr, softer body text, wider media ---- */
+.facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tags { margin: -28px 0 40px; color: #9a7b3c; font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.body p, .body li { color: #4a4d52; font-size: 16.5px; line-height: 1.75; }
+.tldr { margin: 56px 0 20px; }
+.tl-label { margin: 0 0 10px; color: var(--ink); font-size: 15px; font-weight: 500; }
+.tldr p:not(.tl-label) { margin: 0; color: #4a4d52; font-size: 16.5px; line-height: 1.75; }
+
+.toc { gap: 12px; top: 96px; }
+.toc a { font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #8a8f97; }
+.toc a::before { content: none; }
+.toc a[aria-current] { color: var(--ink); transform: none; }
+.toc .toc-back { color: var(--ink); margin-bottom: 18px; }
+
+@media (min-width: 1200px) {
+  /* the reading column sits in the space to the right of the side menu, and media spreads wider than the text */
+  body { padding-left: 220px; }
+  .nav { padding-left: 32px; }
+  :root { --wide: min(1120px, calc(100vw - 300px)); }
+  .stage { width: var(--wide); margin-left: calc((100% - var(--wide)) / 2); }
+  .frame, .shot, .clip, .compare, .stats { width: calc(100% + 112px); margin-left: -56px; }
+}

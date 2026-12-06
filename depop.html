@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="depop.css?v=34">
+<link rel="stylesheet" href="depop.css?v=35">
 <link rel="preload" as="image" href="images/depop/media/manage-listings-flow-poster.webp">
 </head>
 <body>
@@ -71,14 +71,32 @@
 
     <h2 id="problem">What’s the problem?</h2>
     <p>With the Seller Hub removed, Manage Listings became the new hub for sellers to bulk manage their listings. But in its current form, sellers couldn’t use it that way, for a few reasons:</p>
-    <ul>
-      <li>Reduced visibility of actions (Boost, Discount…)</li>
-      <li>Limited view of active listings to bulk manage</li>
-      <li>Limited view of active listings not boosted &amp; discounted</li>
-    </ul>
-    <figure class="shot">
-      <img src="images/depop/ui/limits-diagram.webp" width="1015" height="900" alt="Manage Listings, mostly sold items, linked to three limits: reduced visibility of actions such as Boost and Discount, a limited view of active listings to bulk manage, and a limited view of active listings that are not boosted and discounted." loading="lazy" decoding="async">
-      <figcaption class="cap">The three limits, as drawn in the deck.</figcaption>
+    <p>The previous layout prioritized listings based on how they appeared on the seller’s profile, regardless of whether they were active listings or not. Most shops on Depop for a while have sold at least 70% of their items.</p>
+    <figure class="limits" data-on="">
+      <div class="lim-phone">
+        <img src="images/depop/ui/manage-listings-sold.webp" width="745" height="1509" alt="The old Manage Listings screen, a grid almost entirely of sold items, with Boost, Discount, Mark sold and Delete greyed out at the bottom." loading="lazy" decoding="async">
+        <svg class="lim-spot" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <mask id="m-actions"><rect width="100" height="100" fill="#fff"/><rect x="5.4" y="87.9" width="89.2" height="7.6" rx="1" fill="#000"/></mask>
+            <mask id="m-grid"><rect width="100" height="100" fill="#fff"/><rect x="5.4" y="12.3" width="89.2" height="75" rx="1" fill="#000"/></mask>
+            <mask id="m-active"><rect width="100" height="100" fill="#fff"/><rect x="65.2" y="12.3" width="29.1" height="14.9" fill="#000"/><rect x="65.2" y="27.3" width="29.1" height="14.9" fill="#000"/><rect x="34.9" y="42.3" width="29.6" height="14.9" fill="#000"/></mask>
+          </defs>
+          <g data-k="actions"><rect class="dim" x="5.6" y="2.4" width="88.8" height="95.2" rx="6" ry="3" mask="url(#m-actions)"/><rect class="ring" x="5.4" y="87.9" width="89.2" height="7.6" rx="1"/></g>
+          <g data-k="grid"><rect class="dim" x="5.6" y="2.4" width="88.8" height="95.2" rx="6" ry="3" mask="url(#m-grid)"/><rect class="ring" x="5.4" y="12.3" width="89.2" height="75" rx="1"/></g>
+          <g data-k="active"><rect class="dim" x="5.6" y="2.4" width="88.8" height="95.2" rx="6" ry="3" mask="url(#m-active)"/><rect class="ring" x="65.2" y="12.3" width="29.1" height="14.9"/><rect class="ring" x="65.2" y="27.3" width="29.1" height="14.9"/><rect class="ring" x="34.9" y="42.3" width="29.6" height="14.9"/></g>
+        </svg>
+      </div>
+      <svg class="lim-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path data-k="actions" d="M0 50 H45 C55 50 50 16.7 60 16.7 H100"/>
+        <path data-k="grid" d="M0 50 H100"/>
+        <path data-k="active" d="M0 50 H45 C55 50 50 83.3 60 83.3 H100"/>
+      </svg>
+      <div class="lim-cards">
+        <button type="button" class="lim-card" data-k="actions">Reduced visibility of actions (Boost, Discount…)</button>
+        <button type="button" class="lim-card" data-k="grid">Limited view of active listings to bulk manage</button>
+        <button type="button" class="lim-card" data-k="active">Limited view of active listings not boosted &amp; discounted</button>
+      </div>
+      <figcaption class="cap"><span class="on-hover">Hover</span><span class="on-touch">Tap</span> a problem to see where it shows up on the screen.</figcaption>
     </figure>
 
     <h2 id="research">What did sellers need?</h2>
@@ -241,7 +259,7 @@
 </main>
 <footer class="foot"><span>Designed by Chidinma Aniugbo</span><span>© 2026</span></footer>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-<script src="depop.js?v=5"></script>
+<script src="depop.js?v=6"></script>
 <script src="depop-tiles.js?v=3"></script>
 </body>
 </html>

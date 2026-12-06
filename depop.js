@@ -72,3 +72,18 @@
     new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: 0.2 }).observe(v);
   });
 })();
+
+/* Problem diagram: hovering, focusing or tapping a card highlights its area on the phone */
+(function(){
+  var fig=document.querySelector('.limits'); if(!fig) return;
+  var cards=fig.querySelectorAll('.lim-card');
+  function set(k){ fig.setAttribute('data-on',k||''); cards.forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.k===k ? 'true':'false'); }); }
+  cards.forEach(function(c){
+    c.addEventListener('mouseenter',function(){ set(c.dataset.k); });
+    c.addEventListener('focus',function(){ set(c.dataset.k); });
+    c.addEventListener('click',function(){ set(fig.getAttribute('data-on')===c.dataset.k && !matchMedia('(hover:hover)').matches ? '' : c.dataset.k); });
+  });
+  fig.querySelector('.lim-cards').addEventListener('mouseleave',function(){ set(''); });
+  fig.addEventListener('focusout',function(e){ if(!fig.contains(e.relatedTarget)) set(''); });
+  set('');
+})();

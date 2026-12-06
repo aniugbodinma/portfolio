@@ -442,3 +442,42 @@ body { font-size: 15.5px; line-height: 1.65; }
 /* hero a little shorter */ .stage{padding:clamp(32px,4vw,48px) 16px}.phone{width:min(222px,60%);padding:8px;border-radius:38px}.phone::before{top:8px;height:19px}.stage .phone .hero-rec{border-radius:30px}
 .body #context{margin-top:56px}
 /* two short explanations side by side */ .pair{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px}.pair p{margin:0}@media (max-width:720px){.pair{grid-template-columns:1fr;gap:16px}}
+
+/* Problem: interactive limits diagram */
+.body .limits{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(48px,1fr) minmax(0,270px);
+  align-items:stretch;margin:44px 0 0;padding:clamp(28px,4vw,48px);border-radius:28px;background:#1d1d1f;color:#fff}
+@media (min-width:1200px){.body .limits{width:calc(100% + 112px);margin-left:-56px}}
+.lim-phone{position:relative;line-height:0}
+.lim-phone img{width:100%;height:auto;display:block}
+.lim-spot{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lim-spot g{opacity:0;transition:opacity .35s ease}
+.lim-spot .dim{fill:rgba(10,10,12,.62)}
+.lim-spot .ring{fill:none;stroke:#e6d84a;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.limits[data-on="actions"] .lim-spot g[data-k="actions"],
+.limits[data-on="grid"] .lim-spot g[data-k="grid"],
+.limits[data-on="active"] .lim-spot g[data-k="active"]{opacity:1}
+.lim-lines{width:100%;height:100%;overflow:visible}
+.lim-lines path{fill:none;stroke:rgba(255,255,255,.32);stroke-width:1.5;vector-effect:non-scaling-stroke;transition:stroke .3s}
+.limits[data-on="actions"] .lim-lines [data-k="actions"],
+.limits[data-on="grid"] .lim-lines [data-k="grid"],
+.limits[data-on="active"] .lim-lines [data-k="active"]{stroke:#e6d84a;stroke-width:2}
+.lim-cards{display:grid;grid-template-rows:repeat(3,1fr);align-items:center}
+.lim-card{position:relative;width:100%;padding:22px 20px;border:2px dashed rgba(200,190,60,.7);border-radius:24px;
+  background:#2b2a14;color:#fff;font:600 15px/1.45 Inter,system-ui,sans-serif;text-align:center;cursor:pointer;
+  transition:background .3s,border-color .3s,transform .3s}
+.lim-card::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-5px;border:5px solid transparent;border-left:6px solid rgba(255,255,255,.4);border-right:0}
+.lim-card:hover,.lim-card:focus-visible,.limits[data-on="actions"] .lim-card[data-k="actions"],
+.limits[data-on="grid"] .lim-card[data-k="grid"],.limits[data-on="active"] .lim-card[data-k="active"]{
+  background:#3b3913;border-color:#e6d84a;border-style:solid;outline:none}
+.body .limits .cap{grid-column:1/-1;justify-self:center;max-width:none;margin:24px 0 0;color:rgba(255,255,255,.55);text-align:center}
+@media (max-width:720px){
+  .body .limits{grid-template-columns:1fr;justify-items:center;gap:20px}
+  .lim-phone{width:min(260px,80%)}
+  .lim-lines{display:none}
+  .lim-cards{grid-template-rows:none;gap:12px;width:100%}
+  .lim-card::before{display:none}
+  .body .limits .cap{margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){.lim-spot g,.lim-card,.lim-lines path{transition:none}}
+.limits .on-touch{display:none}
+@media (hover:none){.limits .on-hover{display:none}.limits .on-touch{display:inline}}

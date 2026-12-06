@@ -414,3 +414,4 @@ body { font-size: 15.5px; line-height: 1.65; }
   mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent), linear-gradient(transparent, #000 48px);
   mask-composite: intersect; }
 /* no highlight on terms */ .led{background:none;padding:0;border-radius:0;color:inherit}
+.frame + p, .shot + p, .clip + p { margin-top: 32px; }

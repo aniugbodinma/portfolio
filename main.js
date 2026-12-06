@@ -151,7 +151,7 @@
     const stopAuto = () => {
       if (stopped || !onScreen || gliding) return;
       stopped = true; clearTimeout(timer); startedAt = 0;
-      if (ring) { ring.style.transition = 'opacity .6s cubic-bezier(.22,1,.36,1)'; ring.style.opacity = '0'; }
+      if (pip) pip.classList.add('is-off');
     };
     addEventListener('wheel', stopAuto, { passive: true });
     addEventListener('touchmove', stopAuto, { passive: true });

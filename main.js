@@ -92,8 +92,12 @@
     function fit(animate) {
       const panel = panels[current];
       if (!frame || !panel) return;
+      // every project card is the height of the tallest one, with its content centred
+      panels.forEach(p => { p.style.height = ''; });
+      const h = Math.max(...panels.map(p => p.offsetHeight));
+      panels.forEach(p => { p.style.height = h + 'px'; });
       if (!animate) frame.style.transition = 'none';
-      frame.style.height = panel.offsetHeight + 'px';
+      frame.style.height = h + 'px';
       if (!animate) requestAnimationFrame(() => { frame.style.transition = ''; });
     }
     function placePip(animate) {

@@ -266,7 +266,7 @@ document.querySelectorAll('.rc').forEach(function(rc){
       (function step(t){ var k=Math.min(1,(t-t0)/dur); k=1-Math.pow(1-k,3); el.textContent=fmt(to*k,to); if(k<1) requestAnimationFrame(step); })(t0);
     },delay));
   }
-  function play(){ rc.classList.add('on'); if(reduce){ rc.classList.add('two'); return; } count(nums[0],100,900); count(nums[1],1700,1200); timers.push(setTimeout(function(){ rc.classList.add('two'); },1500)); timers.push(setTimeout(function(){ reset(true); timers.push(setTimeout(play,1100)); },7000)); }
+  function play(){ rc.classList.add('on'); if(reduce){ rc.classList.add('two'); return; } count(nums[0],100,900); count(nums[1],3700,1200); timers.push(setTimeout(function(){ rc.classList.add('two'); },3500)); timers.push(setTimeout(function(){ reset(true); timers.push(setTimeout(play,1100)); },9500)); }
   function reset(keep){ if(!keep){ timers.forEach(clearTimeout); timers=[]; } rc.classList.remove('on','two'); nums.forEach(function(n){ n.textContent=fmt(0,parseFloat(n.dataset.to)); }); }
   if(!('IntersectionObserver' in window)||reduce){ rc.classList.add('on','two'); return; }
   reset();

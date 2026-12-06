@@ -811,3 +811,9 @@ body { font-size: 15.5px; line-height: 1.65; }
 .rc-n2{top:28px}
 @media (max-width:560px){.rc-n2{top:0}.rc-plot{padding-top:56px}}
 .body p + .rc{margin-top:24px}
+/* hold on "went from this" before the May bar */
+.rc.on .rc-may .rc-bar{transition-delay:3.6s}
+.rc.on .rc-may .rc-num{transition-delay:3.85s}
+.rc.on .rc-n2 path{transition-delay:4.9s}
+.rc.on .rc-n2 path + path{transition-delay:5.35s}
+.rc.on .rc-n2 span{transition-delay:4.8s}

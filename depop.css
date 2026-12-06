@@ -499,3 +499,5 @@ body { font-size: 15.5px; line-height: 1.65; }
 .lim-card:hover,.lim-card:focus-visible,.limits[data-on="actions"] .lim-card[data-k="actions"],
 .limits[data-on="grid"] .lim-card[data-k="grid"],.limits[data-on="active"] .lim-card[data-k="active"]{background:#f6eca6;border-color:#c9ad00}
 .body .limits .cap{color:#8a8f97}
+/* Problem diagram, no card background */
+.body .limits{background:none;padding:0;border-radius:0}

@@ -89,18 +89,26 @@
 })();
 
 /* Problem diagram autoplay: when it first comes into view, cycle the highlights on their own for 30s.
-   Pauses while off screen; any hover, focus or tap hands control to the visitor. */
+   Pauses while off screen or while the visitor hovers, focuses or taps a card, then carries on
+   from the next problem. Hover time doesn't count toward the 30s. */
 (function(){
   var fig=document.querySelector('.limits'); if(!fig || !('IntersectionObserver' in window)) return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var keys=['actions','grid','active'], STEP=2500, TOTAL=30000, used=0, i=0, timer=null, done=false;
+  var keys=['actions','grid','active'], STEP=2500, TOTAL=30000, used=0, i=0, timer=null, done=false,
+      inView=false, held=false, idle=null;
   function show(k){ fig.setAttribute('data-on',k); }
   function stop(){ clearInterval(timer); timer=null; }
-  function finish(){ stop(); done=true; show(''); }
-  function tick(){ used+=STEP; if(used>=TOTAL){ finish(); return; } i=(i+1)%keys.length; show(keys[i]); }
-  function start(){ if(done||timer) return; show(keys[i]); timer=setInterval(tick,STEP); }
-  new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting ? start() : (stop(), done||show('')); }); },{threshold:.5}).observe(fig);
+  function tick(){ used+=STEP; if(used>=TOTAL){ stop(); done=true; show(''); return; } i=(i+1)%keys.length; show(keys[i]); }
+  function run(){ if(done||timer||!inView||held) return; show(keys[i]); timer=setInterval(tick,STEP); }
+  function hold(k){ held=true; stop(); clearTimeout(idle); var n=keys.indexOf(k); if(n>-1) i=(n+1)%keys.length; }
+  function release(delay){ clearTimeout(idle); idle=setTimeout(function(){ held=false; run(); },delay||0); }
+  new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; if(inView) run(); else { stop(); if(!done) show(''); } }); },{threshold:.5}).observe(fig);
+  var cards=fig.querySelector('.lim-cards');
   fig.querySelectorAll('.lim-card').forEach(function(c){
-    ['mouseenter','focus','pointerdown'].forEach(function(ev){ c.addEventListener(ev,function(){ if(!done){ stop(); done=true; } }); });
+    c.addEventListener('mouseenter',function(){ hold(c.dataset.k); });
+    c.addEventListener('focus',function(){ hold(c.dataset.k); });
+    c.addEventListener('pointerdown',function(e){ hold(c.dataset.k); if(e.pointerType!=='mouse') release(4000); });
   });
+  cards.addEventListener('mouseleave',function(){ release(0); });
+  fig.addEventListener('focusout',function(e){ if(!fig.contains(e.relatedTarget)) release(0); });
 })();

@@ -259,7 +259,7 @@ document.querySelectorAll('.ba-after').forEach(function(h){
 document.querySelectorAll('.rc').forEach(function(rc){
   var nums=[].slice.call(rc.querySelectorAll('.rc-num')), timers=[];
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function fmt(v,to){ return (to%1? v.toFixed(1): Math.round(v))+'%'; }
+  function fmt(v,to){ var d=(String(to).split('.')[1]||'').length; return v.toFixed(d)+'%'; }
   function count(el,delay,dur){
     var to=parseFloat(el.dataset.to); el.textContent=fmt(0,to);
     timers.push(setTimeout(function(){ var t0=performance.now();

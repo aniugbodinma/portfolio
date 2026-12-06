@@ -282,3 +282,42 @@ body { font-size: 15.5px; line-height: 1.65; }
 }
 @media (max-width: 420px) { .nav .logo { font-size: 15px; } .nav nav a { padding: 8px 7px; font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .nav nav a { transition: none; } }
+
+/* ---- Layout & visuals: wide hero, stats band, images that break out of the text column ---- */
+:root { --wide: min(1040px, calc(100vw - 40px)); }
+.stage, .stats, .frame, .compare, .shot, .clip, .cs > .cap {
+  width: var(--wide); margin-left: calc((100% - var(--wide)) / 2); }
+.title { max-width: 22ch; font-size: clamp(38px, 5.2vw, 64px); }
+.stage { padding: clamp(48px, 7vw, 96px) 16px; margin-top: 8px; }
+.stage img { width: min(300px, 62%); }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 40px; margin-bottom: 8px; }
+.stat { background: linear-gradient(180deg, #fbfbfa 0%, #f2f4f2 100%); border: 1px solid rgba(0,0,0,.06); border-radius: 28px; padding: 28px 28px 30px; }
+.stat.big { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 36px 36px 38px; }
+.num { margin: 0; font-family: var(--serif); font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.stat.big .num { font-size: clamp(56px, 8vw, 104px); }
+.num span { color: #9aa0a8; font-size: .6em; vertical-align: .15em; }
+.what { margin: 14px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.45; max-width: 30ch; }
+.stat.big .what { margin: 0; font-size: 16px; max-width: 26ch; }
+
+.frame { padding: clamp(32px, 5vw, 64px) 24px clamp(24px, 4vw, 44px); }
+.frame-row { width: min(100%, 660px); gap: clamp(16px, 3vw, 40px); }
+.frame figcaption { display: table; margin: 16px auto 0; padding: 5px 14px; border-radius: 999px; background: #fff; color: var(--ink);
+  font-family: var(--serif); font-size: 15px; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+.frame.charts { grid-template-columns: 1fr 1fr; align-items: end; padding: 32px; }
+.shot img { width: 100%; }
+.clip { background: #111; border-radius: 28px; padding: clamp(28px, 4vw, 48px) 16px; }
+.clip video { width: min(280px, 78%); }
+.clip .cap { color: #a0a0a0; }
+.compare { padding: 10px; }
+.cmp { padding: 28px 28px 18px; }
+.tt { font-size: 24px; }
+.body h2 { margin-top: 120px; }
+
+@media (max-width: 720px) {
+  .stats { grid-template-columns: 1fr; }
+  .stat.big { display: block; padding: 28px; }
+  .stat.big .what { margin-top: 14px; }
+  .frame.charts { grid-template-columns: 1fr; padding: 16px; }
+  .body h2 { margin-top: 88px; }
+}

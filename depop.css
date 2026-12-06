@@ -439,3 +439,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body .frame .frame-cap{margin-top:40px;line-height:1.2}
 .body .frame .frame-cap{margin-top:20px}
 .frame-row.removed img{filter:none;box-shadow:none}
+/* hero a little shorter */ .stage{padding:clamp(32px,4vw,48px) 16px}.phone{width:min(222px,60%);padding:8px;border-radius:38px}.phone::before{top:8px;height:19px}.stage .phone .hero-rec{border-radius:30px}

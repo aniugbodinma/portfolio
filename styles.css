@@ -341,9 +341,10 @@ h2{font-size:clamp(32px,4vw,51px);font-weight:500;letter-spacing:-.03em;line-hei
 body{letter-spacing:0}
 .hero-text,.intro-text,.work-copy h3,h2{letter-spacing:0}
 
-/* Hero tiles grow a touch on hover (while the hero is at rest) */
-.stage.rest .fly{transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
-.stage.rest .fly.on{transform:scale(1.06)}
+/* Hero tiles tilt toward the cursor on hover, like the background tiles (only while the hero is at rest) */
+.stage.rest .hero-text{perspective:900px}
+.stage.rest .fly{transition:rotate .5s cubic-bezier(.25,1,.5,1),scale .5s cubic-bezier(.25,1,.5,1)}
+@media (prefers-reduced-motion:reduce){.stage.rest .fly{transition:none}}
 /* frosted-glass name label that replaces the cursor over a hero tile */
 .gcur{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;white-space:nowrap;opacity:0;
   font:600 17px/1 "Libre Caslon Condensed",Georgia,serif;letter-spacing:0;color:#111;padding:10px 16px 11px;border-radius:999px;border:2px solid rgba(255,255,255,.5);

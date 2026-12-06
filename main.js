@@ -31,14 +31,24 @@
     const gcur = document.querySelector('.gcur'), heroStage = document.querySelector('.stage');
     if (gcur && heroStage) {
       let tileOn = null;
-      const leaveTile = () => { if (tileOn) tileOn.classList.remove('on'); tileOn = null; gcur.classList.remove('show'); cur.classList.remove('hide'); };
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const leaveTile = () => { if (tileOn) { tileOn.classList.remove('on'); tileOn.style.rotate = ''; tileOn.style.scale = ''; } tileOn = null; gcur.classList.remove('show'); cur.classList.remove('hide'); };
+      // tilt the tile toward the cursor, the same way the background tiles move
+      const tilt = (t, e) => {
+        if (still) return;
+        const r = t.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+        const k = Math.min(1, Math.hypot(dx, dy));
+        t.style.rotate = k > .02 ? `${-dy} ${dx} 0 ${(k * 13).toFixed(1)}deg` : '';
+        t.style.scale = '0.95';
+      };
       addEventListener('mousemove', e => {
         const t = heroStage.classList.contains('rest') && e.target.closest ? e.target.closest('.hero .fly') : null;
         if (t !== tileOn) {
           leaveTile();
           if (t) { tileOn = t; t.classList.add('on'); gcur.textContent = t.dataset.name || ''; gcur.style.setProperty('--c', t.dataset.tint || '#fff'); gcur.classList.add('show'); cur.classList.add('hide'); }
         }
-        if (tileOn) gcur.style.transform = `translate(${e.clientX + 4}px,${e.clientY + 4}px)`;
+        if (tileOn) { gcur.style.transform = `translate(${e.clientX + 4}px,${e.clientY + 4}px)`; tilt(tileOn, e); }
       });
       document.addEventListener('mouseleave', leaveTile);
       addEventListener('wheel', () => { if (!heroStage.classList.contains('rest')) leaveTile(); }, { passive: true });

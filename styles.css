@@ -413,3 +413,4 @@ html.lenis,html.lenis body{height:auto}
 .work-pip.no-bg{background:transparent!important}
 .work-pip{transition:transform .6s cubic-bezier(.22,1,.36,1),background-color .5s cubic-bezier(.22,1,.36,1)}
 .work-ring{transition:opacity .8s cubic-bezier(.22,1,.36,1)}.work-ring.is-off{opacity:0}
+.work-pip{transition:transform .6s cubic-bezier(.22,1,.36,1),background-color .35s cubic-bezier(.22,1,.36,1)}

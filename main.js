@@ -146,26 +146,33 @@
       if (ms) { ring.getBoundingClientRect(); ring.style.transition = `stroke-dashoffset ${ms}ms linear`; ring.style.strokeDashoffset = '0'; }
     };
     let stopped = false;
-    const running = () => onScreen && !document.hidden && !stopped;
+    const running = () => onScreen && !document.hidden && !stopped && revealed;
     // the first scroll after the case studies are in view stops auto-switching and removes the loader for this visit
     const stopAuto = () => {
       if (stopped || gliding || !onScreen || (window.scrollY || 0) < 60) return;
       stopped = true; clearTimeout(timer); startedAt = 0;
       if (ring) ring.closest('svg').classList.add('is-off');
     };
-    // the grey highlight behind the selected logo hides while the page is moving and comes back once it settles on the case
-    // studies after scrolling down; scrolling up hides it and it stays hidden until the next downward scroll settles here
-    let lastY = window.scrollY || 0, dirDown = true, settle = 0;
+    // the grey highlight and the loader appear the moment the logos land in their tabs on the way down; scrolling up hides
+    // the highlight until the logos land again
+    let lastY = window.scrollY || 0, dirDown = true, revealed = false, raf = 0;
+    const projects = root.closest('.projects') || root;
     const tabsInView = () => { const r = (list || root).getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; };
+    const check = () => {
+      raf = 0;
+      if (!pip) return;
+      const docked = !projects.classList.contains('is-flight');
+      const show = dirDown && docked && tabsInView();
+      pip.classList.toggle('no-bg', !show);
+      if (show && !revealed) { revealed = true; restartAuto(); }
+    };
     addEventListener('scroll', () => {
       const y = window.scrollY || 0;
       if (y !== lastY) dirDown = y > lastY;
       lastY = y;
-      if (!pip) return;
-      pip.classList.add('no-bg');
-      clearTimeout(settle);
-      settle = setTimeout(() => { if (dirDown && tabsInView()) pip.classList.remove('no-bg'); }, 160);
+      if (!raf) raf = requestAnimationFrame(check);
     }, { passive: true });
+    raf = requestAnimationFrame(check);
     addEventListener('wheel', stopAuto, { passive: true });
     addEventListener('touchmove', stopAuto, { passive: true });
     addEventListener('keydown', e => { if (['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].includes(e.key)) stopAuto(); });

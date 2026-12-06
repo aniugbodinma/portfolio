@@ -652,3 +652,13 @@ body { font-size: 15.5px; line-height: 1.65; }
   .body .fd-card{display:flex;flex-direction:column;justify-content:center;padding:24px 22px;font-size:15px}
   .body .fd-card strong{font-size:15px;margin-bottom:8px}
 }
+/* Findings: chart, phone and cards on one row */
+@media (min-width:900px){
+  .body .findings{grid-template-columns:minmax(0,1.1fr) minmax(0,210px) 56px minmax(0,1fr);column-gap:0;justify-content:stretch}
+  .fd-stat{grid-column:auto;display:block;text-align:center;padding-right:32px}
+  .body .fd-stat p{margin:16px auto 0;font-size:16px}
+  .body .fd-card{font-size:14px;padding:18px 16px}
+  .body .fd-card strong{font-size:14px}
+}
+@media (min-width:1200px){ .body .findings{ width:calc(100% + 200px); margin-left:-100px } }
+@media (min-width:900px) and (max-width:1199px){ .body .findings{ width:calc(100% + 80px); margin-left:-40px } }

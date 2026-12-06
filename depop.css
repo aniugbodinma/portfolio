@@ -377,3 +377,8 @@ body { font-size: 15.5px; line-height: 1.65; }
 @media (max-width: 720px) { .title { font-size: 28px; } }
 .tags{margin-bottom:0}.intro{margin-bottom:48px}
 /* keep the page above the background tiles */ .cs,.foot,.toc{position:relative;z-index:1}.toc{position:fixed}
+/* hero: the looping recording on the blue background, a little smaller */
+.stage { padding: clamp(40px, 5vw, 64px) 16px; }
+.stage .hero-rec { display: block; width: min(250px, 62%); height: auto; border-radius: 28px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 40px -12px rgba(2,6,23,.28); }
+@media (min-width: 1200px) { .stage { width: calc(100% + 112px); margin-left: -56px; } }

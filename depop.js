@@ -186,3 +186,19 @@ document.querySelectorAll('.tabs-demo').forEach(function(d){
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ root.classList.toggle('is-paused',!e.isIntersecting); }); },{threshold:.25}).observe(root);
   else root.classList.remove('is-paused');
 })();
+
+/* Testing findings: dashed curves from the phone to the Pro and Con cards, drawn in real pixels */
+document.querySelectorAll('.findings').forEach(function(f){
+  var svg=f.querySelector('.fd-lines'), cards=f.querySelectorAll('.fd-card'); if(!svg) return;
+  var paths=svg.querySelectorAll('path');
+  function draw(){
+    var w=svg.clientWidth, h=svg.clientHeight; if(!w||!h) return;
+    var top=svg.getBoundingClientRect().top;
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    var cy=h/2;
+    cards.forEach(function(c,i){ var r=c.getBoundingClientRect(), ty=r.top+r.height/2-top;
+      paths[i] && paths[i].setAttribute('d','M0 '+cy+' C'+(w*.5)+' '+cy+' '+(w*.4)+' '+ty+' '+(w-4)+' '+ty); });
+  }
+  draw(); addEventListener('load',draw);
+  if('ResizeObserver' in window) new ResizeObserver(draw).observe(f); else addEventListener('resize',draw);
+});

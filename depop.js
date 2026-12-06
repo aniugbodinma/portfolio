@@ -12,10 +12,30 @@
   addEventListener("scroll", paint, { passive: true });
 
   // the same slow, smooth scroll as the home page
+  var lenis = null;
   if (window.Lenis && !reduce) {
-    var lenis = new Lenis({ duration: 2.8, easing: function (t) { return 1 - Math.pow(1 - t, 4); }, smoothWheel: true, wheelMultiplier: 0.45 });
+    lenis = new Lenis({ duration: 2.8, easing: function (t) { return 1 - Math.pow(1 - t, 4); }, smoothWheel: true, wheelMultiplier: 0.45 });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   }
+
+  // side menu: glide to a section, and mark the one being read
+  var links = [].slice.call(document.querySelectorAll(".toc a"));
+  var heads = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  links.forEach(function (a, i) {
+    a.addEventListener("click", function (e) {
+      if (!heads[i]) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(heads[i], { offset: -100, duration: 2.4 });
+      else heads[i].scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    });
+  });
+  function spy() {
+    var on = 0;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < innerHeight * 0.35) on = i; });
+    links.forEach(function (a, i) { if (i === on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  }
+  spy();
+  addEventListener("scroll", spy, { passive: true });
 
   document.querySelectorAll("[data-switch]").forEach(function (root) {
     var buttons = [].slice.call(root.querySelectorAll("[role='tab']"));

@@ -11,6 +11,12 @@
   paint();
   addEventListener("scroll", paint, { passive: true });
 
+  // the same slow, smooth scroll as the home page
+  if (window.Lenis && !reduce) {
+    var lenis = new Lenis({ duration: 2.8, easing: function (t) { return 1 - Math.pow(1 - t, 4); }, smoothWheel: true, wheelMultiplier: 0.45 });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  }
+
   document.querySelectorAll("[data-switch]").forEach(function (root) {
     var buttons = [].slice.call(root.querySelectorAll("[role='tab']"));
     var panels = [].slice.call(root.querySelectorAll("[data-panel]"));

@@ -225,3 +225,60 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   html { scroll-behavior: auto; }
   .progress { transition: none; }
 }
+
+/* ---- Match the home page: serif for headings and navigation, Inter for reading text ---- */
+:root { --serif: "Libre Caslon Condensed", Georgia, serif; --bg: #f8f8f8; --ease: cubic-bezier(.22,1,.36,1); }
+html { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { font-size: 15.5px; line-height: 1.65; }
+
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 32px; font-family: var(--serif); font-size: 17px; font-weight: 500; color: #111;
+  background: rgba(248,248,248,.85); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.nav a { text-decoration: none; }
+.nav nav { display: flex; align-items: center; gap: 6px; }
+.nav nav a { padding: 9px 16px 10px; border-radius: 999px; border: 2px solid transparent; opacity: .85;
+  transition: background-color .45s var(--ease), border-color .45s var(--ease), opacity .45s; }
+.nav nav a:hover, .nav nav a:focus-visible { opacity: 1; background-color: rgba(255,255,255,.45); border-color: rgba(255,255,255,.5);
+  -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%); outline: none; }
+.progress { z-index: 40; }
+
+.cs { width: min(680px, calc(100% - 40px)); padding-top: 128px; }
+.back { font-family: var(--serif); font-size: 17px; margin-bottom: 40px; }
+
+/* title block, centred like the project cards */
+.title { font-family: var(--serif); color: var(--ink); font-size: clamp(34px, 4.4vw, 52px); font-weight: 400; line-height: 1.12;
+  letter-spacing: -0.015em; text-align: center; max-width: 20ch; margin: 0 auto 24px; text-wrap: balance; }
+.dek { text-align: center; font-size: 17px; max-width: 46ch; margin: 0 auto 16px; color: #2a2c30; }
+.meta { text-align: center; margin: 0 auto 48px; max-width: 52ch; }
+
+/* soft cards, the same as the home page project cards */
+.stage { border-radius: 28px; padding: 56px 16px; }
+.compare, .frame, .shot img, .charts img { border-radius: 28px; }
+.frame { background: linear-gradient(180deg, #fbfbfa 0%, #f2f4f2 100%); border: 1px solid rgba(0,0,0,.06); padding: 36px 24px 24px; }
+.frame.charts { padding: 24px; }
+.compare { background: linear-gradient(180deg, #fbfbfa 0%, #f2f4f2 100%); border: 1px solid rgba(0,0,0,.06); padding: 8px; }
+.cmp { border-radius: 22px; padding: 20px 20px 14px; }
+.shot img { border: 1px solid rgba(0,0,0,.06); }
+
+/* headings in serif */
+.body h2 { font-family: var(--serif); color: var(--ink); font-size: clamp(28px, 3vw, 36px); font-weight: 400; line-height: 1.15;
+  letter-spacing: -0.01em; margin: 88px 0 16px; scroll-margin-top: 96px; }
+.body h3 { font-family: var(--serif); font-size: 23px; font-weight: 400; line-height: 1.25; margin: 48px 0 10px; }
+.tt { font-family: var(--serif); font-size: 21px; font-weight: 400; }
+.steps button { font-family: var(--serif); font-size: 17px; }
+
+.end { justify-content: center; margin-top: 96px; }
+.home { font-family: var(--serif); font-size: 16px; padding: 12px 22px; }
+.foot { display: flex; justify-content: space-between; padding: 32px; font-family: var(--serif); font-size: 13px; color: #a0a0a0; }
+
+@media (max-width: 820px) {
+  .nav { padding: 12px 16px; }
+  .nav nav a { padding: 8px 10px; }
+  .cs { padding-top: 104px; }
+  .frame { padding: 24px 14px 16px; }
+  .foot { padding: 24px 16px; }
+}
+@media (max-width: 420px) { .nav .logo { font-size: 15px; } .nav nav a { padding: 8px 7px; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .nav nav a { transition: none; } }

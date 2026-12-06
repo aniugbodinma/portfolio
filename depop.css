@@ -537,5 +537,5 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body .r-callout{margin:0;padding:4px 0 4px 20px;border-left:3px solid #e8a23a;font-size:18px;line-height:1.6;color:var(--ink)}
 .body .r-hmw{font-family:var(--serif);font-size:22px;line-height:1.4}
 @media (max-width:720px){.r-grid{grid-template-columns:1fr}}
-/* Text column 700px */
-.cs { width: min(700px, calc(100% - 40px)); }
+/* Text column 650px */
+.cs { width: min(650px, calc(100% - 40px)); }

@@ -369,3 +369,4 @@ body { font-size: 15.5px; line-height: 1.65; }
   .stage { width: var(--wide); margin-left: calc((100% - var(--wide)) / 2); }
   .frame, .shot, .clip, .compare, .stats { width: calc(100% + 112px); margin-left: -56px; }
 }
+.stats{margin-top:40px}

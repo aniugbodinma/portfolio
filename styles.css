@@ -379,3 +379,5 @@ html.lenis,html.lenis body{height:auto}
   box-shadow:0 10px 30px -8px rgba(20,20,40,.22),0 2px 6px rgba(20,20,40,.06);outline:none}
 .nav{padding-top:14px;padding-bottom:14px}
 @media (prefers-reduced-motion:reduce){.nav nav a{transition:none}}
+.nav{align-items:center}
+.cursor.navhover{width:8px !important;height:8px !important;margin:-4px 0 0 -4px !important}

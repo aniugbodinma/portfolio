@@ -41,7 +41,7 @@
     document.addEventListener('mouseleave', () => cur.classList.remove('on'));
     const loop = () => { cx += (x - cx) * 0.22; cy += (y - cy) * 0.22; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); };
     loop();
-    document.addEventListener('mouseover', e => { cur.classList.toggle('view', !!e.target.closest('a,button,.card,.slot')); });
+    document.addEventListener('mouseover', e => { cur.classList.toggle('view', !!e.target.closest('a,button,.card,.slot')); cur.classList.toggle('navhover', !!e.target.closest('.nav nav a')); });
     // over a hero tile at rest, the cursor becomes a frosted-glass label with the name
     const gcur = document.querySelector('.gcur'), heroStage = document.querySelector('.stage');
     if (gcur && heroStage) {

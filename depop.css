@@ -438,3 +438,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body .frame-cap{margin-top:28px}
 .body .frame .frame-cap{margin-top:40px;line-height:1.2}
 .body .frame .frame-cap{margin-top:20px}
+.frame-row.removed img{filter:none;box-shadow:none}

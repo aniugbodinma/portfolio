@@ -549,3 +549,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 }
 .body .r-lead{margin:44px 0 16px}
 .body .r-callout{border-left:0;padding-left:0}
+.body .r-label + .r-lead{margin-top:0}

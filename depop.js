@@ -147,7 +147,7 @@
 
 /* Concept demos: a cursor glides to a control, clicks it, and the screen switches. Loops while on screen;
    tapping a control yourself takes over for a while. Positions come from data-pos-<state> and data-rest. */
-document.querySelectorAll('.tabs-demo').forEach(function(d){
+document.querySelectorAll('.tabs-demo:not(.td-steps)').forEach(function(d){
   var cur=d.querySelector('.td-cursor'), rip=d.querySelector('.td-ripple');
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches, inView=false, hold=null, timers=[], running=false;
   function pt(name){ return (d.getAttribute(name)||'50,50').split(',').map(Number); }
@@ -168,5 +168,34 @@ document.querySelectorAll('.tabs-demo').forEach(function(d){
   function run(){ if(still||running||!inView||hold) return; running=true; d.classList.add('td-auto'); later(cycle,500); }
   at(REST);
   d.querySelectorAll('.td-hit').forEach(function(b){ b.addEventListener('click',function(){ stop(); d.classList.remove('td-auto'); set(b.dataset.go); clearTimeout(hold); hold=setTimeout(function(){ hold=null; run(); },6000); }); });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; if(inView) run(); else { stop(); clearTimeout(hold); hold=null; } }); },{threshold:.4}).observe(d);
+});
+
+
+/* Step demos (Concept B): a cursor walks through screens in order, clicking the control on each one.
+   Each .td-hit says which screen it lives on (data-from), where it goes (data-to) and where the cursor taps (data-pt). */
+document.querySelectorAll('.tabs-demo.td-steps').forEach(function(d){
+  var cur=d.querySelector('.td-cursor'), rip=d.querySelector('.td-ripple'), imgs=d.querySelectorAll('.td-layer img'), hits=[].slice.call(d.querySelectorAll('.td-hit'));
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, inView=false, hold=null, timers=[], running=false;
+  function pt(v){ return (v||'50,50').split(',').map(Number); }
+  var REST=pt(d.getAttribute('data-rest'));
+  function show(i){ d.setAttribute('data-at',i); imgs.forEach(function(im){ im.classList.toggle('on', im.dataset.i==String(i)); });
+    hits.forEach(function(h){ var live=h.dataset.from==String(i); h.hidden=!live; }); }
+  function at(p){ cur.style.left=p[0]+'%'; cur.style.top=p[1]+'%'; }
+  function later(fn,ms){ timers.push(setTimeout(fn,ms)); }
+  function stop(){ timers.forEach(clearTimeout); timers=[]; running=false; cur.classList.remove('press'); }
+  function cycle(){
+    var h=hits.filter(function(x){ return x.dataset.from===d.getAttribute('data-at'); })[0]; if(!h) return;
+    var p=pt(h.dataset.pt);
+    at(p);
+    later(function(){ cur.classList.add('press'); rip.style.left=p[0]+'%'; rip.style.top=p[1]+'%'; rip.classList.remove('go'); void rip.offsetWidth; rip.classList.add('go'); },1000);
+    later(function(){ show(h.dataset.to); },1120);
+    later(function(){ cur.classList.remove('press'); },1260);
+    later(function(){ at(REST); },1700);
+    later(cycle,3400);
+  }
+  function run(){ if(still||running||!inView||hold) return; running=true; d.classList.add('td-auto'); later(cycle,500); }
+  at(REST); show(0);
+  hits.forEach(function(h){ h.addEventListener('click',function(){ stop(); d.classList.remove('td-auto'); show(h.dataset.to); clearTimeout(hold); hold=setTimeout(function(){ hold=null; run(); },6000); }); });
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; if(inView) run(); else { stop(); clearTimeout(hold); hold=null; } }); },{threshold:.4}).observe(d);
 });

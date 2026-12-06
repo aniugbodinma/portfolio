@@ -402,3 +402,9 @@ body { font-size: 15.5px; line-height: 1.65; }
   box-shadow: -1px 0 0 #000; }
 .stage .phone .hero-rec { width: 100%; border-radius: 35px; box-shadow: none; }
 .stage .phone { display: block; }
+/* the tile background stays on down the whole page; behind the reading column it is frosted so the text stays clear */
+.body { position: relative; isolation: isolate; }
+.body::before { content: ""; position: absolute; top: 0; bottom: 0; left: -64px; right: -64px; z-index: -1; pointer-events: none;
+  background: rgba(248,248,248,.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 64px, #000 calc(100% - 64px), transparent); }

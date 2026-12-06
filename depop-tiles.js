@@ -8,14 +8,7 @@
   layer.setAttribute('aria-hidden', 'true');
   layer.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;perspective:900px';
   document.body.prepend(layer);
-  layer.style.transition = 'opacity .8s cubic-bezier(.22,1,.36,1)';
-  var body = document.querySelector('.body');
-  function fade() {
-    var hide = body && body.getBoundingClientRect().top < innerHeight * 0.85;
-    layer.style.opacity = hide ? '0' : '1';
-  }
-  fade();
-  addEventListener('scroll', fade, { passive: true });
+  // the tiles stay on for the whole page; the text sits on a frosted strip (see depop.css)
   var sz = 70, tiles = [], mx = -999, my = -999, live = false;
   function build() {
     layer.textContent = ''; tiles = [];

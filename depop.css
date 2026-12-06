@@ -765,3 +765,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body .ba-text{max-width:300px}
 .body .ws-stat strong{font-weight:700;color:var(--ink)}
 .body .ba + .ws-next{margin-top:80px}
+.progress{height:4px}

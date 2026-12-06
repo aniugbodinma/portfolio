@@ -145,7 +145,17 @@
       ring.style.strokeDashoffset = (100 * left / DWELL).toFixed(2);
       if (ms) { ring.getBoundingClientRect(); ring.style.transition = `stroke-dashoffset ${ms}ms linear`; ring.style.strokeDashoffset = '0'; }
     };
-    const running = () => onScreen && !document.hidden;
+    let stopped = false;
+    const running = () => onScreen && !document.hidden && !stopped;
+    // the first scroll after the case studies are in view stops auto-switching and removes the loader for this visit
+    const stopAuto = () => {
+      if (stopped || !onScreen || gliding) return;
+      stopped = true; clearTimeout(timer); startedAt = 0;
+      if (ring) { ring.style.transition = 'opacity .6s cubic-bezier(.22,1,.36,1)'; ring.style.opacity = '0'; }
+    };
+    addEventListener('wheel', stopAuto, { passive: true });
+    addEventListener('touchmove', stopAuto, { passive: true });
+    addEventListener('keydown', e => { if (['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].includes(e.key)) stopAuto(); });
     const run = () => {
       clearTimeout(timer);
       if (!running()) { ringTo(remaining, 0); return; }
@@ -160,7 +170,7 @@
       startedAt = 0;
       ringTo(remaining, 0);
     };
-    var restartAuto = () => { clearTimeout(timer); startedAt = 0; remaining = DWELL; run(); };
+    var restartAuto = () => { if (stopped) return; clearTimeout(timer); startedAt = 0; remaining = DWELL; run(); };
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; onScreen ? run() : hold(); }, { threshold: 0.35 }).observe(frame || root);
     } else { onScreen = true; }

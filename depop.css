@@ -733,3 +733,4 @@ body { font-size: 15.5px; line-height: 1.65; }
   .ba-after .ba-stat{margin-top:44px!important;padding-top:0}
 }
 .ba-hl{border-color:#1f9d6b;box-shadow:0 0 0 4px rgba(31,157,107,.18)}.ba-line path{stroke:#1f9d6b}
+.body p + .ba{margin-top:48px}

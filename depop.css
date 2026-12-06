@@ -678,3 +678,9 @@ body { font-size: 15.5px; line-height: 1.65; }
 .body p + .limits, .body p + .findings, .body p + .concept-switch, .body p + [data-switch],
 .body p + figure{margin-top:56px}
 .fd-num{display:inline;padding:0;border-radius:0;background:none;color:var(--ink);font-weight:700}
+/* Header matches the home page: same side margins */
+@media (min-width:821px){
+  .nav{padding-left:max(24px,calc(50vw - 640px));padding-right:max(24px,calc(50vw - 640px))}
+}
+@media (min-width:1200px){ .toc{left:max(24px,calc(50vw - 640px))} }
+.nav{line-height:normal}

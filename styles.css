@@ -473,3 +473,6 @@ html.lenis,html.lenis body{height:auto}
 
 /* Shopify composite: transparent, no card */
 .work-visual img.work-shot{background:none;box-shadow:none;border-radius:0;max-height:420px}
+
+/* Shopify panel: text at the same height as Depop */
+.projects.work-ready #work-panel-1{justify-content:flex-start}

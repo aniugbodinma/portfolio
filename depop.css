@@ -432,3 +432,4 @@ body { font-size: 15.5px; line-height: 1.65; }
 .frame-row.removed img, .frame-row.removed::after { border-radius: 14px; }
 .removed-tag { font-size: clamp(24px, 3.4vw, 36px); }
 .frame:has(.removed) { padding-top: 32px; padding-bottom: 32px; }
+.frame-cap{margin:16px 0 0;text-align:center;color:var(--muted);font-size:13.5px}

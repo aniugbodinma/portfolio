@@ -417,3 +417,10 @@ body { font-size: 15.5px; line-height: 1.65; }
 .frame + p, .shot + p, .clip + p { margin-top: 32px; }
 .body p + .frame, .body p + .shot, .body p + .clip, .body ul + .frame, .body ul + .shot, .body ul + .clip { margin-top: 44px; } .frame + p, .shot + p, .clip + p { margin-top: 48px; }
 .body strong{color:var(--ink);font-weight:600}
+/* the Seller Hub screens, marked as removed: a dim wash over both phones with a red label, as in the Figma frame */
+.frame-row.removed { position: relative; }
+.frame-row.removed::after { content: ""; position: absolute; inset: 0 0 auto 0; aspect-ratio: auto; pointer-events: none;
+  height: var(--shots-h, 100%); border-radius: 18px; background: rgba(46, 36, 60, .42); z-index: 1; }
+.removed-tag { position: absolute; left: 50%; top: var(--tag-top, 46%); transform: translate(-50%, -50%); z-index: 2;
+  color: #ff2300; font-family: var(--sans); font-weight: 800; font-size: clamp(30px, 5vw, 52px); letter-spacing: .04em; text-transform: uppercase;
+  line-height: 1; pointer-events: none; text-shadow: 0 2px 12px rgba(0,0,0,.18); }

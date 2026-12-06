@@ -1,5 +1,5 @@
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#f0efe7;
+:root{--bg:#F8F8F8;
   /* Palette from the wrapped-style screenshots, saved for upcoming design work */
   --green:#d0e042;--yellow:#febe29;--blue:#b8d6ff;--coral:#f19d8c;--paper:#fbf9f5;
   --ink:#000;--dark:#111;--card:#222;--grey:#A0A0A0;--hl:#fbf0b2;--cur:#333333;--ease:cubic-bezier(.25,1,.5,1)}
@@ -248,7 +248,7 @@ h2{font-size:clamp(32px,4vw,51px);font-weight:500;letter-spacing:-.03em;line-hei
 .pmedia{cursor:default;transition:background-color .5s var(--ease)}
 .pmedia.g1:hover{background:#5e8cf0 !important}.pmedia.g2:hover{background:#967cef !important}
 .pmedia.g3:hover{background:#f095b1 !important}.pmedia.g4:hover{background:#c0e26e !important}
-.nav{mix-blend-mode:normal;color:#111;background:rgba(240,239,231,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav{mix-blend-mode:normal;color:#111;background:rgba(248,248,248,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 @media (min-width:821px){
   .projects{padding-top:84px;padding-bottom:24px}
   .pcard{height:calc(100vh - 108px) !important}

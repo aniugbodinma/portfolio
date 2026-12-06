@@ -415,3 +415,4 @@ body { font-size: 15.5px; line-height: 1.65; }
   mask-composite: intersect; }
 /* no highlight on terms */ .led{background:none;padding:0;border-radius:0;color:inherit}
 .frame + p, .shot + p, .clip + p { margin-top: 32px; }
+.body p + .frame, .body p + .shot, .body p + .clip, .body ul + .frame, .body ul + .shot, .body ul + .clip { margin-top: 44px; } .frame + p, .shot + p, .clip + p { margin-top: 48px; }

@@ -111,12 +111,7 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
 
 <section class="opt o2">
   <div class="panel">
-    <div class="head"><h2>2 · Grey with a fun pop</h2><span>Grey tiles, dark logos. Colour returns and a party popper goes off over the words. Pick what flies out:</span></div>
-    <div class="fxpick" role="group" aria-label="Hover effect">
-      <button type="button" data-fx="sticker" aria-pressed="true">Stickers</button>
-      <button type="button" data-fx="emoji" aria-pressed="false">Emoji</button>
-      <button type="button" data-fx="word" aria-pressed="false">Word pop</button>
-    </div>
+    <div class="head"><h2>2 · Grey</h2><span>Grey tiles, dark logos. Colour returns on hover.</span></div>
     <p class="hero" data-tiles></p>
     <div class="row" data-row></div>
   </div>
@@ -160,37 +155,6 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
   });
   document.querySelectorAll('[data-row]').forEach(r => { r.innerHTML = ['monday', 'depop', 'shopify'].map(tile).join(''); });
 
-  // idea 2 pops: filled stickers, emoji, or a comic word
-  const STICK = {
-    me: [
-      '<path fill="#ffcc00" d="M7 11V6.5a1.5 1.5 0 013 0V10V4.5a1.5 1.5 0 013 0V10V5.5a1.5 1.5 0 013 0V12l1-1.5a1.6 1.6 0 012.6 1.8L17 17c-1.2 2.4-3 4-6 4-3.5 0-5.5-2.5-5.5-5.5V11a1 1 0 011.5 0z"/>',
-      '<path fill="#f095b1" d="M12 20.5S3.5 15.5 3.5 9.2A4.3 4.3 0 0112 7a4.3 4.3 0 018.5 2.2c0 6.3-8.5 11.3-8.5 11.3z"/>',
-      '<path fill="#967cef" d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/>'
-    ],
-    monday: [
-      '<rect fill="#00d647" x="3" y="3" width="18" height="18" rx="5"/><path fill="none" stroke="#fff" stroke-width="2.6" d="M7.5 12.5l3 3 6-7"/>',
-      '<rect fill="#fff" x="3" y="4" width="18" height="17" rx="3"/><path fill="#ff3d57" d="M3 7a3 3 0 013-3h12a3 3 0 013 3v2H3z"/><path fill="none" d="M8 2v4M16 2v4"/><rect fill="#ffcb00" x="7" y="12" width="4" height="4" rx="1"/>',
-      '<path fill="#6161ff" d="M12 2c4 2 6 6 6 10l-2 4H8l-2-4c0-4 2-8 6-10z"/><circle fill="#fff" cx="12" cy="9.5" r="2"/><path fill="#ffcb00" d="M9 16l3 6 3-6z"/>'
-    ],
-    depop: [
-      '<path fill="#e10020" d="M8.5 3L3 6l2 4.5 2.2-1V21h9.6V9.5l2.2 1L21 6l-5.5-3c-.6 1.6-2 2.5-3.5 2.5S9.1 4.6 8.5 3z"/>',
-      '<path fill="#ff5c75" d="M12 20.5S3.5 15.5 3.5 9.2A4.3 4.3 0 0112 7a4.3 4.3 0 018.5 2.2c0 6.3-8.5 11.3-8.5 11.3z"/>',
-      '<path fill="#ffe2e7" d="M3 12.5V4a1 1 0 011-1h8.5L21 11.5 12.5 20z"/><circle fill="#fff" cx="7.5" cy="7.5" r="1.6"/><path fill="none" stroke="#e10020" stroke-width="1.8" d="M10 13l4-4"/>'
-    ],
-    shopify: [
-      '<path fill="#95bf47" d="M4.5 8h15l-1.2 13H5.7z"/><path fill="none" stroke-width="1.8" d="M9 8V6.5a3 3 0 016 0V8"/>',
-      '<circle fill="#ffcb00" cx="12" cy="12" r="9"/><circle fill="none" cx="12" cy="12" r="6.2"/><path fill="none" stroke-width="1.8" d="M12 8.5v7M10 10.2h3a1.4 1.4 0 010 2.8h-2a1.4 1.4 0 000 2.8h3"/>',
-      '<path fill="#d9a066" d="M3 8l9-5 9 5v8.5l-9 5-9-5z"/><path fill="none" d="M3 8l9 5 9-5M12 13v8.5"/><path fill="#f3d3a8" d="M7.5 5.5l9 5v3l-2 1v-3l-9-5z"/>'
-    ]
-  };
-  const EMO = { me: ['👋', '✨', '💛'], monday: ['✅', '📅', '🚀'], depop: ['👕', '❤️', '🏷️'], shopify: ['🛍️', '💸', '📦'] };
-  const WORD = { me: ['Hi!', '#ffcc00', '#1c1c1c'], monday: ['Done!', '#00d647', '#1c1c1c'], depop: ['+32%!', '#e10020', '#fff'], shopify: ['Ship it!', '#95bf47', '#1c1c1c'] };
-  let mode = 'sticker';
-  document.querySelectorAll('.fxpick button').forEach(btn => btn.addEventListener('click', () => {
-    mode = btn.dataset.fx;
-    document.querySelectorAll('.fxpick button').forEach(o => o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'));
-  }));
-
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const burst = (t) => {
     if (still) return;
@@ -202,28 +166,8 @@ body{background:#F8F8F8;color:#111;font-family:"Libre Caslon Condensed",Georgia,
         fx.insertAdjacentHTML('beforeend', `<i class="bit" style="background:${b.colors[i % 4]};--x:${(Math.cos(a) * d).toFixed(2)}em;--y:${(Math.sin(a) * d).toFixed(2)}em;--r:${Math.round(Math.random() * 360)}deg"></i>`);
       }
     } else if (opt.contains('o2')) {
-      // party popper: a flash, a fan of confetti and three objects shooting out over the words
-      const rnd = (lo, hi) => lo + Math.random() * (hi - lo);
-      const add = (cls, style, inner = '') => fx.insertAdjacentHTML('beforeend', `<span class="pp ${cls}" aria-hidden="true" style="${style}">${inner}</span>`);
-      fx.insertAdjacentHTML('beforeend', `<i class="pop-flash" style="--c:${b.colors[0]}"></i>`);
-      // confetti: all the way round, mostly up and out, far past the tile
-      for (let i = 0; i < 26; i++) {
-        const a = rnd(-Math.PI, 0) * 1.25 + Math.PI * .125 - (i % 5 === 0 ? Math.PI : 0), d = rnd(1.4, 3.6);
-        const kind = ['', 'dot', 'curl'][i % 3];
-        add(`cf ${kind}`, `--c:${b.colors[i % b.colors.length]};--x:${(Math.cos(a) * d * 1.35).toFixed(2)}em;--y:${(Math.sin(a) * d).toFixed(2)}em;--r:${Math.round(rnd(-540, 540))}deg;--d:${rnd(1.6, 2.3).toFixed(2)}s;--w:${rnd(0, .08).toFixed(2)}s;--fall:${rnd(1.2, 2.4).toFixed(2)}em`);
-      }
-      // the three objects land out in the sentence: left, top and right
-      const spots = [[-2.6, -1.3, -22], [.2, -2.3, 8], [2.7, -1.1, 24]];
-      if (mode === 'word') {
-        const w = WORD[k];
-        fx.insertAdjacentHTML('beforeend', `<span class="word" style="--c:${w[1]};--tc:${w[2]}">${w[0]}</span>`);
-      } else {
-        spots.forEach(([x, y, r], i) => {
-          const body = mode === 'sticker' ? `<svg viewBox="0 0 24 24">${STICK[k][i]}</svg>` : EMO[k][i];
-          add(mode === 'sticker' ? 'obj' : 'emo', `--x:${x}em;--y:${y}em;--r:${r}deg;--d:2.1s;--w:${(i * .05).toFixed(2)}s;--fall:1.1em`, body);
-        });
-      }
-        } else {
+      // no burst for now: the tile just turns to colour
+    } else {
       fx.insertAdjacentHTML('beforeend', `<i class="ring" style="--c:${b.colors[0]}"></i>`);
     }
     setTimeout(() => { fx.innerHTML = ''; }, 2500);

@@ -30,9 +30,15 @@
   let gliding = false;
   const glideTo = (target) => {
     if (gliding) return;
-    if (!lenis) { if (typeof target === 'number') window.scrollTo(0, target); else target.scrollIntoView({ block: 'start' }); return; }
+    // stop with the project logos clear of the fixed top nav (on phones the nav is taller than the space above the logos)
+    let offset = 0;
+    if (typeof target !== 'number') {
+      const nav = document.querySelector('.nav'), tabs = target.querySelector && target.querySelector('.work-tabs');
+      if (nav && tabs) offset = -Math.max(0, nav.offsetHeight + 28 - (tabs.getBoundingClientRect().top - target.getBoundingClientRect().top));
+    }
+    if (!lenis) { if (typeof target === 'number') window.scrollTo(0, target); else window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY + offset); return; }
     gliding = true;
-    lenis.scrollTo(target, { duration: 4.5, easing: easeInOut, lock: true, force: true, onComplete: () => { gliding = false; } });
+    lenis.scrollTo(target, { offset, duration: 4.5, easing: easeInOut, lock: true, force: true, onComplete: () => { gliding = false; } });
     setTimeout(() => { gliding = false; }, 5000);
   };
 

@@ -380,7 +380,7 @@
   function applyLogoDock(p) {
     const sec = document.querySelector('.projects');
     if (reduce || heroState !== 'done' || !dockHomes) { resetLogoDock(); return; }
-    if (p <= 0.001) { resetLogoDock(); return; }
+    if (p <= 0.001 || (window.scrollY || 0) < 1) { resetLogoDock(); return; }
     if (sec) {
       sec.classList.toggle('is-flight', p > 0.001 && p < 0.995);
       sec.classList.toggle('is-docked', p >= 0.995);
@@ -416,9 +416,10 @@
     dockHomes = captureDockHomes();
     if (dockST) dockST.kill();
     dockST = ScrollTrigger.create({
-      trigger: '.projects',
-      start: 'top 100%',
-      end: 'top 15%',
+      // measured in scroll distance and never before the first pixel of scroll: on phones the hero is 100svh, so when the
+      // browser bars shrink the work section already peeks in at the top and the logos would sit half-way at scroll 0
+      start: () => { const t = document.querySelector('.projects').getBoundingClientRect().top + window.scrollY; return Math.max(1, t - window.innerHeight); },
+      end: () => { const t = document.querySelector('.projects').getBoundingClientRect().top + window.scrollY; return Math.max(Math.max(1, t - window.innerHeight) + 160, t - window.innerHeight * 0.15); },
       scrub: true,
       invalidateOnRefresh: false,
       onUpdate: self => applyLogoDock(self.progress)

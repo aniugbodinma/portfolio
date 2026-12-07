@@ -16,7 +16,7 @@
     var want = !!a && !a.closest('#work-panel-0');
     if (want && !on) {
       on = true; gx = lx = e.clientX + 4; gy = ly = e.clientY + 4;
-      gcur.textContent = 'View'; gcur.style.setProperty('--c', '#fff');
+      gcur.textContent = 'View'; gcur.style.setProperty('--c', '#8fd3ff');
       gcur.classList.add('show'); cur && cur.classList.add('hide');
       cancelAnimationFrame(raf); raf = requestAnimationFrame(glide);
     } else if (!want && on) {

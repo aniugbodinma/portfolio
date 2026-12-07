@@ -521,3 +521,14 @@ html.lenis,html.lenis body{height:auto}
 @keyframes oa-r1{0%,12.5%{opacity:0;transform:translate(-50%,-50%) scale(0)} 13%{opacity:1;transform:translate(-50%,-50%) scale(.4)} 16%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
 @keyframes oa-r2{0%,56.5%{opacity:0;transform:translate(-50%,-50%) scale(0)} 57%{opacity:1;transform:translate(-50%,-50%) scale(.4)} 60%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
 @media (prefers-reduced-motion:reduce){.org-anim *{animation:none!important}.oa-cursor,.oa-ripple{display:none}}
+/* monday card hover: soft tilt toward the pointer, like the hero logos */
+.work-visual:has(.org-anim){perspective:1200px}
+.org-anim{transition:rotate .8s cubic-bezier(.22,1,.36,1),scale .8s cubic-bezier(.22,1,.36,1)}
+.org-anim.hov{scale:.98}
+@media (prefers-reduced-motion:reduce){.org-anim{transition:none}}
+
+/* clickable case studies: the card border glows in the project's colour on hover */
+.work-panels{transition:border-color .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1)}
+.work-panels:has(#work-panel-2.is-on .work-link:hover){border-color:rgba(64,180,240,.55);box-shadow:0 0 0 1px rgba(117,209,253,.45),0 0 24px rgba(117,209,253,.45),0 0 70px rgba(117,209,253,.22)}
+.work-panels:has(#work-panel-1.is-on .work-link:hover){border-color:rgba(150,124,239,.55);box-shadow:0 0 0 1px rgba(150,124,239,.4),0 0 24px rgba(150,124,239,.38),0 0 70px rgba(150,124,239,.18)}
+@media (prefers-reduced-motion:reduce){.work-panels{transition:none}}

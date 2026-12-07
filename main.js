@@ -66,7 +66,7 @@
       const glide = () => { lx += (gx - lx) * (still ? 1 : .2); ly += (gy - ly) * (still ? 1 : .2); gcur.style.transform = `translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px)`; requestAnimationFrame(glide); };
       requestAnimationFrame(glide);
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const leaveTile = () => { if (tileOn) { tileOn.classList.remove('on'); tileOn.style.rotate = ''; tileOn.style.scale = ''; } tileOn = null; gcur.classList.remove('show'); cur.classList.remove('hide'); };
+      const leaveTile = () => { if (!tileOn) return; tileOn.classList.remove('on'); tileOn.style.rotate = ''; tileOn.style.scale = ''; tileOn = null; gcur.classList.remove('show'); cur.classList.remove('hide'); };
       // tilt the tile toward the cursor, the same way the background tiles move
       const tilt = (t, e) => {
         if (still) return;
@@ -430,4 +430,31 @@
   const init = () => { build(); ScrollTrigger.refresh(); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(init); else addEventListener('load', init);
   let rt, lw = innerWidth; addEventListener('resize', () => { if (mobile() && innerWidth === lw) return; lw = innerWidth; clearTimeout(rt); rt = setTimeout(init, 250); });
+})();
+
+/* monday.com card: hovering the animation tilts it and the cursor becomes a "Coming soon" glass label */
+(function () {
+  const box = document.querySelector('#work-panel-0 .org-anim'), gcur = document.querySelector('.gcur'), cur = document.querySelector('.cursor');
+  if (!box || !gcur || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let on = false, gx = 0, gy = 0, lx = 0, ly = 0, raf = 0;
+  const glide = () => { lx += (gx - lx) * .2; ly += (gy - ly) * .2; gcur.style.transform = `translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px)`; if (on) raf = requestAnimationFrame(glide); };
+  box.addEventListener('mouseenter', e => {
+    on = true; gx = lx = e.clientX + 4; gy = ly = e.clientY + 4;
+    gcur.textContent = 'Coming soon'; gcur.style.setProperty('--c', '#ffcb00');
+    gcur.classList.add('show'); cur && cur.classList.add('hide'); box.classList.add('hov');
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(glide);
+  });
+  box.addEventListener('mousemove', e => {
+    gx = e.clientX + 4; gy = e.clientY + 4;
+    if (still) return;
+    const r = box.getBoundingClientRect();
+    const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+    const k = Math.min(1, Math.hypot(dx, dy));
+    box.style.rotate = k > .02 ? `${-dy} ${dx} 0 ${(k * 6).toFixed(1)}deg` : '';
+  });
+  box.addEventListener('mouseleave', () => {
+    on = false; gcur.classList.remove('show'); cur && cur.classList.remove('hide');
+    box.classList.remove('hov'); box.style.rotate = '';
+  });
 })();

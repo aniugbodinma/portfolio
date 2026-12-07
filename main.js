@@ -472,3 +472,21 @@
     pop();
   });
 })();
+
+/* Depop and Shopify cards: hovering tilts the visual toward the cursor, the same as the monday card */
+(function () {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [['#work-panel-1', '.work-shot'], ['#work-panel-2', '.work-phone']].forEach(([c, v]) => {
+    const card = document.querySelector(c), box = card && card.querySelector(v);
+    if (!box) return;
+    box.classList.add('tilt');
+    card.addEventListener('mouseenter', () => box.classList.add('hov'));
+    card.addEventListener('mousemove', e => {
+      const r = box.getBoundingClientRect();
+      const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2))), dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+      const k = Math.min(1, Math.hypot(dx, dy));
+      box.style.rotate = k > .02 ? `${-dy} ${dx} 0 ${(k * 6).toFixed(1)}deg` : '';
+    });
+    card.addEventListener('mouseleave', () => { box.classList.remove('hov'); box.style.rotate = ''; });
+  });
+})();

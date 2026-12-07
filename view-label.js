@@ -13,7 +13,7 @@
   addEventListener('mousemove', function (e) { gx = e.clientX + 4; gy = e.clientY + 4; });
   document.addEventListener('mouseover', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    var want = !!a && !a.closest('#work-panel-0');
+    var want = !!a && !a.closest('#work-panel-0') && !(a.closest('.toc') && !a.classList.contains('toc-back'));
     if (want && !on) {
       on = true; gx = lx = e.clientX + 4; gy = ly = e.clientY + 4;
       gcur.textContent = 'View'; gcur.style.setProperty('--c', '#8fd3ff');

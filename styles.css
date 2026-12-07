@@ -526,9 +526,3 @@ html.lenis,html.lenis body{height:auto}
 .org-anim{transition:rotate .8s cubic-bezier(.22,1,.36,1),scale .8s cubic-bezier(.22,1,.36,1)}
 .org-anim.hov{scale:.98}
 @media (prefers-reduced-motion:reduce){.org-anim{transition:none}}
-
-/* clickable case studies: the card border glows in the project's colour on hover */
-.work-panels{transition:border-color .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1)}
-.work-panels:has(#work-panel-2.is-on .work-link:hover){border-color:rgba(64,180,240,.55);box-shadow:0 0 0 1px rgba(117,209,253,.45),0 0 24px rgba(117,209,253,.45),0 0 70px rgba(117,209,253,.22)}
-.work-panels:has(#work-panel-1.is-on .work-link:hover){border-color:rgba(150,124,239,.55);box-shadow:0 0 0 1px rgba(150,124,239,.4),0 0 24px rgba(150,124,239,.38),0 0 70px rgba(150,124,239,.18)}
-@media (prefers-reduced-motion:reduce){.work-panels{transition:none}}

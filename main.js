@@ -434,27 +434,41 @@
 
 /* monday.com card: hovering the animation tilts it and the cursor becomes a "Coming soon" glass label */
 (function () {
-  const box = document.querySelector('#work-panel-0 .org-anim'), gcur = document.querySelector('.gcur'), cur = document.querySelector('.cursor');
-  if (!box || !gcur || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let on = false, gx = 0, gy = 0, lx = 0, ly = 0, raf = 0;
+  const card = document.querySelector('#work-panel-0'), box = card && card.querySelector('.org-anim'), gcur = document.querySelector('.gcur'), cur = document.querySelector('.cursor');
+  if (!card || !box || !gcur) return;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let on = false, gx = 0, gy = 0, lx = 0, ly = 0, raf = 0, tapT = 0;
+  const label = () => { gcur.textContent = 'Coming soon'; gcur.style.setProperty('--c', '#ffcb00'); };
   const glide = () => { lx += (gx - lx) * .2; ly += (gy - ly) * .2; gcur.style.transform = `translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px)`; if (on) raf = requestAnimationFrame(glide); };
-  box.addEventListener('mouseenter', e => {
-    on = true; gx = lx = e.clientX + 4; gy = ly = e.clientY + 4;
-    gcur.textContent = 'Coming soon'; gcur.style.setProperty('--c', '#ffcb00');
-    gcur.classList.add('show'); cur && cur.classList.add('hide'); box.classList.add('hov');
-    cancelAnimationFrame(raf); raf = requestAnimationFrame(glide);
-  });
-  box.addEventListener('mousemove', e => {
-    gx = e.clientX + 4; gy = e.clientY + 4;
-    if (still) return;
-    const r = box.getBoundingClientRect();
-    const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-    const k = Math.min(1, Math.hypot(dx, dy));
-    box.style.rotate = k > .02 ? `${-dy} ${dx} 0 ${(k * 6).toFixed(1)}deg` : '';
-  });
-  box.addEventListener('mouseleave', () => {
-    on = false; gcur.classList.remove('show'); cur && cur.classList.remove('hide');
-    box.classList.remove('hov'); box.style.rotate = '';
+  const pop = () => { if (still) return; gcur.classList.remove('pop'); void gcur.offsetWidth; gcur.classList.add('pop'); };
+  card.classList.add('soon');
+  if (fine) {
+    card.addEventListener('mouseenter', e => {
+      on = true; gx = lx = e.clientX + 4; gy = ly = e.clientY + 4; label();
+      gcur.classList.add('show'); cur && cur.classList.add('hide'); box.classList.add('hov');
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(glide);
+    });
+    card.addEventListener('mousemove', e => {
+      gx = e.clientX + 4; gy = e.clientY + 4;
+      if (still) return;
+      const r = box.getBoundingClientRect();
+      const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2))), dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+      const k = Math.min(1, Math.hypot(dx, dy));
+      box.style.rotate = k > .02 ? `${-dy} ${dx} 0 ${(k * 6).toFixed(1)}deg` : '';
+    });
+    card.addEventListener('mouseleave', () => {
+      on = false; gcur.classList.remove('show', 'pop'); cur && cur.classList.remove('hide');
+      box.classList.remove('hov'); box.style.rotate = '';
+    });
+  }
+  // a click anywhere on the card answers with the label: it pops under the pointer, and on touch screens it appears where you tapped
+  card.addEventListener('click', e => {
+    if (e.target.closest('a,button')) return;
+    if (!fine) {
+      label(); gcur.style.transform = `translate(${e.clientX - 40}px,${e.clientY - 56}px)`;
+      gcur.classList.add('tap', 'show'); clearTimeout(tapT);
+      tapT = setTimeout(() => gcur.classList.remove('show', 'tap'), 1400);
+    }
+    pop();
   });
 })();

@@ -526,3 +526,9 @@ html.lenis,html.lenis body{height:auto}
 .org-anim{transition:rotate .8s cubic-bezier(.22,1,.36,1),scale .8s cubic-bezier(.22,1,.36,1)}
 .org-anim.hov{scale:.98}
 @media (prefers-reduced-motion:reduce){.org-anim{transition:none}}
+
+/* monday card: the whole card answers "Coming soon" */
+#work-panel-0.soon{cursor:none}
+@media (hover:none),(pointer:coarse){#work-panel-0.soon{cursor:pointer}.gcur.tap{display:block}}
+.gcur.pop{animation:gcur-pop .45s cubic-bezier(.22,1,.36,1)}
+@keyframes gcur-pop{0%{scale:1}35%{scale:1.14}100%{scale:1}}
